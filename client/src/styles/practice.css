@@ -220,6 +220,7 @@ h1 { margin: 0; font-size: 26px; font-weight: 650; line-height: 1.4; letter-spac
   .directory-content.open { display: block; }
   .directory-brand { display: none; }
   .collection-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exam-collections > :first-child { grid-column: 1 / -1; }
   .collection-nav button, .year-nav button { min-height: 44px; }
   .year-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workspace-path { margin-bottom: 6px; font-size: 11px; }h1 { font-size: 23px; }.workspace-heading { align-items: flex-start; gap: 8px; }.workspace-actions { max-width: 145px; }.workspace-subtitle { font-size: 11px; }.resume-card { margin-top: 18px; padding: 4px 10px; gap: 7px; }.resume-card > svg { display: none; }.resume-card p { font-size: 11px; }.resume-card p span { display: none; }.resume-card button { font-size: 11px; gap: 4px; }.chapter-filters { flex-wrap: wrap; gap: 4px; margin-top: 18px; }.chapter-filter-controls { flex-basis: 100%; gap: 8px; }.chapter-filters > a { min-height: 32px; }.year-questions { gap: 14px; }.empty-state { padding: 40px 18px; }.text-button { padding: 0 6px; font-size: 11px; } }

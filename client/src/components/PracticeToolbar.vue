@@ -4,7 +4,7 @@ import { favoriteReasonLabels, isFavoriteFilter, manualErrorReasons, practiceSta
 
 const status = defineModel<PracticeStatus>('status', { required: true })
 const keyword = defineModel<string>('keyword', { required: true })
-defineProps<{ count: number; marked: number; hidden: number; removed: boolean; notes: boolean; mistakeBook: boolean }>()
+defineProps<{ count: number; marked: number; hidden: number; removed: boolean; notes: boolean; mistakeBook: boolean; goodQuestions?: boolean }>()
 defineEmits<{ reveal: [] }>()
 const filters = ['all', 'unmarked', 'pending', 'favorites'] as const
 const errorFilters = [...manualErrorReasons, 'wrong'] as const
@@ -15,16 +15,18 @@ const isSelected = (filter: typeof filters[number]) => filter === 'favorites' ? 
   <section class="practice-toolbar toolbar" aria-label="题目筛选">
     <div class="filter-row">
       <h2 v-if="mistakeBook" class="mistake-list-heading">错题列表</h2>
+      <h2 v-else-if="goodQuestions" class="mistake-list-heading">收藏列表</h2>
       <div v-else class="status-tabs" role="group" aria-label="显示范围">
         <button v-for="filter in filters" :key="filter" :aria-pressed="isSelected(filter)" :class="{ selected: isSelected(filter) }" @click="status = filter">{{ practiceStatusLabels[filter] }}</button>
       </div>
       <div class="filter-tools">
-        <label class="question-search"><PracticeIcon name="search" /><input v-model="keyword" maxlength="80" aria-label="搜索错题" :placeholder="notes ? '搜索题目或笔记' : '搜索题目、知识点'" /><button v-if="keyword" aria-label="清空搜索" @click="keyword = ''"><PracticeIcon name="close" /></button></label>
-        <select v-model="status" :aria-label="mistakeBook ? '按错因筛选' : '显示题目'" class="detail-filter">
+        <label class="question-search"><PracticeIcon name="search" /><input v-model="keyword" maxlength="80" :aria-label="mistakeBook ? '搜索错题' : goodQuestions ? '搜索收藏题目' : '搜索题目'" :placeholder="notes ? '搜索题目或笔记' : '搜索题目、知识点'" /><button v-if="keyword" aria-label="清空搜索" @click="keyword = ''"><PracticeIcon name="close" /></button></label>
+        <select v-model="status" :aria-label="mistakeBook ? '按错因筛选' : goodQuestions ? '按收藏原因筛选' : '显示题目'" class="detail-filter">
           <option v-if="mistakeBook" value="pending">全部错因</option>
+          <template v-else-if="goodQuestions"><option value="favorites">全部收藏</option><option v-for="(label, reason) in favoriteReasonLabels" :key="reason" :value="reason">{{ label }}</option></template>
           <template v-else><option value="all">全部题目</option><option value="unmarked">未做过</option><option value="pending">我的错题</option><option value="mastered">已掌握</option></template>
-          <optgroup label="按错因"><option v-for="filter in errorFilters" :key="filter" :value="filter">{{ practiceStatusLabels[filter] }}</option></optgroup>
-          <optgroup v-if="!mistakeBook" label="按收藏原因"><option value="favorites">全部收藏</option><option v-for="(label, reason) in favoriteReasonLabels" :key="reason" :value="reason">{{ label }}</option></optgroup>
+          <optgroup v-if="!goodQuestions" label="按错因"><option v-for="filter in errorFilters" :key="filter" :value="filter">{{ practiceStatusLabels[filter] }}</option></optgroup>
+          <optgroup v-if="!mistakeBook && !goodQuestions" label="按收藏原因"><option value="favorites">全部收藏</option><option v-for="(label, reason) in favoriteReasonLabels" :key="reason" :value="reason">{{ label }}</option></optgroup>
         </select>
       </div>
     </div>

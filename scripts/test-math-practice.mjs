@@ -351,6 +351,10 @@ assert.equal(matchesPracticeStatus({ favorite: true, mastery: 'mastered' }, 'fav
 assert.equal(matchesPracticeStatus({ mastery: 'mastered' }, 'unmarked'), false)
 assert.equal(matchesPracticeStatus(undefined, 'unmarked'), true)
 assert.equal(matchesPracticeStatus(undefined, 'favorites'), false)
+const quickFavorite = { note: '', updatedAt: 100, reviews: 0, ...togglePracticeFavorite({ note: '', updatedAt: 100, reviews: 0 }) }
+assert.equal(matchesPracticeStatus(mergeProgress({}, { q: quickFavorite }).q, 'favorites'), true, '一键收藏无需先标记错因或选择收藏原因')
+assert.equal(matchesPracticeStatus(quickFavorite, 'pending'), false)
+assert.equal(togglePracticeFavorite(quickFavorite).favorite, false, '再次点击可以取消收藏')
 const favorite = normalizeProgress({ q: { favorite: true, note: '收藏笔记', updatedAt: 200, reviews: 0 } })
 assert.equal(mergeProgress({}, favorite).q.favorite, true, '备份合并保留收藏')
 assert.equal(mergeProgress(favorite, { q: { ...favorite.q, favorite: false, updatedAt: 300 } }).q.favorite, false, '取消收藏可以保存')

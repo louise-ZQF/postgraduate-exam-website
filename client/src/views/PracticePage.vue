@@ -21,6 +21,7 @@ import { practiceBreakpointKey, practiceLocationContext, readPracticeBreakpoints
 const props = withDefaults(defineProps<{ collection?: 'exams' | 'll880'; source: PracticeQuestion[] }>(), { collection: 'exams' })
 const isBook = props.collection === 'll880'
 const routeName = isBook ? 'll880' : 'practice'
+const favoriteTitle = isBook ? '我的收藏' : '好题收藏'
 const route = useRoute()
 const router = useRouter()
 const baseUrl = import.meta.env.BASE_URL
@@ -50,7 +51,7 @@ const lastLocation = computed(() => lastLocations.value.find(location => practic
 const resumeOptions = computed(() => lastLocations.value.map((location, index) => {
   const q = questionById.get(location.questionId)!
   const title = q.bookId ? `${q.paperTitle} · ${q.source.replace('李林880 · ', '')}` : `${q.paperTitle ?? `${q.year} 年`} · ${q.kind === 'exercise' ? '补充练习' : '第'} ${q.number} 题`
-  const view = practiceLocationContext(location) === 'favorites' ? '收藏' : { all: '练习', review: '错题库', notes: '笔记', removed: '已移除' }[location.view]
+  const view = practiceLocationContext(location) === 'favorites' ? favoriteTitle : { all: '练习', review: '错题库', notes: '笔记', removed: '已移除' }[location.view]
   const date = new Date(location.updatedAt)
   const time = Number.isNaN(date.getTime()) ? '' : date.toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })
   return { key: practiceLocationContext(location), label: `${index ? '上一次' : '最近一次'} · ${view} · ${title}${time ? ` · ${time}` : ''}` }
@@ -72,7 +73,8 @@ const noteDrafts = reactive(new Map<string, string>())
 let noteSaveTimer: number | undefined
 let noteSaveStarted = 0
 const demoMode = ref(questions.length === 0)
-const mode = computed(() => route.query.view === 'removed' ? 'removed' : route.query.view === 'notes' ? 'notes' : route.query.view === 'review' ? 'review' : 'all')
+const goodQuestionView = computed(() => !isBook && route.query.view === 'favorites')
+const mode = computed(() => route.query.view === 'removed' ? 'removed' : route.query.view === 'notes' ? 'notes' : route.query.view === 'review' || goodQuestionView.value ? 'review' : 'all')
 const selectedYear = computed(() => {
   if (mode.value === 'review') return ''
   const requestedPaper = questions.find(q => paperKey(q) === String(route.query.paper ?? ''))
@@ -93,7 +95,8 @@ const selectedPaper = computed(() => {
 })
 const keyword = ref('')
 const normalizedKeyword = computed(() => keyword.value.trim().toLowerCase())
-const statusFilter = ref<PracticeStatus>(route.query.view === 'review' ? 'pending' : 'all')
+const defaultStatus = () => goodQuestionView.value ? 'favorites' : mode.value === 'review' ? 'pending' : 'all'
+const statusFilter = ref<PracticeStatus>(defaultStatus())
 const viewingFavorites = computed(() => mode.value === 'review' && isFavoriteFilter(statusFilter.value))
 const viewingMistakes = computed(() => mode.value === 'review' && !viewingFavorites.value)
 const typeFilter = ref('all')
@@ -158,7 +161,7 @@ const pendingCount = computed(() => visibleQuestions.value.filter(q => isPending
 const notedCount = computed(() => visibleQuestions.value.filter(q => hasNote(progress.value[q.id])).length)
 const favoriteCount = computed(() => visibleQuestions.value.filter(q => progress.value[q.id]?.favorite).length)
 const hiddenInScope = computed(() => questions.filter(q => hiddenMastered.value.has(q.id) && isCurrentScope(q)).length)
-const workspaceTitle = computed(() => mode.value === 'all' ? (papers.value.find(paper => paper.id === selectedPaper.value)?.title.replace('李林880 · ', '') ?? heading.value) : mode.value === 'review' ? viewingFavorites.value ? '我的收藏' : '错题库' : mode.value === 'notes' ? '题目笔记' : '已移除题目')
+const workspaceTitle = computed(() => mode.value === 'all' ? (papers.value.find(paper => paper.id === selectedPaper.value)?.title.replace('李林880 · ', '') ?? heading.value) : mode.value === 'review' ? viewingFavorites.value ? favoriteTitle : '错题库' : mode.value === 'notes' ? '题目笔记' : '已移除题目')
 const selectedMockPaper = computed(() => catalog.papers.some(paper => paper.id === selectedPaper.value && paper.series !== 'real'))
 const workspaceSubtitle = computed(() => mode.value === 'removed' ? '移除满 5 小时后自动清理，到期前可恢复。' : mode.value === 'all' ? isBook ? `2027 版 · ${selectedChapter.value?.types.length ?? 0} 个题型` : selectedMockPaper.value ? '模拟试卷与配套练习' : '数学二真题与配套练习' : `${isBook ? '李林 880' : '试卷题库'} · ${selectedYear.value ? papers.value.find(paper => paper.id === selectedPaper.value)?.title ?? '' : '全部' + (isBook ? '章节' : '试卷')}`)
 const masteredCount = computed(() => visibleQuestions.value.filter(q => progress.value[q.id]?.mastery === 'mastered').length)
@@ -218,7 +221,7 @@ const yearGroups = computed(() => [...new Set(queue.value.map(q => q.paperId ?? 
   return { id, title: group[0].paperTitle ?? `${group[0].year} 年数学二`, label, questions: group, sections }
 }))
 const displayGroups = computed(() => {
-  if (viewingMistakes.value) return groupMistakesByChapter(queue.value, ll880Chapters).map(group => ({
+  if (viewingMistakes.value || goodQuestionView.value) return groupMistakesByChapter(queue.value, ll880Chapters).map(group => ({
     ...group, sections: [{ id: group.id, title: '', questions: group.questions }],
   }))
   return viewingFavorites.value ? [] : yearGroups.value
@@ -262,7 +265,7 @@ function showHiddenMastered() {
 }
 restoreAutoHides()
 watch(statusFilter, value => { if (!resuming.value && (value === 'all' || value === 'mastered')) revealHidden() }, { flush: 'sync' })
-watch(mode, value => { statusFilter.value = value === 'review' ? 'pending' : 'all' })
+watch([mode, goodQuestionView], () => { statusFilter.value = defaultStatus() })
 watch([mode, selectedYear, selectedPaper, demoMode], () => {
   if (!resuming.value) revealedBreakpointId.value = ''
   restartQueue()
@@ -290,17 +293,23 @@ async function jumpToRoute() {
   }
 }
 watch(() => [route.query.year, route.query.paper, route.query.question, route.query.view], jumpToRoute)
-async function selectView(view: 'all' | 'review' | 'notes' | 'removed', targetYear = ['notes', 'removed'].includes(view) ? '' : selectedYear.value, targetPaper = view === 'all' ? selectedPaper.value : '') {
+async function selectView(view: PracticeLocation['view'] | 'favorites', targetYear = ['notes', 'removed'].includes(view) ? '' : selectedYear.value, targetPaper = view === 'all' ? selectedPaper.value : '') {
   finishLocationTracking()
   directoryOpen.value = false
-  if (view === 'review') statusFilter.value = 'pending'
+  if (view === 'favorites') statusFilter.value = 'favorites'
+  else if (view === 'review') statusFilter.value = 'pending'
   else if (view !== mode.value) statusFilter.value = 'all'
   typeFilter.value = 'all'
   levelFilter.value = 'all'
-  await router.push({ name: routeName, query: { ...(view !== 'all' ? { view } : {}), ...(targetYear && view !== 'review' ? { year: targetYear } : {}), ...(targetPaper && targetYear && targetPaper !== targetYear && view !== 'review' ? { paper: targetPaper } : {}) } })
+  const showPaper = view !== 'review' && view !== 'favorites' && targetYear
+  await router.push({ name: routeName, query: { ...(view !== 'all' ? { view } : {}), ...(showPaper ? { year: targetYear } : {}), ...(showPaper && targetPaper && targetPaper !== targetYear ? { paper: targetPaper } : {}) } })
   await jumpToRoute()
 }
-async function selectFavorites() { await selectView('review'); statusFilter.value = 'favorites' }
+async function selectFavorites() {
+  if (!isBook) return selectView('favorites')
+  await selectView('review')
+  statusFilter.value = 'favorites'
+}
 type ProgressPatch = Partial<Omit<QuestionProgress, 'deletedAt' | 'updatedAt'>>
 function persist(id: string, patch: ProgressPatch | ((previous: QuestionProgress) => ProgressPatch | undefined)) {
   if (!demoMode.value) progress.value = mergeProgress(readPracticeProgress(), progress.value)
@@ -363,7 +372,7 @@ function changeFavorite(id: string, reason?: FavoriteReason) {
   else saveAutoHides()
   const checkFilter = isFavoriteFilter(statusFilter.value) || (markedMissedPoint && statusFilter.value !== 'unmarked')
   if (checkFilter && queueIdSet.value.has(id) && !matchesQuestion(questionById.get(id)!)) removeFromQueue(id)
-  notice.value = markedMissedPoint ? missedPointNotice : updated?.favorite ? '已更新收藏原因。' : '已取消收藏。'
+  notice.value = markedMissedPoint ? missedPointNotice : updated?.favorite ? reason ? '已更新收藏原因。' : '已加入好题收藏。' : '已取消收藏。'
 }
 function recordAttempt(id: string, correct: boolean | undefined) {
   if (correct === false) mark(id, 'wrong')
@@ -413,7 +422,7 @@ const workbookTitle = computed(() => {
 function workbookSections(): WorkbookSection[] {
   const includeSource = mode.value !== 'all' || isBook || queue.value.some(question => question.kind !== 'original')
   if (!isBook && mode.value === 'all') return workbookPaperSections(queue.value, includeSource)
-  if (viewingFavorites.value) return [{ title: '', questions: queue.value.map(question => workbookQuestion(question, includeSource)) }]
+  if (viewingFavorites.value && !goodQuestionView.value) return [{ title: '', questions: queue.value.map(question => workbookQuestion(question, includeSource)) }]
   return displayGroups.value.flatMap(group => group.sections.map(section => ({
     title: displayGroups.value.length === 1 && group.title === workspaceTitle.value ? section.title : [group.title, section.title].filter(Boolean).join(' · '),
     questions: section.questions.map(question => workbookQuestion(question, includeSource)),
@@ -474,8 +483,9 @@ async function resumeLocation(saved: PracticeLocation | undefined, exact = false
   let resumedId = ''
   try {
     directoryOpen.value = false
+    const view = !isBook && practiceLocationContext(saved) === 'favorites' ? 'favorites' : saved.view
     await router.push({ name: routeName, query: {
-      ...(saved.view !== 'all' ? { view: saved.view } : {}),
+      ...(view !== 'all' ? { view } : {}),
       ...(saved.year ? { year: saved.year } : {}),
       ...(saved.paper && saved.paper !== saved.year ? { paper: saved.paper } : {}),
     } })
@@ -577,10 +587,10 @@ onBeforeUnmount(() => {
         </button>
         <div id="directory-content" class="directory-content" :class="{ open: directoryOpen }">
           <div class="directory-brand"><strong>{{ isBook ? '李林 880' : '试卷题库' }}</strong><span>{{ retainedCount }} 题</span></div>
-          <nav class="collection-nav" aria-label="错题集合">
+          <nav class="collection-nav" :class="{ 'exam-collections': !isBook }" aria-label="练习与复习">
             <button :aria-pressed="mode === 'all'" :class="{ active: mode === 'all' }" @click="selectView('all')"><PracticeIcon name="book" />{{ isBook ? '章节练习' : '试卷练习' }}<span>{{ allDisplayCount }}</span></button>
             <button :aria-pressed="viewingMistakes" :class="{ active: viewingMistakes }" @click="selectView('review')"><PracticeIcon name="repeat" />错题库<span>{{ pendingCount }}</span></button>
-            <button :aria-pressed="viewingFavorites" :class="{ active: viewingFavorites }" @click="selectFavorites"><PracticeIcon name="star" />我的收藏<span>{{ favoriteCount }}</span></button>
+            <button :aria-pressed="viewingFavorites" :class="{ active: viewingFavorites }" @click="selectFavorites"><PracticeIcon name="star" />{{ favoriteTitle }}<span>{{ favoriteCount }}</span></button>
             <button :aria-pressed="mode === 'notes'" :class="{ active: mode === 'notes' }" @click="selectView('notes')"><PracticeIcon name="note" />题目笔记<span>{{ notedCount }}</span></button>
             <button :aria-pressed="mode === 'removed'" :class="{ active: mode === 'removed' }" @click="selectView('removed')"><PracticeIcon name="trash" />已移除题目<span>{{ removedCount }}</span></button>
           </nav>
@@ -622,16 +632,16 @@ onBeforeUnmount(() => {
           <div class="chapter-filter-controls"><label>题型<select v-model="typeFilter" aria-label="按具体题型筛选"><option value="all">全部题型</option><option v-for="item in chapterTypes" :key="item.id" :value="item.id">{{ item.order }}. {{ item.title }}</option></select></label><label>分层<select v-model="levelFilter" aria-label="按原书基础综合拓展筛选"><option value="all">基础、综合与拓展</option><option v-for="level in ['基础题', '综合题', '拓展题']" :key="level" :value="level">{{ level }}</option></select></label></div>
           <a v-if="selectedChapter.sourceFile" :href="`${baseUrl}${selectedChapter.sourceFile}`" target="_blank" rel="noopener">原分类总结<PracticeIcon name="arrow" /></a>
         </section>
-        <PracticeToolbar v-model:status="statusFilter" v-model:keyword="keyword" :count="queue.length" :marked="markedInQueue" :hidden="viewingMistakes ? 0 : hiddenInScope" :removed="mode === 'removed'" :notes="mode === 'notes'" :mistake-book="viewingMistakes" @reveal="showHiddenMastered" />
+        <PracticeToolbar v-model:status="statusFilter" v-model:keyword="keyword" :count="queue.length" :marked="markedInQueue" :hidden="viewingMistakes || goodQuestionView ? 0 : hiddenInScope" :removed="mode === 'removed'" :notes="mode === 'notes'" :mistake-book="viewingMistakes" :good-questions="goodQuestionView" @reveal="showHiddenMastered" />
         <div v-if="queue.length" class="question-list">
-          <div v-if="viewingFavorites" class="year-questions review-questions"><PracticeQuestionCard v-for="(question, index) in queue" :key="`${round}-${question.id}`" :question="question" :index="index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :manageable="!demoMode" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div>
-          <section v-for="group in displayGroups" :id="`practice-year-${group.id}`" :key="group.id" class="year-section" :class="{ 'single-paper': !viewingMistakes && displayGroups.length === 1 }" :aria-labelledby="`year-title-${group.id}`">
+          <div v-if="viewingFavorites && !goodQuestionView" class="year-questions review-questions"><PracticeQuestionCard v-for="(question, index) in queue" :key="`${round}-${question.id}`" :question="question" :index="index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :manageable="!demoMode" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div>
+          <section v-for="group in displayGroups" :id="`practice-year-${group.id}`" :key="group.id" class="year-section" :class="{ 'single-paper': mode !== 'review' && displayGroups.length === 1 }" :aria-labelledby="`year-title-${group.id}`">
             <header class="paper-heading"><div><span class="paper-label">{{ group.label }}</span><h2 :id="`year-title-${group.id}`">{{ group.title }}{{ mode === 'removed' ? ' · 已移除题目' : mode === 'notes' ? ' · 笔记题目' : '' }}</h2></div><span>{{ group.questions.length }} 题</span></header>
-            <section v-for="section in group.sections" :key="section.id" class="type-section" :aria-label="section.title || group.title"><h3 v-if="section.title" class="type-heading">{{ section.title }}<small>{{ section.questions.length }} 题</small></h3><div class="year-questions"><PracticeQuestionCard v-for="(question, index) in section.questions" :key="`${round}-${question.id}`" :question="question" :index="index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="!viewingMistakes && Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :show-note="mode === 'notes' || mode === 'removed'" :manageable="!demoMode" :mistake-book="viewingMistakes" :removed="mode === 'removed'" @remove-mistake="removeMistake" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div></section>
+            <section v-for="section in group.sections" :key="section.id" class="type-section" :aria-label="section.title || group.title"><h3 v-if="section.title" class="type-heading">{{ section.title }}<small>{{ section.questions.length }} 题</small></h3><div class="year-questions"><PracticeQuestionCard v-for="(question, index) in section.questions" :key="`${round}-${question.id}`" :question="question" :index="index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="!viewingMistakes && Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :show-note="mode === 'notes' || mode === 'removed'" :manageable="!demoMode" :mistake-book="viewingMistakes" :quick-favorite="!isBook" :removed="mode === 'removed'" @remove-mistake="removeMistake" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div></section>
           </section>
-          <footer class="paper-end"><strong>{{ mode === 'review' ? viewingFavorites ? '我的收藏 · 本页结束' : '错题库 · 本页结束' : mode === 'removed' ? '已移除题目 · 本页结束' : mode === 'notes' ? '笔记汇总 · 本页结束' : `${paperScope} · ${isBook ? '本章' : '本卷'}结束` }}</strong></footer>
+          <footer class="paper-end"><strong>{{ mode === 'review' ? viewingFavorites ? `${favoriteTitle} · 本页结束` : '错题库 · 本页结束' : mode === 'removed' ? '已移除题目 · 本页结束' : mode === 'notes' ? '笔记汇总 · 本页结束' : `${paperScope} · ${isBook ? '本章' : '本卷'}结束` }}</strong></footer>
         </div>
-        <section v-else class="empty-state"><PracticeIcon :name="mode === 'review' ? 'check' : 'book'" /><h2>{{ mode === 'removed' ? '暂无符合条件的已移除题目' : mode === 'notes' ? '暂无符合条件的笔记题目' : mode === 'review' ? viewingFavorites ? '暂无符合条件的收藏题' : '没有符合条件的错题' : questions.length ? '没有符合筛选条件的题目' : '准备好收集你的第一道错题' }}</h2><p>{{ mode === 'removed' ? '移除的题目保留 5 小时，到期前可恢复；清理后不再显示。' : mode === 'notes' ? '在题目下方写下笔记后，会自动收集到这里；也可以调整目录、状态或搜索条件。' : mode === 'review' ? viewingFavorites ? '在题目下方直接点选收藏原因。' : '标记任一错因或答错选择题后，题目会收录到错题里。' : questions.length ? '试试其他目录、状态，或清空搜索关键词。' : '上传题目时附上年份，我会把题干、答案和解析一起录入。' }}</p><button v-if="mode !== 'all'" class="primary-button" @click="selectView('all')">{{ isBook ? '返回 880 章节' : '返回错题本' }}</button></section>
+        <section v-else class="empty-state"><PracticeIcon :name="mode === 'review' ? 'check' : 'book'" /><h2>{{ mode === 'removed' ? '暂无符合条件的已移除题目' : mode === 'notes' ? '暂无符合条件的笔记题目' : mode === 'review' ? viewingFavorites ? '暂无符合条件的收藏题' : '没有符合条件的错题' : questions.length ? '没有符合筛选条件的题目' : '准备好收集你的第一道错题' }}</h2><p>{{ mode === 'removed' ? '移除的题目保留 5 小时，到期前可恢复；清理后不再显示。' : mode === 'notes' ? '在题目下方写下笔记后，会自动收集到这里；也可以调整目录、状态或搜索条件。' : mode === 'review' ? viewingFavorites ? favoriteCount ? '试试切换收藏原因或清空搜索关键词。' : isBook ? '在题目下方直接点选收藏原因。' : '在试卷题目下方点击「收藏好题」，就能在这里找到。' : '标记任一错因或答错选择题后，题目会收录到错题里。' : questions.length ? '试试其他目录、状态，或清空搜索关键词。' : '上传题目时附上年份，我会把题干、答案和解析一起录入。' }}</p><button v-if="mode !== 'all'" class="primary-button" @click="selectView('all')">{{ isBook ? '返回 880 章节' : goodQuestionView ? '返回试卷练习' : '返回错题本' }}</button></section>
         <p v-if="notice" class="notice" role="status" aria-live="polite">{{ notice }}<button v-if="undoRemovalId && notice.startsWith('已移除')" @click="restoreQuestion(undoRemovalId)">撤销</button></p>
       </main>
     </div>

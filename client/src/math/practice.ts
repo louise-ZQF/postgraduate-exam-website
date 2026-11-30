@@ -156,8 +156,9 @@ export function matchesPracticeStatus(item: QuestionProgress | undefined, status
 }
 
 export function togglePracticeFavorite(item: QuestionProgress, reason?: FavoriteReason): Pick<QuestionProgress, 'favorite' | 'favoriteReasons'> {
+  if (!reason) return { favorite: !item.favorite, favoriteReasons: undefined }
   const previous = item.favoriteReasons ?? []
-  const reasons: FavoriteReason[] = reason ? previous.includes(reason) ? previous.filter(value => value !== reason) : [...previous, reason] : []
+  const reasons: FavoriteReason[] = previous.includes(reason) ? previous.filter(value => value !== reason) : [...previous, reason]
   return { favorite: reasons.length > 0, favoriteReasons: reasons.length ? reasons : undefined }
 }
 

@@ -7,7 +7,7 @@ import { Bookmark, BookText, Calculator, ChevronsDownUp, CircleCheck, CircleX, E
 import { practiceImageUrl } from '@/math/practiceImage'
 import { favoriteReasonLabels, getMistakeReason, manualErrorReasons, masteryLabels, MISSED_POINT_FAVORITE, MISSED_POINT_MASTERY, REMOVED_RETENTION_MS, type FavoriteReason, type ManualMastery, type PracticeQuestion, type QuestionImage, type QuestionProgress } from '@/math/practice'
 
-const props = defineProps<{ question: PracticeQuestion; index: number; progress?: QuestionProgress; noteDrafts: ReadonlyMap<string, string>; storageFailed: boolean; showNote?: boolean; removed?: boolean; manageable?: boolean; mistakeBook?: boolean; autoHidePending?: boolean; breakpoint?: boolean; collapseRequest: number }>()
+const props = defineProps<{ question: PracticeQuestion; index: number; progress?: QuestionProgress; noteDrafts: ReadonlyMap<string, string>; storageFailed: boolean; showNote?: boolean; removed?: boolean; manageable?: boolean; mistakeBook?: boolean; quickFavorite?: boolean; autoHidePending?: boolean; breakpoint?: boolean; collapseRequest: number }>()
 const emit = defineEmits<{ mark: [id: string, mastery: ManualMastery]; favorite: [id: string, reason?: FavoriteReason]; attempt: [id: string, correct: boolean | undefined]; note: [id: string, note: string]; noteBlur: []; remove: [id: string]; removeMistake: [id: string]; restore: [id: string]; collapseAll: [trigger: HTMLButtonElement]; preview: [image: QuestionImage, trigger: HTMLElement]; toggleBreakpoint: [id: string] }>()
 function previewImage(picture: QuestionImage, event: MouseEvent) {
   emit('preview', { ...picture, src: practiceImageUrl(picture.src) }, event.currentTarget as HTMLElement)
@@ -127,9 +127,10 @@ const displayedMastery = computed(() => props.mistakeBook ? getMistakeReason(pro
         <button v-if="mistakeBook && manageable" type="button" class="remove-mistake" title="移出错题库并将原题标为掌握" @click="emit('removeMistake', question.id)"><Trash2 aria-hidden="true" />删除错题</button>
       </div>
       <div v-if="manageable" class="favorite-controls" role="group" aria-label="收藏原因（可多选）">
-        <span class="favorite-caption"><Star aria-hidden="true" />收藏</span>
+        <button v-if="quickFavorite" class="favorite-reason quick-favorite" type="button" aria-label="收藏好题" :aria-pressed="Boolean(progress?.favorite)" :title="progress?.favorite ? '取消收藏' : '加入好题收藏'" @click="emit('favorite', question.id)"><Star aria-hidden="true" />{{ progress?.favorite ? '已收藏' : '收藏好题' }}</button>
+        <span v-else class="favorite-caption"><Star aria-hidden="true" />收藏</span>
         <button v-for="(label, reason) in favoriteReasonLabels" :key="reason" class="favorite-reason" type="button" :aria-pressed="reasons.includes(reason)" :title="reason === MISSED_POINT_FAVORITE && !reasons.includes(reason) ? '同时标为错题并收藏' : undefined" @click="emit('favorite', question.id, reason)">{{ label }}</button>
-        <button v-if="progress?.favorite" class="clear-favorite" type="button" aria-label="取消收藏" @click="emit('favorite', question.id)">{{ reasons.length ? '取消收藏' : '已收藏 · 取消' }}</button>
+        <button v-if="!quickFavorite && progress?.favorite" class="clear-favorite" type="button" aria-label="取消收藏" @click="emit('favorite', question.id)">{{ reasons.length ? '取消收藏' : '已收藏 · 取消' }}</button>
       </div>
     </div>
     <section v-if="question.answerAvailable !== false && (answerOpen || explanationOpen)" ref="answerPanel" :id="`answer-${question.id}`" class="answer-panel" aria-label="答案与解析">
@@ -187,6 +188,7 @@ summary::-webkit-details-marker { display: none; }
 .favorite-controls { flex-basis: 100%; flex-wrap: wrap; gap: 8px; }
 .favorite-caption { display: inline-flex; align-items: center; gap: 6px; margin: 0 4px; color: var(--ink-soft); font-size: 13px; white-space: nowrap; }
 .favorite-reason { min-height: 36px; padding: 0 10px; border-radius: 8px; font-size: 13px; }
+.quick-favorite { min-height: 44px; }
 .favorite-reason[aria-pressed="true"] { border-color: #d8ae69; color: var(--warning); background: var(--warning-tint); }
 .clear-favorite { min-height: 36px; border: 0; padding: 0 6px; background: transparent; color: var(--ink-soft); font-size: 12px; white-space: nowrap; }
 .clear-favorite:hover { color: var(--danger); text-decoration: underline; }
