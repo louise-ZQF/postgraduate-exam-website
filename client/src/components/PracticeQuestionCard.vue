@@ -3,11 +3,11 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import MathMarkdown from '@/components/MathMarkdown.vue'
 import PracticeIcon from '@/components/PracticeIcon.vue'
 import PracticeNoteEditor from '@/components/PracticeNoteEditor.vue'
-import { Bookmark, BookText, Calculator, ChevronsDownUp, CircleCheck, CircleX, Ellipsis, ExternalLink, Eye, NotebookText, RotateCcw, Star, Tag, Trash2 } from '@lucide/vue'
+import { Bookmark, BookText, Calculator, ChevronDown, ChevronsDownUp, CircleCheck, CircleX, Ellipsis, ExternalLink, Eye, Flag, NotebookText, RotateCcw, Star, Tag, Trash2 } from '@lucide/vue'
 import { practiceImageUrl } from '@/math/practiceImage'
 import { favoriteReasonLabels, getMistakeReason, manualErrorReasons, masteryLabels, MISSED_POINT_FAVORITE, MISSED_POINT_MASTERY, REMOVED_RETENTION_MS, type FavoriteReason, type ManualMastery, type PracticeQuestion, type QuestionImage, type QuestionProgress } from '@/math/practice'
 
-const props = defineProps<{ question: PracticeQuestion; index: number; progress?: QuestionProgress; noteDrafts: ReadonlyMap<string, string>; storageFailed: boolean; showNote?: boolean; removed?: boolean; manageable?: boolean; mistakeBook?: boolean; quickFavorite?: boolean; autoHidePending?: boolean; breakpoint?: boolean; collapseRequest: number }>()
+const props = defineProps<{ question: PracticeQuestion; index: number; progress?: QuestionProgress; noteDrafts: ReadonlyMap<string, string>; storageFailed: boolean; showNote?: boolean; removed?: boolean; manageable?: boolean; mistakeBook?: boolean; examLayout?: boolean; autoHidePending?: boolean; breakpoint?: boolean; collapseRequest: number }>()
 const emit = defineEmits<{ mark: [id: string, mastery: ManualMastery]; favorite: [id: string, reason?: FavoriteReason]; attempt: [id: string, correct: boolean | undefined]; note: [id: string, note: string]; noteBlur: []; remove: [id: string]; removeMistake: [id: string]; restore: [id: string]; collapseAll: [trigger: HTMLButtonElement]; preview: [image: QuestionImage, trigger: HTMLElement]; toggleBreakpoint: [id: string] }>()
 function previewImage(picture: QuestionImage, event: MouseEvent) {
   emit('preview', { ...picture, src: practiceImageUrl(picture.src) }, event.currentTarget as HTMLElement)
@@ -16,9 +16,20 @@ const answerOpen = ref(false)
 const explanationOpen = ref(false)
 const knowledgeMenu = ref<HTMLDetailsElement>()
 const managementMenu = ref<HTMLDetailsElement>()
+const statusMenu = ref<HTMLElement>()
+const favoritesMenu = ref<HTMLElement>()
 function closeMenu(event: FocusEvent) {
   const menu = event.currentTarget as HTMLDetailsElement
   if (!menu.contains(event.relatedTarget as Node | null)) menu.open = false
+}
+function dismissMenu(element: HTMLElement | undefined, restoreFocus = false) {
+  if (!(element instanceof HTMLDetailsElement) || !element.open) return
+  if (restoreFocus) element.querySelector('summary')?.focus()
+  element.open = false
+}
+function setMastery(status: ManualMastery) {
+  dismissMenu(statusMenu.value, true)
+  emit('mark', props.question.id, status)
 }
 function manageQuestion() {
   if (managementMenu.value) managementMenu.value.open = false
@@ -78,6 +89,8 @@ watch(() => props.collapseRequest, () => {
   noteOpen.value = false
   if (knowledgeMenu.value) knowledgeMenu.value.open = false
   if (managementMenu.value) managementMenu.value.open = false
+  dismissMenu(statusMenu.value)
+  dismissMenu(favoritesMenu.value)
 })
 const note = computed(() => props.noteDrafts.get(props.question.id) ?? props.progress?.note ?? '')
 const notePresent = computed(() => Boolean(note.value.trim()))
@@ -87,20 +100,20 @@ const removalDeadlineLabel = computed(() => props.removed && props.progress?.rem
 const showResult = computed(() => answerOpen.value || explanationOpen.value || Boolean(selectedOption.value))
 const knowledgeItems = computed(() => props.question.questionTypes?.length ? props.question.questionTypes.map(item => ({ title: item.title, detail: item.references.join('、') })) : [{ title: props.question.topic, detail: '' }])
 const lastUpdated = computed(() => props.progress?.updatedAt ? new Date(props.progress.updatedAt).toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }).replaceAll('/', '-') : '')
-const statuses = computed<readonly ManualMastery[]>(() => props.mistakeBook ? manualErrorReasons : [...manualErrorReasons, 'mastered'])
+const statuses = computed<readonly ManualMastery[]>(() => props.mistakeBook || props.examLayout ? manualErrorReasons : [...manualErrorReasons, 'mastered'])
 const displayedMastery = computed(() => props.mistakeBook ? getMistakeReason(props.progress) : props.progress?.mastery)
 </script>
 
 <template>
-  <article :id="question.id" class="question-card" tabindex="-1" :aria-labelledby="`title-${question.id}`">
+  <article :id="question.id" class="question-card" :class="{ 'exam-question': examLayout }" tabindex="-1" :aria-labelledby="`title-${question.id}`">
     <header class="question-meta">
       <span class="question-index">{{ question.number }}</span>
-      <div class="question-source"><a v-if="question.sourceUrl" :href="question.sourceUrl" target="_blank" rel="noopener">{{ question.source }}<ExternalLink /></a><span v-else>{{ question.source }}</span><span v-if="question.exerciseIndex" class="exam-number">{{ question.paperId ? '原题' : '真题' }} {{ question.examNumber }} · 练习 {{ question.exerciseIndex }}</span></div>
+      <div class="question-source" :title="examLayout ? question.source : undefined"><a v-if="question.sourceUrl" :href="question.sourceUrl" target="_blank" rel="noopener">{{ question.source }}<ExternalLink /></a><span v-else>{{ question.source }}</span><span v-if="question.exerciseIndex" class="exam-number">{{ question.paperId ? '原题' : '真题' }} {{ question.examNumber }} · 练习 {{ question.exerciseIndex }}</span></div>
       <span v-if="displayedMastery" class="mastery-record" :class="{ 'error-record': displayedMastery !== 'mastered' }" :title="`最近更新 ${lastUpdated}`">{{ displayedMastery === 'mastered' ? '已掌握' : masteryLabels[displayedMastery] }}<span v-if="lastUpdated"> · {{ lastUpdated }}</span></span>
       <details ref="knowledgeMenu" class="question-knowledge" @focusout="closeMenu" @keydown.esc="knowledgeMenu && (knowledgeMenu.open = false)"><summary><Tag /><span>相关知识点</span><small>{{ knowledgeItems.length }}</small></summary><div class="knowledge-panel"><strong>{{ question.topic }}</strong><p v-if="question.bookId" class="knowledge-level">{{ question.level }} · {{ question.type === 'choice' ? '选择题' : question.type === 'fill' ? '填空题' : '解答题' }}</p><div v-for="item in knowledgeItems" :key="item.title"><span>{{ item.title }}</span><small v-if="item.detail">{{ item.detail }}</small></div></div></details>
       <div v-if="manageable" class="question-meta-actions">
-        <button class="breakpoint-toggle" :class="{ 'is-breakpoint': breakpoint }" type="button" @click="emit('toggleBreakpoint', question.id)">
-          <Bookmark aria-hidden="true" />{{ breakpoint ? '取消断点' : '设为断点' }}
+        <button class="breakpoint-toggle" :class="{ 'is-breakpoint': breakpoint }" type="button" :aria-label="breakpoint ? '取消断点' : '设为断点'" :title="examLayout ? breakpoint ? '取消断点' : '设为断点' : undefined" @click="emit('toggleBreakpoint', question.id)">
+          <Bookmark aria-hidden="true" /><span>{{ breakpoint ? '取消断点' : '设为断点' }}</span>
         </button>
         <details v-if="!mistakeBook" ref="managementMenu" class="question-management" @focusout="closeMenu" @keydown.esc="managementMenu && (managementMenu.open = false)"><summary aria-label="更多题目操作" title="更多操作"><Ellipsis /></summary><div class="management-panel"><button class="question-manage" :class="{ restore: removed }" @click="manageQuestion"><RotateCcw v-if="removed" /><Trash2 v-else />{{ removed ? '恢复题目' : '移除题目' }}</button></div></details>
       </div>
@@ -120,18 +133,27 @@ const displayedMastery = computed(() => props.mistakeBook ? getMistakeReason(pro
     <p v-if="selectedOption && question.correctOption" class="choice-feedback" :class="selectedOption === question.correctOption ? 'correct' : 'incorrect'" role="status" aria-live="polite"><PracticeIcon :name="selectedOption === question.correctOption ? 'check' : 'unknown'" />{{ selectedOption === question.correctOption ? `回答正确，答案是 ${question.correctOption}` : `回答错误，你选了 ${selectedOption}，正确答案是 ${question.correctOption}` }}</p>
     <div class="question-actions">
       <div class="reading-controls"><button class="note-toggle" :class="{ 'has-note': notePresent }" :aria-label="notePresent ? '查看错因笔记（已有笔记）' : '记录错因笔记'" :aria-expanded="noteOpen" :aria-controls="`note-${question.id}`" @click="noteOpen = !noteOpen"><NotebookText /><span>笔记</span></button><template v-if="question.answerAvailable !== false"><button class="answer-toggle" :class="{ active: answerOpen }" :aria-label="answerOpen ? '收起答案' : '查看答案'" :aria-expanded="answerOpen" :aria-controls="`answer-${question.id}`" @click="answerOpen = !answerOpen"><Eye />答案</button><button class="explanation-toggle" :class="{ active: explanationOpen }" :aria-label="explanationOpen ? '收起解析' : '查看解析'" :aria-expanded="explanationOpen" :aria-controls="`answer-${question.id}`" @click="explanationOpen = !explanationOpen"><BookText />解析</button></template>
-        <button type="button" class="collapse-all" title="收起当前列表所有题目的展开内容" @click="emit('collapseAll', $event.currentTarget as HTMLButtonElement)"><ChevronsDownUp aria-hidden="true" />一键收起</button>
+        <button v-if="!examLayout" type="button" class="collapse-all" title="收起当前列表所有题目的展开内容" @click="emit('collapseAll', $event.currentTarget as HTMLButtonElement)"><ChevronsDownUp aria-hidden="true" />一键收起</button>
       </div>
+      <button v-if="examLayout && manageable" class="quick-favorite" type="button" aria-label="收藏好题" :aria-pressed="Boolean(progress?.favorite)" :title="progress?.favorite ? '取消收藏' : '加入好题收藏'" @click="emit('favorite', question.id)"><Star aria-hidden="true" />{{ progress?.favorite ? '已收藏' : '收藏好题' }}</button>
       <div class="mastery-controls" role="group" :aria-label="`第 ${index} 题做题状态`">
-        <button v-for="status in statuses" :key="status" :class="[status, { marked: displayedMastery === status }]" :aria-pressed="displayedMastery === status" :title="status === MISSED_POINT_MASTERY ? '同时标为错题并收藏' : undefined" @click="emit('mark', question.id, status)"><CircleCheck v-if="status === 'mastered'" /><Calculator v-else-if="status === 'calculation-error'" /><CircleX v-else />{{ masteryLabels[status] }}</button>
+        <component :is="examLayout ? 'details' : 'div'" ref="statusMenu" class="mastery-statuses" @focusout="examLayout && closeMenu($event)" @keydown.esc.stop="dismissMenu(statusMenu, true)">
+          <summary v-if="examLayout" :class="{ 'has-error': displayedMastery && displayedMastery !== 'mastered' }"><Flag aria-hidden="true" />错因<ChevronDown aria-hidden="true" /></summary>
+          <div class="mastery-status-options">
+            <button v-for="status in statuses" :key="status" :class="[status, { marked: displayedMastery === status }]" :aria-pressed="displayedMastery === status" :title="status === MISSED_POINT_MASTERY ? '同时标为错题并收藏' : undefined" @click="setMastery(status)"><CircleCheck v-if="status === 'mastered'" aria-hidden="true" /><Calculator v-else-if="status === 'calculation-error'" aria-hidden="true" /><CircleX v-else aria-hidden="true" />{{ masteryLabels[status] }}</button>
+          </div>
+        </component>
+        <button v-if="examLayout && !mistakeBook" class="mastered" :class="{ marked: displayedMastery === 'mastered' }" :aria-pressed="displayedMastery === 'mastered'" @click="setMastery('mastered')"><CircleCheck aria-hidden="true" />掌握</button>
         <button v-if="mistakeBook && manageable" type="button" class="remove-mistake" title="移出错题库并将原题标为掌握" @click="emit('removeMistake', question.id)"><Trash2 aria-hidden="true" />删除错题</button>
       </div>
-      <div v-if="manageable" class="favorite-controls" role="group" aria-label="收藏原因（可多选）">
-        <button v-if="quickFavorite" class="favorite-reason quick-favorite" type="button" aria-label="收藏好题" :aria-pressed="Boolean(progress?.favorite)" :title="progress?.favorite ? '取消收藏' : '加入好题收藏'" @click="emit('favorite', question.id)"><Star aria-hidden="true" />{{ progress?.favorite ? '已收藏' : '收藏好题' }}</button>
-        <span v-else class="favorite-caption"><Star aria-hidden="true" />收藏</span>
-        <button v-for="(label, reason) in favoriteReasonLabels" :key="reason" class="favorite-reason" type="button" :aria-pressed="reasons.includes(reason)" :title="reason === MISSED_POINT_FAVORITE && !reasons.includes(reason) ? '同时标为错题并收藏' : undefined" @click="emit('favorite', question.id, reason)">{{ label }}</button>
-        <button v-if="!quickFavorite && progress?.favorite" class="clear-favorite" type="button" aria-label="取消收藏" @click="emit('favorite', question.id)">{{ reasons.length ? '取消收藏' : '已收藏 · 取消' }}</button>
-      </div>
+      <component v-if="manageable" :is="examLayout ? 'details' : 'div'" ref="favoritesMenu" class="favorite-controls" @focusout="examLayout && closeMenu($event)" @keydown.esc.stop="dismissMenu(favoritesMenu, true)">
+        <summary v-if="examLayout" :class="{ 'has-reasons': reasons.length }"><Tag aria-hidden="true" />收藏标签<ChevronDown aria-hidden="true" /></summary>
+        <div class="favorite-tags" role="group" aria-label="收藏原因（可多选）">
+          <span v-if="!examLayout" class="favorite-caption"><Star aria-hidden="true" />收藏</span>
+          <button v-for="(label, reason) in favoriteReasonLabels" :key="reason" class="favorite-reason" type="button" :aria-pressed="reasons.includes(reason)" :title="reason === MISSED_POINT_FAVORITE && !reasons.includes(reason) ? '同时标为错题并收藏' : undefined" @click="emit('favorite', question.id, reason)">{{ label }}</button>
+          <button v-if="!examLayout && progress?.favorite" class="clear-favorite" type="button" aria-label="取消收藏" @click="emit('favorite', question.id)">{{ reasons.length ? '取消收藏' : '已收藏 · 取消' }}</button>
+        </div>
+      </component>
     </div>
     <section v-if="question.answerAvailable !== false && (answerOpen || explanationOpen)" ref="answerPanel" :id="`answer-${question.id}`" class="answer-panel" aria-label="答案与解析">
       <template v-if="question.answerImages?.length"><h4>原书答案与解析</h4><div class="source-images"><button v-for="picture in question.answerImages" :key="picture.src" type="button" class="image-preview-trigger" :aria-label="`${picture.alt}，放大预览`" @click="previewImage(picture, $event)"><img :src="practiceImageUrl(picture.src)" :alt="picture.alt" :width="picture.width" :height="picture.height" loading="lazy" decoding="async" /></button></div></template>
@@ -196,4 +218,121 @@ summary::-webkit-details-marker { display: none; }
 .mastery-controls .mastered.marked { border-color: #45b078; background: #dff9e9; color: #227346; }
 .answer-panel { margin: 16px 0 0; border-top: 1px solid var(--line); padding: 18px 0 4px; font-size: 16px; line-height: 1.8; }.answer-panel h4 { margin: 0 0 8px; color: var(--ink); font-size: 14px; font-weight: 600; }.answer-panel h4:not(:first-child) { margin-top: 18px; }.choice-feedback { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.6; }.choice-feedback.correct { background: var(--success-tint); color: var(--success); }.choice-feedback.incorrect { background: var(--danger-tint); color: var(--danger); }
 .auto-hide-hint { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.mastery-status-options, .favorite-tags { display: contents; }
+.exam-question {
+  --ink: var(--exam-ink);
+  --ink-soft: var(--exam-muted);
+  --line: var(--exam-line);
+  scroll-margin-top: 82px;
+  border-color: var(--line);
+  border-radius: 12px;
+  padding: 18px 24px 8px;
+  background: var(--paper);
+  box-shadow: 0 1px 2px #26342608;
+}
+.exam-question .question-meta { gap: 3px 10px; min-height: 44px; }
+.exam-question .question-index {
+  min-width: 36px;
+  height: 34px;
+  border-color: transparent;
+  border-radius: 6px;
+  background: var(--exam-surface);
+  color: var(--accent-dark);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.exam-question .question-source { flex: 1 1 0; max-width: none; font-size: 13px; }
+.exam-question .mastery-record { font-size: 12px; }
+.exam-question .question-meta-actions { flex-shrink: 0; gap: 0; margin-inline-start: 0; }
+.exam-question .question-knowledge summary { min-height: 44px; gap: 6px; padding: 0 6px; font-size: 13px; }
+.exam-question .question-knowledge summary small { display: none; }
+.exam-question .knowledge-panel { right: 0; left: auto; }
+.exam-question .breakpoint-toggle, .exam-question .question-management summary { width: 44px; min-height: 44px; justify-content: center; }
+.exam-question .breakpoint-toggle > span { display: none; }
+.exam-question .question-stem { margin: 15px 0 18px; }
+.exam-question .question-stem :deep(.katex-display) { margin: 16px 0; }
+.exam-question .options { gap: 8px 12px; margin-bottom: 16px; }
+.exam-question .option { border-color: var(--line); border-radius: 7px; font-size: 17px; }
+.exam-question .option.correct { border-color: #48ad77; }
+.exam-question .option.wrong { border-color: var(--danger); }
+.exam-question .option-key { color: var(--ink-soft); font-size: 13px; font-weight: 660; }
+.exam-question .question-actions {
+  justify-content: flex-start;
+  gap: 0 6px;
+  border-top-color: var(--line);
+  padding-top: 5px;
+}
+.exam-question .reading-controls, .exam-question .mastery-controls { gap: 2px; }
+.exam-question .quick-favorite { margin-inline-start: auto; }
+.exam-question .quick-favorite + .mastery-controls { margin-inline-start: 0; }
+.exam-question .favorite-controls { flex-basis: auto; }
+.exam-question .question-actions :is(button, summary) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: 540;
+  white-space: nowrap;
+}
+.exam-question .question-actions svg { width: 15px; height: 15px; }
+.exam-question .question-actions button:hover, .exam-question .question-actions summary:hover {
+  background: var(--exam-surface);
+  color: var(--accent-dark);
+}
+.exam-question .quick-favorite[aria-pressed="true"], .exam-question .favorite-controls summary.has-reasons,
+.exam-question .favorite-reason[aria-pressed="true"] { background: var(--warning-tint); color: var(--warning); }
+.exam-question .quick-favorite[aria-pressed="true"] svg { fill: currentColor; }
+.exam-question .mastery-statuses, .exam-question .favorite-controls { position: relative; }
+.exam-question .mastery-statuses summary.has-error { color: var(--danger); }
+.exam-question .question-actions summary > svg:last-child { width: 12px; }
+.exam-question details[open] > :is(.mastery-status-options, .favorite-tags) {
+  position: absolute;
+  z-index: 8;
+  right: 0;
+  bottom: calc(100% + 4px);
+  display: grid;
+  width: max-content;
+  min-width: 148px;
+  max-width: calc(100vw - 36px);
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 6px 22px #20322622;
+}
+.exam-question details[open] > :is(.mastery-status-options, .favorite-tags) button {
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+}
+.exam-question .answer-panel { margin: 5px 0 8px; padding-top: 12px; }
+.exam-question .auto-hide-hint { margin: 4px 0 8px; }
+@media (max-width: 760px) {
+  .exam-question { padding: 12px 16px 7px; }
+  .exam-question .question-meta, .exam-question .question-actions { position: relative; }
+  .exam-question .question-knowledge,
+  .exam-question .mastery-statuses, .exam-question .favorite-controls { position: static; }
+  .exam-question .question-knowledge summary { width: 44px; padding: 0; }
+  .exam-question .question-knowledge summary > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .exam-question .knowledge-panel { width: min(300px, 100%); max-width: none; }
+  .exam-question .question-source .exam-number { display: none; }
+  .exam-question .question-actions { gap: 0 4px; }
+  .exam-question .mastery-controls { margin-inline-start: 0; }
+  .exam-question .question-actions :is(button, summary) { padding: 0 6px; }
+}
+@media (max-width: 600px) {
+  .exam-question { scroll-margin-top: 68px; }
+  .exam-question .options { grid-template-columns: minmax(0, 1fr); }
+  .exam-question .question-meta { gap: 0 5px; }
+  .exam-question .question-index { min-width: 30px; padding: 0 5px; }
+  .exam-question .question-stem { margin: 12px 0 14px; font-size: 16px; }
+  .exam-question .question-stem :deep(.katex-display) { margin: 12px 0; }
+  .exam-question .options { margin-bottom: 12px; }
+  .exam-question .option { min-height: 44px; font-size: 16px; }
+  .exam-question .mastery-record { order: 1; flex-basis: 100%; }
+}
 </style>

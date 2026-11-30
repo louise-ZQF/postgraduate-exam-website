@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
-import { Bookmark, X } from '@lucide/vue'
+import { ArrowLeft, Bookmark, ChevronDown, ChevronLeft, ChevronRight, Ellipsis, ListOrdered, PanelLeft, SlidersHorizontal, X } from '@lucide/vue'
 import MathHeader from '@/components/MathHeader.vue'
 import PracticeQuestionCard from '@/components/PracticeQuestionCard.vue'
 import PracticeImagePreview from '@/components/PracticeImagePreview.vue'
@@ -105,6 +105,10 @@ const revealedBreakpointId = ref('')
 const selectedChapter = computed(() => ll880Chapters.find(chapter => chapter.id === selectedPaper.value))
 const chapterTypes = computed(() => selectedChapter.value?.types ?? [])
 const directoryOpen = ref(false)
+const directoryPanel = ref<HTMLElement>()
+const practiceBar = ref<HTMLElement>()
+const practiceTools = ref<HTMLDetailsElement>()
+const filtersOpen = ref(false)
 const notice = ref('')
 const undoRemovalId = ref('')
 const storageFailed = ref(false)
@@ -226,6 +230,72 @@ const displayGroups = computed(() => {
   }))
   return viewingFavorites.value ? [] : yearGroups.value
 })
+const readingOrder = computed(() => displayGroups.value.flatMap(group => group.sections.flatMap(section => section.questions)))
+const readingIndex = ref(0)
+const narrowedPractice = computed(() => Boolean(normalizedKeyword.value) || statusFilter.value !== defaultStatus())
+let readingFrame = 0
+let readingCards: HTMLElement[] = []
+
+function updateReadingPosition() {
+  if (!readingCards.length) {
+    readingIndex.value = 0
+    return
+  }
+  const anchor = (practiceBar.value?.getBoundingClientRect().bottom ?? 0) + 54
+  let first = 0
+  let last = readingCards.length - 1
+  while (first < last) {
+    const middle = Math.floor((first + last) / 2)
+    if (readingCards[middle].getBoundingClientRect().bottom > anchor) last = middle
+    else first = middle + 1
+  }
+  const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+  readingIndex.value = atEnd ? readingCards.length - 1 : first
+}
+
+function scheduleReadingPosition() {
+  if (readingFrame) return
+  readingFrame = window.requestAnimationFrame(() => {
+    readingFrame = 0
+    updateReadingPosition()
+  })
+}
+
+function refreshReadingCards() {
+  readingCards = readingOrder.value.flatMap(question => {
+    const card = document.getElementById(question.id)
+    return card ? [card] : []
+  })
+  scheduleReadingPosition()
+}
+if (!isBook) watch([readingOrder, round], refreshReadingCards, { flush: 'post' })
+
+function jumpToQuestion(index: number) {
+  const card = readingCards[index]
+  if (!card) return
+  readingIndex.value = index
+  card.scrollIntoView({ block: 'start', behavior: 'instant' })
+  card.focus({ preventScroll: true })
+  rememberQuestion(card.id)
+}
+
+function openDirectory() {
+  finishLocationTracking()
+  if (directoryPanel.value instanceof HTMLDialogElement) directoryPanel.value.showModal()
+}
+function closeDirectory() {
+  directoryOpen.value = false
+  if (directoryPanel.value instanceof HTMLDialogElement) directoryPanel.value.close()
+}
+function closePracticeTools(event: FocusEvent) {
+  const tools = practiceTools.value
+  if (tools && !tools.contains(event.relatedTarget as Node | null)) tools.open = false
+}
+function togglePracticeFilters() {
+  finishLocationTracking()
+  filtersOpen.value = !filtersOpen.value
+  if (filtersOpen.value) window.scrollTo({ top: 0, behavior: 'instant' })
+}
 let noticeTimer: number | undefined
 
 async function collapseAllQuestions(trigger: HTMLButtonElement) {
@@ -286,16 +356,20 @@ async function jumpToRoute() {
   const requested = String(route.query.question ?? '')
   const questionElement = queueIds.value.includes(requested) ? document.getElementById(requested) : null
   const yearElement = document.getElementById('practice-main')
+  if (!isBook && !questionElement) {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    return
+  }
   const target = questionElement ?? yearElement
   if (target) {
-    target.scrollIntoView({ block: 'start' })
+    target.scrollIntoView({ block: 'start', behavior: isBook ? 'auto' : 'instant' })
     questionElement?.focus({ preventScroll: true })
   }
 }
 watch(() => [route.query.year, route.query.paper, route.query.question, route.query.view], jumpToRoute)
 async function selectView(view: PracticeLocation['view'] | 'favorites', targetYear = ['notes', 'removed'].includes(view) ? '' : selectedYear.value, targetPaper = view === 'all' ? selectedPaper.value : '') {
   finishLocationTracking()
-  directoryOpen.value = false
+  closeDirectory()
   if (view === 'favorites') statusFilter.value = 'favorites'
   else if (view === 'review') statusFilter.value = 'pending'
   else if (view !== mode.value) statusFilter.value = 'all'
@@ -482,7 +556,8 @@ async function resumeLocation(saved: PracticeLocation | undefined, exact = false
   revealedBreakpointId.value = exact ? saved.questionId : ''
   let resumedId = ''
   try {
-    directoryOpen.value = false
+    closeDirectory()
+    if (practiceTools.value) practiceTools.value.open = false
     const view = !isBook && practiceLocationContext(saved) === 'favorites' ? 'favorites' : saved.view
     await router.push({ name: routeName, query: {
       ...(view !== 'all' ? { view } : {}),
@@ -522,7 +597,8 @@ async function resumeLocation(saved: PracticeLocation | undefined, exact = false
         element.scrollIntoView({ block: 'start', behavior: 'instant' })
       } else {
         const offset = target.id === saved.questionId ? Math.max(-Math.min(160, window.innerHeight / 4), Math.min(saved.offset, element.getBoundingClientRect().height - 80)) : 0
-        window.scrollTo({ top: Math.max(0, window.scrollY + element.getBoundingClientRect().top + offset), behavior: 'instant' })
+        const visibleOffset = practiceBar.value && offset <= 0 ? Math.min(offset, -practiceBar.value.offsetHeight - 12) : offset
+        window.scrollTo({ top: Math.max(0, window.scrollY + element.getBoundingClientRect().top + visibleOffset), behavior: 'instant' })
       }
       element.focus({ preventScroll: true })
       resumedId = target.id
@@ -541,6 +617,11 @@ onMounted(() => {
   window.addEventListener(PRACTICE_REMOVALS_CHANGED_EVENT, syncProgress)
   window.addEventListener('pagehide', flushNotes)
   document.addEventListener('visibilitychange', flushNotesWhenHidden)
+  if (!isBook) {
+    refreshReadingCards()
+    window.addEventListener('scroll', scheduleReadingPosition, { passive: true })
+    window.addEventListener('resize', scheduleReadingPosition)
+  }
   jumpToRoute()
 })
 onBeforeUnmount(() => {
@@ -549,16 +630,61 @@ onBeforeUnmount(() => {
   window.removeEventListener(PRACTICE_REMOVALS_CHANGED_EVENT, syncProgress)
   window.removeEventListener('pagehide', flushNotes)
   document.removeEventListener('visibilitychange', flushNotesWhenHidden)
+  window.removeEventListener('scroll', scheduleReadingPosition)
+  window.removeEventListener('resize', scheduleReadingPosition)
+  if (readingFrame) window.cancelAnimationFrame(readingFrame)
   if (noticeTimer) window.clearTimeout(noticeTimer)
 })
 </script>
 
 <template>
-  <div class="practice-page">
+  <div class="practice-page" :class="{ 'exam-practice': !isBook }">
     <PracticeImagePreview ref="imagePreview" />
-    <MathHeader hide-search />
+    <MathHeader v-if="isBook" hide-search />
+    <header v-else ref="practiceBar" class="practice-bar">
+      <div class="practice-bar-inner">
+        <RouterLink class="practice-bar-icon practice-home" to="/" aria-label="返回数学站首页" title="返回数学站首页"><ArrowLeft aria-hidden="true" /></RouterLink>
+        <h1 class="practice-bar-title" :aria-label="workspaceTitle">
+          <button type="button" class="practice-directory-toggle" aria-label="打开试卷与复习目录" aria-haspopup="dialog" aria-controls="exam-directory" @click="openDirectory">
+            <PanelLeft aria-hidden="true" /><span>{{ workspaceTitle }}</span><ChevronDown aria-hidden="true" />
+          </button>
+        </h1>
+        <div class="practice-bar-actions">
+          <div v-if="readingOrder.length" class="question-navigation" role="group" aria-label="题目定位">
+            <button type="button" class="practice-bar-icon step-question" aria-label="上一题" title="上一题" :disabled="readingIndex <= 0" @click="jumpToQuestion(readingIndex - 1)"><ChevronLeft aria-hidden="true" /></button>
+            <label class="question-jump">
+              <ListOrdered aria-hidden="true" />
+              <span aria-hidden="true">{{ readingIndex + 1 }} / {{ readingOrder.length }}</span>
+              <select :value="readingIndex" aria-label="跳转题目" @change="jumpToQuestion(Number(($event.target as HTMLSelectElement).value))">
+                <option v-for="(question, index) in readingOrder" :key="question.id" :value="index">{{ index + 1 }} / {{ readingOrder.length }} · {{ question.source }}</option>
+              </select>
+            </label>
+            <button type="button" class="practice-bar-icon step-question" aria-label="下一题" title="下一题" :disabled="readingIndex >= readingOrder.length - 1" @click="jumpToQuestion(readingIndex + 1)"><ChevronRight aria-hidden="true" /></button>
+          </div>
+          <button type="button" class="practice-bar-icon practice-filter-toggle" :class="{ 'is-filtered': narrowedPractice }" :aria-expanded="filtersOpen" aria-controls="practice-filters" aria-label="筛选题目" title="筛选题目" @click="togglePracticeFilters"><SlidersHorizontal aria-hidden="true" /></button>
+          <details ref="practiceTools" class="practice-tools" @focusout="closePracticeTools" @keydown.esc="practiceTools?.querySelector('summary')?.focus(); practiceTools && (practiceTools.open = false)">
+            <summary class="practice-bar-icon" aria-label="练习工具" title="练习工具"><Ellipsis aria-hidden="true" /></summary>
+            <div class="practice-tools-panel">
+              <section v-if="resumeOptions.length" class="practice-recent" aria-label="继续做题">
+                <h2>继续做题</h2>
+                <button v-for="(option, index) in resumeOptions" :key="option.key" type="button" class="practice-tools-item" :title="option.label" :disabled="resuming" @click="resumeLocation(lastLocations[index])">
+                  <PracticeIcon name="clock" /><span>{{ option.label }}</span>
+                </button>
+              </section>
+              <WorkbookExport v-model:busy="exportingPdf" :disabled="!queue.length" :title="workbookTitle" :sections="workbookSections" />
+              <button type="button" class="practice-tools-item" :disabled="!queue.length" @click="collapseAllQuestions($event.currentTarget as HTMLButtonElement)"><PracticeIcon name="close" />一键收起展开内容</button>
+            </div>
+          </details>
+        </div>
+      </div>
+      <progress class="practice-reading-progress" :style="{ visibility: readingOrder.length ? 'visible' : 'hidden' }" :value="readingOrder.length ? readingIndex + 1 : 0" :max="readingOrder.length || 1" aria-label="当前题目位置" />
+    </header>
     <div class="practice-layout">
-      <aside class="directory" :aria-label="isBook ? '880章节与复习目录' : '试卷与复习目录'">
+      <component :is="isBook ? 'aside' : 'dialog'" ref="directoryPanel" :id="isBook ? undefined : 'exam-directory'" class="directory" :class="{ 'exam-directory': !isBook }" :aria-label="isBook ? '880章节与复习目录' : '试卷与复习目录'" @click.self="!isBook && closeDirectory()">
+        <div v-if="!isBook" class="exam-directory-heading">
+          <h2>试卷与复习目录</h2>
+          <button type="button" class="practice-bar-icon" aria-label="关闭目录" title="关闭目录" autofocus @click="closeDirectory"><X aria-hidden="true" /></button>
+        </div>
         <button class="return-breakpoint" type="button" :disabled="!latestBreakpoint || resuming" @click="resumeLocation(latestBreakpoint?.location, true)">
           <Bookmark aria-hidden="true" />
           <span>
@@ -582,7 +708,7 @@ onBeforeUnmount(() => {
             </li>
           </ul>
         </details>
-        <button class="mobile-directory" :aria-expanded="directoryOpen" aria-controls="directory-content" @click="directoryOpen = !directoryOpen">
+        <button v-if="isBook" class="mobile-directory" :aria-expanded="directoryOpen" aria-controls="directory-content" @click="directoryOpen = !directoryOpen">
           <PracticeIcon name="book" />{{ isBook ? '880 章节与复习目录' : '试卷与复习目录' }}<span class="folder-chevron" aria-hidden="true"></span>
         </button>
         <div id="directory-content" class="directory-content" :class="{ open: directoryOpen }">
@@ -619,25 +745,26 @@ onBeforeUnmount(() => {
             <p class="storage-hint" :class="{ 'save-failed': storageFailed }">{{ storageFailed ? '进度保存失败' : '进度保存在此浏览器' }}</p>
           </div>
         </div>
-      </aside>
+      </component>
       <main id="practice-main" tabindex="-1" @pointerdown="trackQuestionInteraction" @focusin="trackQuestionInteraction">
-        <header class="workspace-heading">
+        <header v-if="isBook" class="workspace-heading">
           <div><p class="workspace-path">数学二<span>/</span>{{ isBook ? '880 题库' : '试卷题库' }}</p><h1>{{ workspaceTitle }}</h1><p class="workspace-subtitle">{{ workspaceSubtitle }}</p></div>
           <div class="workspace-actions"><WorkbookExport v-model:busy="exportingPdf" :disabled="!queue.length" :title="workbookTitle" :sections="workbookSections" /></div>
         </header>
-        <section class="resume-card" aria-label="最近做题位置" @pointerdown.capture="finishLocationTracking" @focusin="finishLocationTracking"><PracticeIcon name="clock" /><span class="resume-caption">继续做题</span><template v-if="resumeOptions.length"><label class="visually-hidden" for="resume-location">最近两次做题记录</label><select id="resume-location" v-model="selectedLocationContext" :disabled="resuming"><option v-for="option in resumeOptions" :key="option.key" :value="option.key">{{ option.label }}</option></select><button :disabled="resuming" @click="resumeLocation(lastLocation)">{{ resuming ? '正在定位…' : '跳转' }}<PracticeIcon name="arrow" /></button></template><p v-else class="resume-empty">开始练习后，这里会保留最近两次做题位置。</p></section>
+        <section v-if="isBook" class="resume-card" aria-label="最近做题位置" @pointerdown.capture="finishLocationTracking" @focusin="finishLocationTracking"><PracticeIcon name="clock" /><span class="resume-caption">继续做题</span><template v-if="resumeOptions.length"><label class="visually-hidden" for="resume-location">最近两次做题记录</label><select id="resume-location" v-model="selectedLocationContext" :disabled="resuming"><option v-for="option in resumeOptions" :key="option.key" :value="option.key">{{ option.label }}</option></select><button :disabled="resuming" @click="resumeLocation(lastLocation)">{{ resuming ? '正在定位…' : '跳转' }}<PracticeIcon name="arrow" /></button></template><p v-else class="resume-empty">开始练习后，这里会保留最近两次做题位置。</p></section>
         <section v-if="!questions.length" class="preview-banner"><PracticeIcon name="book" /><div><strong>错题本已就绪，等待录入你的题目</strong><p>下方使用你提供的截图演示操作，年份尚未确认，不计入正式题库和复习统计。</p></div><button @click="demoMode = !demoMode">{{ demoMode ? '收起示例' : '体验示例' }}</button></section>
         <p v-if="storageFailed" role="alert" class="storage-error">浏览器暂时无法保存进度，请立即导出备份以保留本次标记和笔记。</p>
         <section v-if="selectedChapter && mode !== 'review'" class="chapter-filters" aria-label="880题型筛选">
           <div class="chapter-filter-controls"><label>题型<select v-model="typeFilter" aria-label="按具体题型筛选"><option value="all">全部题型</option><option v-for="item in chapterTypes" :key="item.id" :value="item.id">{{ item.order }}. {{ item.title }}</option></select></label><label>分层<select v-model="levelFilter" aria-label="按原书基础综合拓展筛选"><option value="all">基础、综合与拓展</option><option v-for="level in ['基础题', '综合题', '拓展题']" :key="level" :value="level">{{ level }}</option></select></label></div>
           <a v-if="selectedChapter.sourceFile" :href="`${baseUrl}${selectedChapter.sourceFile}`" target="_blank" rel="noopener">原分类总结<PracticeIcon name="arrow" /></a>
         </section>
-        <PracticeToolbar v-model:status="statusFilter" v-model:keyword="keyword" :count="queue.length" :marked="markedInQueue" :hidden="viewingMistakes || goodQuestionView ? 0 : hiddenInScope" :removed="mode === 'removed'" :notes="mode === 'notes'" :mistake-book="viewingMistakes" :good-questions="goodQuestionView" @reveal="showHiddenMastered" />
+        <p v-if="!isBook && mode === 'removed' && queue.length" class="removal-hint">{{ workspaceSubtitle }}</p>
+        <PracticeToolbar v-show="isBook || filtersOpen" id="practice-filters" v-model:status="statusFilter" v-model:keyword="keyword" :count="queue.length" :marked="markedInQueue" :hidden="viewingMistakes || goodQuestionView ? 0 : hiddenInScope" :removed="mode === 'removed'" :notes="mode === 'notes'" :mistake-book="viewingMistakes" :good-questions="goodQuestionView" @reveal="showHiddenMastered" />
         <div v-if="queue.length" class="question-list">
           <div v-if="viewingFavorites && !goodQuestionView" class="year-questions review-questions"><PracticeQuestionCard v-for="(question, index) in queue" :key="`${round}-${question.id}`" :question="question" :index="index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :manageable="!demoMode" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div>
           <section v-for="group in displayGroups" :id="`practice-year-${group.id}`" :key="group.id" class="year-section" :class="{ 'single-paper': mode !== 'review' && displayGroups.length === 1 }" :aria-labelledby="`year-title-${group.id}`">
             <header class="paper-heading"><div><span class="paper-label">{{ group.label }}</span><h2 :id="`year-title-${group.id}`">{{ group.title }}{{ mode === 'removed' ? ' · 已移除题目' : mode === 'notes' ? ' · 笔记题目' : '' }}</h2></div><span>{{ group.questions.length }} 题</span></header>
-            <section v-for="section in group.sections" :key="section.id" class="type-section" :aria-label="section.title || group.title"><h3 v-if="section.title" class="type-heading">{{ section.title }}<small>{{ section.questions.length }} 题</small></h3><div class="year-questions"><PracticeQuestionCard v-for="(question, index) in section.questions" :key="`${round}-${question.id}`" :question="question" :index="index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="!viewingMistakes && Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :show-note="mode === 'notes' || mode === 'removed'" :manageable="!demoMode" :mistake-book="viewingMistakes" :quick-favorite="!isBook" :removed="mode === 'removed'" @remove-mistake="removeMistake" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div></section>
+            <section v-for="section in group.sections" :key="section.id" class="type-section" :aria-label="section.title || group.title"><h3 v-if="section.title" class="type-heading">{{ section.title }}<small>{{ section.questions.length }} 题</small></h3><div class="year-questions"><PracticeQuestionCard v-for="(question, index) in section.questions" :key="`${round}-${question.id}`" :question="question" :index="index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="!viewingMistakes && Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :show-note="mode === 'notes' || mode === 'removed'" :manageable="!demoMode" :mistake-book="viewingMistakes" :exam-layout="!isBook" :removed="mode === 'removed'" @remove-mistake="removeMistake" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div></section>
           </section>
           <footer class="paper-end"><strong>{{ mode === 'review' ? viewingFavorites ? `${favoriteTitle} · 本页结束` : '错题库 · 本页结束' : mode === 'removed' ? '已移除题目 · 本页结束' : mode === 'notes' ? '笔记汇总 · 本页结束' : `${paperScope} · ${isBook ? '本章' : '本卷'}结束` }}</strong></footer>
         </div>
