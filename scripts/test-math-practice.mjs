@@ -37,12 +37,12 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 530)
+assert.equal(examsCatalog.questions.length, 532)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 20)
 assert.equal(bookCatalog.papers.length, 12)
 assert.equal(new Set([...examsCatalog.questions, ...bookCatalog.questions].map(q => q.id)).size, practiceQuestions.length)
-assert.equal(examsCatalog.papers.reduce((sum, paper) => sum + paper.questions.length, 0), 530)
+assert.equal(examsCatalog.papers.reduce((sum, paper) => sum + paper.questions.length, 0), 532)
 const group2025 = examsCatalog.papers.find(paper => paper.year === 2025).questions
 assert.equal(group2025[0].id, 'math2-2025-q4-original')
 assert.ok(examsCatalog.searchText.get('math2-2025-q4-original').includes('2025'))
@@ -246,7 +246,7 @@ for (const file of ['高等数学.md', '线性代数.md']) {
 
 const originals2025 = practiceQuestions.filter(q => q.year === 2025 && q.kind === 'original')
 assert.deepEqual(originals2025.map(q => Number(q.number)).sort((a, b) => a - b), [4, 5, 7, 10, 12, 14, 15, 16, 18, 20, 21])
-assert.equal(practiceQuestions.filter(q => q.year === 2025).length, 65)
+assert.equal(practiceQuestions.filter(q => q.year === 2025).length, 66)
 for (const q of originals2025) {
   assert.ok(q.explanation.includes('原错因记录'), `${q.id} 保留原错因`)
   assert.ok(weak2025.some(exercise => exercise.questionTypes[0].id === q.questionTypes[0].id), `${q.id} 与已有补充练习对应`)

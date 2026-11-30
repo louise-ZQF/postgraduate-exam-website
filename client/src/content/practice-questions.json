@@ -7273,6 +7273,40 @@
     "explanation": "这是向量组相关与线性表示题，先选两个已知无关的向量表示第三个。\n\n第一步，若 $a=1$，则 $\\alpha_1=\\alpha_3$，违反任意两个无关，故 $a\\ne1$。因为 $\\alpha_1,\\alpha_3$ 无关而三个向量相关，可设 $\\alpha_2=p\\alpha_1+q\\alpha_3$。比较四个分量，得\n$$ap+q=1,\\quad p+aq=1,\\quad -p-q=b,\\quad p+q=a.$$\n\n第二步，第二式减第四式，得 $(a-1)q=1-a$，所以 $q=-1$，第四式给出 $p=a+1$。代入第一式，得\n$$a(a+1)-1=1,\\qquad (a-1)(a+2)=0.$$\n排除 $a=1$，所以 $a=-2$；又 $b=-p-q=-a=2$，故 $ab=-4$。\n\n第三步，此时 $\\alpha_2=-\\alpha_1-\\alpha_3$，两个系数都非零，且 $\\alpha_1,\\alpha_3$ 无关，所以任意两个确实无关，符合全部条件。\n\n三个向量相关、任意两个无关时，用其中两个表示第三个，比较分量求参数，最后检查全部条件。"
   },
   {
+    "id": "math2-2024-q16-exercise1",
+    "year": 2024,
+    "number": "16-1",
+    "examNumber": "16",
+    "exerciseIndex": 1,
+    "kind": "exercise",
+    "source": "1997 年数学三真题 · 二（3），全卷第 8 题",
+    "sourceUrl": "https://mathtong.com/kaoyan/shu3/zhenti/1997/8",
+    "topic": "线性代数 / 向量组 / 系数矩阵判别新向量组的线性无关性",
+    "type": "choice",
+    "stem": "设向量组 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关，则下列向量组中，线性无关的是（　）。",
+    "answer": "**C**。",
+    "explanation": "把每个新向量相对于原向量组的系数写成一列，得到系数矩阵 $M$。原向量组线性无关，因而新向量组的线性关系等价于 $Mc=0$。本题 $M$ 为方阵，$\\det M\\ne0$ 等价于新向量组线性无关。\n\nC 的系数矩阵为\n\n$$\nM_C=\\begin{pmatrix}1&0&1\\\\2&2&0\\\\0&3&3\\end{pmatrix},\\qquad \\det M_C=12\\ne0.\n$$\n\nA、B、D 的系数矩阵行列式都为 0，所以选 C。",
+    "options": [
+      {
+        "key": "A",
+        "text": "$\\alpha_1+\\alpha_2$，$\\alpha_2+\\alpha_3$，$\\alpha_3-\\alpha_1$"
+      },
+      {
+        "key": "B",
+        "text": "$\\alpha_1+\\alpha_2$，$\\alpha_2+\\alpha_3$，$\\alpha_1+2\\alpha_2+\\alpha_3$"
+      },
+      {
+        "key": "C",
+        "text": "$\\alpha_1+2\\alpha_2$，$2\\alpha_2+3\\alpha_3$，$3\\alpha_3+\\alpha_1$"
+      },
+      {
+        "key": "D",
+        "text": "$\\alpha_1+\\alpha_2+\\alpha_3$，$2\\alpha_1-3\\alpha_2+22\\alpha_3$，$3\\alpha_1+5\\alpha_2-5\\alpha_3$"
+      }
+    ],
+    "correctOption": "C"
+  },
+  {
     "id": "math2-2024-q17-original",
     "year": 2024,
     "number": "17",
@@ -9533,6 +9567,50 @@
     ],
     "sourceOrder": 30,
     "sourceUrl": "https://cxyonly.fans/math/questions/535"
+  },
+  {
+    "id": "math2-2025-q16-exercise11",
+    "year": 2025,
+    "paperTitle": "2025 年",
+    "number": "16-11",
+    "examNumber": "16",
+    "exerciseIndex": 11,
+    "sourceOrder": 30,
+    "kind": "exercise",
+    "source": "专题练习 · 用户提供截图",
+    "topic": "列向量关系与通解 / 看系数之和构造非齐次特解和齐次解",
+    "type": "choice",
+    "stem": "已知 $\\alpha_1,\\alpha_2,\\alpha_3$ 是四元非齐次线性方程组 $Ax=b$ 的 3 个解，且 $r(A)=3$。若 $\\alpha_1+\\alpha_2=(5,9,3,2)^{\\mathrm T}$，$\\alpha_2-2\\alpha_3=(8,13,-12,6)^{\\mathrm T}$，$k$ 是任意常数，则方程组 $Ax=b$ 的通解是（　）。",
+    "answer": "**B**。\n\n$$\nx=\\begin{pmatrix}-8\\\\-13\\\\12\\\\-6\\end{pmatrix}+k\\begin{pmatrix}3\\\\5\\\\-3\\\\2\\end{pmatrix},\\qquad k\\in\\mathbb R.\n$$",
+    "explanation": "因为 $A\\alpha_i=b$，已知解的线性组合左乘 $A$ 后等于系数之和乘 $b$。令 $u=\\alpha_1+\\alpha_2$，$v=\\alpha_2-2\\alpha_3$，则 $Au=2b$，$Av=-b$。\n\n把系数之和凑成 1，得到特解 $-v$。把它凑成 0，得到非零齐次解\n\n$$\nu+2v=\\begin{pmatrix}21\\\\35\\\\-21\\\\14\\end{pmatrix}=7\\begin{pmatrix}3\\\\5\\\\-3\\\\2\\end{pmatrix}.\n$$\n\n由 $4-r(A)=1$，这个非零向量去掉倍数 7 后即可作为齐次解空间的一组基，故选 B。A 的前半项 $\\frac12u$ 是特解，但它的方向 $v$ 满足 $Av=-b\\ne0$，不能充当齐次解。",
+    "options": [
+      {
+        "key": "A",
+        "text": "$\\frac12\\begin{pmatrix}5\\\\9\\\\3\\\\2\\end{pmatrix}+k\\begin{pmatrix}8\\\\13\\\\-12\\\\6\\end{pmatrix}$"
+      },
+      {
+        "key": "B",
+        "text": "$\\begin{pmatrix}-8\\\\-13\\\\12\\\\-6\\end{pmatrix}+k\\begin{pmatrix}3\\\\5\\\\-3\\\\2\\end{pmatrix}$"
+      },
+      {
+        "key": "C",
+        "text": "$\\begin{pmatrix}13\\\\22\\\\-9\\\\8\\end{pmatrix}+k\\begin{pmatrix}8\\\\13\\\\-12\\\\6\\end{pmatrix}$"
+      },
+      {
+        "key": "D",
+        "text": "$\\begin{pmatrix}5\\\\9\\\\3\\\\2\\end{pmatrix}+k\\begin{pmatrix}3\\\\5\\\\-3\\\\2\\end{pmatrix}$"
+      }
+    ],
+    "correctOption": "B",
+    "questionTypes": [
+      {
+        "id": "math2-2025-weak-g03",
+        "title": "三、列向量关系与通解 · 对应第16题",
+        "references": [
+          "2025数二第16题"
+        ]
+      }
+    ]
   },
   {
     "id": "math2-2025-q10-weak01",
