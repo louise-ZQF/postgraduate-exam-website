@@ -241,7 +241,7 @@ h1 { margin: 0; font-size: 26px; font-weight: 650; line-height: 1.4; letter-spac
   --surface-soft: var(--exam-surface);
   --focus-ring: #a8c4b5;
   --paper: #fff;
-  background: #f5f4ef;
+  background: var(--paper);
   color: var(--ink);
 }
 .exam-practice .practice-layout {
