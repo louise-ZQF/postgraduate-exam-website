@@ -37,7 +37,7 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 533)
+assert.equal(examsCatalog.questions.length, 534)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 20)
 assert.equal(bookCatalog.papers.length, 12)
@@ -45,7 +45,7 @@ assert.equal(new Set([...examsCatalog.questions, ...bookCatalog.questions].map(q
 assert.equal(examsCatalog.papers.reduce((sum, paper) => sum + paper.questions.length, 0), 530)
 assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math1-2022-q21-quadratic-form', 'math2-2024-q16-exercise1', 'math2-2024-q16-original', 'math2-2025-q16-exercise11',
-  'math2-ll6-2027-set3-q22-original',
+  'math2-challenge-diagonal-congruence-permutation', 'math2-ll6-2027-set3-q22-original',
 ])
 const paperQuestionIds = new Set(examsCatalog.papers.flatMap(paper => paper.questions.map(q => q.id)))
 for (const q of examsCatalog.challenges) {

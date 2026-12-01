@@ -12399,5 +12399,38 @@
     "stem": "设矩阵\n\n$$A=\\begin{pmatrix}1&a&a\\\\a&1&a\\\\a&a&1\\end{pmatrix},\\qquad B=\\begin{pmatrix}1&1&0\\\\1&1&0\\\\0&0&3\\end{pmatrix}$$\n\n合同。\n\n(I) 求 $a$；(II) 求一个可逆矩阵 $C$，使得 $C^TAC=B$；(III) 在第(II)问基础上，若 $X=(x_1,x_2,x_3)^T$ 满足 $\\operatorname{tr}[A(CX)(CX)^T]=0$，求 $X$。",
     "answer": "$a=-\\frac12$；$C=\\begin{pmatrix}1&2&1\\\\0&1&2\\\\0&1&0\\end{pmatrix}$（不唯一）；$X=k(1,-1,0)^T$，$k\\in\\mathbb R$。",
     "explanation": "(I) 合同必同秩，$r(B)=2$，故 $r(A)=2$，$|A|=0$。\n\n$$|A|=(1-a)^2(1+2a)=0\\Rightarrow a=1\\text{ 或 }a=-\\frac12.$$\n\n$a=1$ 时全1矩阵的秩为1，舍去，故 $a=-\\frac12$。此时两个矩阵的正惯性指数均为2、负惯性指数均为0，确实合同。\n\n(II) 用配方法化二次型为规范型（避免复杂特征向量计算）：\n\n$$\\begin{aligned}f&=x_1^2+x_2^2+x_3^2-x_1x_2-x_2x_3-x_3x_1\\\\&=\\left(x_1-\\frac{x_2}2-\\frac{x_3}2\\right)^2+\\frac34(x_2-x_3)^2.\\end{aligned}$$\n\n$$g=(y_1+y_2)^2+3y_3^2.$$\n\n令\n\n$$\\begin{cases}x_1-\\frac{x_2}2-\\frac{x_3}2=y_1+y_2,\\\\\\frac{x_2-x_3}{2}=y_3,\\\\x_3=y_2.\\end{cases}$$\n\n解得 $x_3=y_2,x_2=y_2+2y_3,x_1=y_1+2y_2+y_3$。\n\n$$\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix}=\\begin{pmatrix}1&2&1\\\\0&1&2\\\\0&1&0\\end{pmatrix}\\begin{pmatrix}y_1\\\\y_2\\\\y_3\\end{pmatrix}.$$\n\n即 $X=CY$，$|C|=-2\\ne0$，满足 $C^TAC=B$。\n\n(III) 利用迹的性质：\n\n$$\\begin{aligned}\\operatorname{tr}[A(CX)(CX)^T]&=\\operatorname{tr}[(CX)^TA(CX)]\\\\&=X^TC^TACX=X^TBX\\\\&=(x_1+x_2)^2+3x_3^2=0.\\end{aligned}$$\n\n所以 $x_1+x_2=0,x_3=0$，即 $X=k(1,-1,0)^T$。\n\n易错点：合同变换矩阵必须可逆，不能把零特征值对应的缩放系数设为0。配方法是本题参考解答的简便方法。\n\n（原卷第三问编号重复为II，这里按第三问标记。）\n\n### 求合同变换矩阵\n\n目标 $P^TAP=B$ 对应换元 $X=PY$。将两边化为同一个规范形 $J$，即 $U^TAU=V^TBV=J$，且正、负、零项的顺序一致，则 $P=UV^{-1}$。可通过配方或正交对角化后缩放求出 $U,V$。\n\n若两边特征值及其重数相同，将正交对角化所得对角项按同一顺序排列，则可直接取 $P=Q_AQ_B^T$。"
+  },
+  {
+    "id": "math2-challenge-diagonal-congruence-permutation",
+    "challenge": "standalone",
+    "year": 2026,
+    "number": "1",
+    "kind": "exercise",
+    "source": "用户提供 · 对角矩阵的合同变换",
+    "topic": "线性代数 / 二次型 / 一个二次型变成另一个二次型，求变换矩阵",
+    "type": "choice",
+    "stem": "设\n$$\nA=\\begin{pmatrix}1&0&0\\\\0&2&0\\\\0&0&3\\end{pmatrix},\\qquad\nB=\\begin{pmatrix}2&0&0\\\\0&3&0\\\\0&0&1\\end{pmatrix}.\n$$\n已知 $A$ 与 $B$ 合同，则满足 $P^TAP=B$ 的合同变换矩阵 $P$ 为（　）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "$\\begin{pmatrix}1&0&0\\\\0&0&1\\\\1&0&0\\end{pmatrix}$"
+      },
+      {
+        "key": "B",
+        "text": "$\\begin{pmatrix}0&0&1\\\\1&0&0\\\\0&1&0\\end{pmatrix}$"
+      },
+      {
+        "key": "C",
+        "text": "$\\begin{pmatrix}0&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}$"
+      },
+      {
+        "key": "D",
+        "text": "$\\begin{pmatrix}0&0&1\\\\1&0&0\\\\0&0&1\\end{pmatrix}$"
+      }
+    ],
+    "correctOption": "B",
+    "answer": "**B**。$P=\\begin{pmatrix}0&0&1\\\\1&0&0\\\\0&1&0\\end{pmatrix}$。",
+    "explanation": "### 用二次型换元构造置换矩阵\n\n合同变换矩阵 $P$ 必须可逆。A、D 两项的第一行与第三行相同，行列式为零，可以先排除。\n\n把 $P^TAP=B$ 写成二次型的换元关系。令 $x=Py$，则 $x^TAx=y^TP^TAPy=y^TBy$。本题要把 $x_1^2+2x_2^2+3x_3^2$ 变成 $2y_1^2+3y_2^2+y_3^2$，按平方项的系数配对即可。\n\n| 原二次型的项 | 目标二次型的项 | 换元 |\n| --- | --- | --- |\n| $x_1^2$ | $y_3^2$ | $x_1=y_3$ |\n| $2x_2^2$ | $2y_1^2$ | $x_2=y_1$ |\n| $3x_3^2$ | $3y_2^2$ | $x_3=y_2$ |\n\n将每个 $x_i$ 展成 $y_1,y_2,y_3$ 的线性组合，按这个顺序取系数，作为 $P$ 的第 $i$ 行：\n$$\n\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix}\n=\\underbrace{\\begin{pmatrix}0&0&1\\\\1&0&0\\\\0&1&0\\end{pmatrix}}_{P}\n\\begin{pmatrix}y_1\\\\y_2\\\\y_3\\end{pmatrix}.\n$$\n\n代回原二次型就得到 $y_3^2+2y_1^2+3y_2^2=2y_1^2+3y_2^2+y_3^2$，所以选 B。C 对应 $x_1=y_2,\\;x_2=y_1,\\;x_3=y_3$，代回得到 $2y_1^2+y_2^2+3y_3^2$。\n\n### 同类题怎么做\n\n两个对角矩阵的对角元素相同、排列不同，就按系数置换变量，再从 $x=Py$ 逐行读出置换矩阵。若要把同号的非零系数 $a_i$ 配到 $b_j$，可用 $x_i=\\sqrt{b_j/a_i}\\,y_j$。零项与零项配对时可取 $x_i=y_j$，使换元保持可逆。",
+    "searchText": "合同变换 可逆线性变换 二次型换元 交换变量 变量置换 置换矩阵"
   }
 ]
