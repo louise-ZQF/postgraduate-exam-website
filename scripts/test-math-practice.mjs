@@ -37,14 +37,15 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 535)
+assert.equal(examsCatalog.questions.length, 537)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 20)
 assert.equal(bookCatalog.papers.length, 12)
 assert.equal(new Set([...examsCatalog.questions, ...bookCatalog.questions].map(q => q.id)).size, practiceQuestions.length)
 assert.equal(examsCatalog.papers.reduce((sum, paper) => sum + paper.questions.length, 0), 530)
 assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
-  'math1-2022-q21-quadratic-form', 'math2-2024-q16-exercise1', 'math2-2024-q16-original', 'math2-2025-q16-exercise11',
+  'math1-2017-challenge-derivative-parity', 'math1-2022-q21-quadratic-form', 'math2-2010-challenge-log-higher-derivative',
+  'math2-2024-q16-exercise1', 'math2-2024-q16-original', 'math2-2025-q16-exercise11',
   'math2-challenge-diagonal-congruence-permutation', 'math2-challenge-positive-definite-leading-minors-1997',
   'math2-ll6-2027-set3-q22-original',
 ])
