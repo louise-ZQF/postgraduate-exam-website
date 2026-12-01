@@ -5784,6 +5784,41 @@
     "explanation": "由相似关系 $A^4=P^{-1}B^4P$。先算 $B^2=\\operatorname{diag}(-1,-1,1)$，所以 $B^4=E$，$A^4=E$。答案 $E-2B^2=\\operatorname{diag}(3,3,-1)$。"
   },
   {
+    "id": "math1-2022-q21-quadratic-form",
+    "year": 2022,
+    "number": "21",
+    "examNumber": "21",
+    "kind": "original",
+    "challenge": "standalone",
+    "source": "2022 年数学一真题 · 第 21 题",
+    "sourceUrl": "https://jixun.iqihang.com/uploadfile/2022/0320/20220320053234117.pdf#page=12",
+    "topic": "线性代数 / 二次型 / 求二次型方程为零的全部解",
+    "type": "solution",
+    "stem": "设二次型 $f(x_1,x_2,x_3)=\\displaystyle\\sum_{i=1}^{3}\\sum_{j=1}^{3}ijx_ix_j$。\n\n（1）求二次型 $f$ 的矩阵 $A$。\n\n（2）求正交变换 $x=Qy$，将 $f$ 化为标准形。\n\n（3）求 $f(x_1,x_2,x_3)=0$ 的全部解。",
+    "answer": "（1）$A=\\begin{pmatrix}1&2&3\\\\2&4&6\\\\3&6&9\\end{pmatrix}$。\n\n（2）可取\n$$\nQ=\\begin{pmatrix}\n\\frac{1}{\\sqrt{14}}&-\\frac{2}{\\sqrt5}&-\\frac{3}{\\sqrt{70}}\\\\\n\\frac{2}{\\sqrt{14}}&\\frac{1}{\\sqrt5}&-\\frac{6}{\\sqrt{70}}\\\\\n\\frac{3}{\\sqrt{14}}&0&\\frac{5}{\\sqrt{70}}\n\\end{pmatrix},\\qquad f=14y_1^2.\n$$\n\n（3）全部解为\n$$\nx=k_1\\begin{pmatrix}-2\\\\1\\\\0\\end{pmatrix}\n+k_2\\begin{pmatrix}-3\\\\0\\\\1\\end{pmatrix},\\qquad k_1,k_2\\in\\mathbb R.\n$$",
+    "explanation": "求二次型方程 $f(x_1,x_2,x_3)=0$ 的全部解，虽然看起来方法很多，但考研范围内可以归纳为三种。\n\n### 一、三种方法汇总\n\n| 方法 | 适用条件 | 具体操作 |\n| --- | --- | --- |\n| 直接配方法 | 原二次型容易化为平方和（或其相反数） | 每个带非零系数的平方项分别令零 |\n| 齐次方程组法 | 特征值全部非负或全部非正 | 直接求 $Ax=0$ 的通解 |\n| 标准形回代法 | 已经求出标准形及变换矩阵 | 先求 $y$，再代回 $x=Qy$ |\n\n### 二、同一道题的三种解法\n\n以 2022 年数学一第 21 题为例。由 $a_{ij}=ij$，二次型的矩阵为\n$$\nA=\\begin{pmatrix}1&2&3\\\\2&4&6\\\\3&6&9\\end{pmatrix}.\n$$\n令 $v=(1,2,3)^T$，则 $A=vv^T$。因为 $Av=(v^Tv)v=14v$，而 $v$ 的正交补都在 $\\ker A$ 中，其特征值为 $14,0,0$。第二问在零特征值对应的空间里取两条正交方向 $(-2,1,0)^T$、$(-3,-6,5)^T$，将它们与 $v$ 分别单位化，得到下文的 $Q$。\n\n#### 方法一：直接配方\n\n将二次型写成\n$$\n\\begin{aligned}\nf&=x_1^2+4x_2^2+9x_3^2+4x_1x_2+6x_1x_3+12x_2x_3\\\\\n&=(x_1+2x_2+3x_3)^2.\n\\end{aligned}\n$$\n\n令 $f=0$，得到 $x_1+2x_2+3x_3=0$。令 $x_2=k_1,\\ x_3=k_2$，则\n$$\n\\boxed{x=k_1\\begin{pmatrix}-2\\\\1\\\\0\\end{pmatrix}\n+k_2\\begin{pmatrix}-3\\\\0\\\\1\\end{pmatrix}},\\qquad k_1,k_2\\in\\mathbb R.\n$$\n\n#### 方法二：求齐次线性方程组的通解\n\n因为特征值为 $14,0,0$，全部非负，所以可以使用结论\n$$\nx^TAx=0\\Longleftrightarrow Ax=0.\n$$\n\n直接进行初等行变换\n$$\n\\begin{pmatrix}1&2&3\\\\2&4&6\\\\3&6&9\\end{pmatrix}\n\\longrightarrow\n\\begin{pmatrix}1&2&3\\\\0&0&0\\\\0&0&0\\end{pmatrix}.\n$$\n\n得到 $x_1+2x_2+3x_3=0$，所以\n$$\n\\boxed{x=k_1\\begin{pmatrix}-2\\\\1\\\\0\\end{pmatrix}\n+k_2\\begin{pmatrix}-3\\\\0\\\\1\\end{pmatrix}},\\qquad k_1,k_2\\in\\mathbb R.\n$$\n\n如果上一问已经求过零特征值对应的基础解系，直接用它写通解即可。\n\n#### 方法三：标准形回代\n\n由第二问可知，标准形为 $f=14y_1^2$。令 $f=0$，得到 $y_1=0,\\ y_2=k_1,\\ y_3=k_2$。再利用第二问求出的正交矩阵\n$$\nx=Qy=\n\\begin{pmatrix}\n\\frac{1}{\\sqrt{14}}&-\\frac{2}{\\sqrt5}&-\\frac{3}{\\sqrt{70}}\\\\\n\\frac{2}{\\sqrt{14}}&\\frac{1}{\\sqrt5}&-\\frac{6}{\\sqrt{70}}\\\\\n\\frac{3}{\\sqrt{14}}&0&\\frac{5}{\\sqrt{70}}\n\\end{pmatrix}\n\\begin{pmatrix}0\\\\k_1\\\\k_2\\end{pmatrix}.\n$$\n\n把 $1/\\sqrt5$ 和 $1/\\sqrt{70}$ 吸收到任意常数中，得到\n$$\n\\boxed{x=c_1\\begin{pmatrix}-2\\\\1\\\\0\\end{pmatrix}\n+c_2\\begin{pmatrix}-3\\\\-6\\\\5\\end{pmatrix}},\\qquad c_1,c_2\\in\\mathbb R.\n$$\n\n这里 $(-3,-6,5)^T=-6(-2,1,0)^T+5(-3,0,1)^T$，两组基张成同一个平面，三种方法给出的解集相同。\n\n**选法要点。** 能一眼配成平方和就直接配方，已知实对称矩阵 $A$ 的特征值全部非负或全部非正就解 $Ax=0$，已经求出标准形和变换矩阵就先求 $y$ 再回代。若标准形有正有负，应令正、负两组平方和相等。例如 $y_1^2-y_2^2=0$ 有 $y_1=\\pm y_2$ 两支解。",
+    "explanationImages": [
+      {
+        "src": "practice-figures/math1-2022-q21-method-flow-1.png",
+        "alt": "考试选法流程图上半部分：先看能否直接配成平方和",
+        "width": 1562,
+        "height": 1080
+      },
+      {
+        "src": "practice-figures/math1-2022-q21-method-flow-2.png",
+        "alt": "考试选法流程图下半部分：判断特征值符号并选择齐次方程组法或标准形回代法",
+        "width": 1602,
+        "height": 1046
+      },
+      {
+        "src": "practice-figures/math1-2022-q21-key-conclusion.png",
+        "alt": "必背结论：实二次型正定、负定、半正定或半负定时，xᵀAx 等于零等价于 Ax 等于零",
+        "width": 1146,
+        "height": 264
+      }
+    ]
+  },
+  {
     "id": "math2-2022-q20-original",
     "year": 2022,
     "number": "20",
@@ -7261,6 +7296,7 @@
   },
   {
     "id": "math2-2024-q16-original",
+    "challenge": "paper",
     "year": 2024,
     "number": "16",
     "examNumber": "16",
@@ -7274,6 +7310,7 @@
   },
   {
     "id": "math2-2024-q16-exercise1",
+    "challenge": "standalone",
     "year": 2024,
     "number": "16-1",
     "examNumber": "16",
@@ -9570,6 +9607,7 @@
   },
   {
     "id": "math2-2025-q16-exercise11",
+    "challenge": "standalone",
     "year": 2025,
     "paperTitle": "2025 年",
     "number": "16-11",

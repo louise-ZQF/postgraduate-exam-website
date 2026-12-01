@@ -50,6 +50,7 @@ export type PracticeQuestion = {
   examNumber?: string
   exerciseIndex?: number
   kind?: 'original' | 'exercise'
+  challenge?: 'standalone' | 'paper'
   source: string
   sourceCategory?: 'book' | 'mock'
   sourceUrl?: string
@@ -68,6 +69,7 @@ export type PracticeQuestion = {
   questionTypes?: { id: string; title: string; references: string[] }[]
   questionImages?: QuestionImage[]
   answerImages?: QuestionImage[]
+  explanationImages?: QuestionImage[]
   searchText?: string
   sourceOrder?: number
 }

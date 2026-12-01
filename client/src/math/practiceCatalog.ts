@@ -20,9 +20,11 @@ export function createPracticeCatalog(source: PracticeQuestion[], collection: Pr
   const groups = new Map<string, PracticeQuestion[]>()
   const searchText = new Map<string, string>()
   for (const q of questions) {
-    const id = paperKey(q)
-    const group = groups.get(id) ?? []
-    group.push(q); groups.set(id, group)
+    if (q.challenge !== 'standalone') {
+      const id = paperKey(q)
+      const group = groups.get(id) ?? []
+      group.push(q); groups.set(id, group)
+    }
     searchText.set(q.id, `${q.year} ${q.number} ${q.source} ${q.topic} ${q.stem} ${q.searchText ?? ''} ${q.level ?? ''} ${q.questionTypes?.map(type => type.title).join(' ') ?? ''}`.toLowerCase())
   }
   const papers = [...groups].map(([id, group]) => ({
@@ -32,7 +34,7 @@ export function createPracticeCatalog(source: PracticeQuestion[], collection: Pr
   })).sort((a, b) => b.year - a.year
     || practicePaperSeries.findIndex(series => series.id === a.series) - practicePaperSeries.findIndex(series => series.id === b.series)
     || a.id.localeCompare(b.id, 'en', { numeric: true }))
-  return { questions, papers, searchText }
+  return { questions, papers, searchText, challenges: questions.filter(q => q.challenge) }
 }
 
 type Chapter = { id: string; title: string; label: string; order: number }

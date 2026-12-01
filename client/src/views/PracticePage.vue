@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
-import { ArrowLeft, Bookmark, ChevronDown, ChevronLeft, ChevronRight, Ellipsis, ListOrdered, PanelLeft, SlidersHorizontal, X } from '@lucide/vue'
+import { ArrowLeft, Bookmark, ChevronDown, ChevronLeft, ChevronRight, Ellipsis, ListOrdered, PanelLeft, SlidersHorizontal, Target, X } from '@lucide/vue'
 import MathHeader from '@/components/MathHeader.vue'
 import PracticeQuestionCard from '@/components/PracticeQuestionCard.vue'
 import PracticeImagePreview from '@/components/PracticeImagePreview.vue'
@@ -22,6 +22,7 @@ const props = withDefaults(defineProps<{ collection?: 'exams' | 'll880'; source:
 const isBook = props.collection === 'll880'
 const routeName = isBook ? 'll880' : 'practice'
 const favoriteTitle = isBook ? '我的收藏' : '好题收藏'
+const challengeTitle = '难点攻克'
 const route = useRoute()
 const router = useRouter()
 const baseUrl = import.meta.env.BASE_URL
@@ -43,15 +44,20 @@ const latestBreakpoint = computed(() => breakpointEntries.value.find(entry => en
 const storedLocations = readPracticeLocations(props.collection).filter(location => questions.some(q => q.id === location.questionId) && !progress.value[location.questionId]?.deletedAt)
 const lastInteractedQuestion = questions.filter(q => !progress.value[q.id]?.removed && progress.value[q.id]?.updatedAt > 0).sort((a, b) => progress.value[b.id].updatedAt - progress.value[a.id].updatedAt)[0]
 const fallbackLocation: PracticeLocation | undefined = lastInteractedQuestion ? {
-  questionId: lastInteractedQuestion.id, view: 'all', year: String(lastInteractedQuestion.year), paper: paperKey(lastInteractedQuestion), status: 'all', type: 'all', level: 'all', keyword: '', offset: 0, updatedAt: progress.value[lastInteractedQuestion.id].updatedAt,
+  questionId: lastInteractedQuestion.id, view: lastInteractedQuestion.challenge === 'standalone' ? 'challenge' : 'all', year: String(lastInteractedQuestion.year), paper: paperKey(lastInteractedQuestion), status: 'all', type: 'all', level: 'all', keyword: '', offset: 0, updatedAt: progress.value[lastInteractedQuestion.id].updatedAt,
 } : undefined
 const lastLocations = ref<PracticeLocation[]>(storedLocations.length ? storedLocations : fallbackLocation ? [fallbackLocation] : [])
 const selectedLocationContext = ref(lastLocations.value[0] ? practiceLocationContext(lastLocations.value[0]) : '')
 const lastLocation = computed(() => lastLocations.value.find(location => practiceLocationContext(location) === selectedLocationContext.value) ?? lastLocations.value[0])
+function savedLocationView(location: PracticeLocation, question: PracticeQuestion): PracticeLocation['view'] | 'favorites' {
+  if (!isBook && practiceLocationContext(location) === 'favorites') return question.challenge ? 'challenge' : 'favorites'
+  return location.view === 'all' && question.challenge === 'standalone' ? 'challenge' : location.view
+}
 const resumeOptions = computed(() => lastLocations.value.map((location, index) => {
   const q = questionById.get(location.questionId)!
-  const title = q.bookId ? `${q.paperTitle} · ${q.source.replace('李林880 · ', '')}` : `${q.paperTitle ?? `${q.year} 年`} · ${q.kind === 'exercise' ? '补充练习' : '第'} ${q.number} 题`
-  const view = practiceLocationContext(location) === 'favorites' ? favoriteTitle : { all: '练习', review: '错题库', notes: '笔记', removed: '已移除' }[location.view]
+  const context = savedLocationView(location, q)
+  const title = context === 'challenge' ? q.source : q.bookId ? `${q.paperTitle} · ${q.source.replace('李林880 · ', '')}` : `${q.paperTitle ?? `${q.year} 年`} · ${q.kind === 'exercise' ? '补充练习' : '第'} ${q.number} 题`
+  const view = { all: '练习', review: practiceLocationContext(location) === 'favorites' ? favoriteTitle : '错题库', notes: '笔记', removed: '已移除', favorites: favoriteTitle, challenge: challengeTitle }[context]
   const date = new Date(location.updatedAt)
   const time = Number.isNaN(date.getTime()) ? '' : date.toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })
   return { key: practiceLocationContext(location), label: `${index ? '上一次' : '最近一次'} · ${view} · ${title}${time ? ` · ${time}` : ''}` }
@@ -73,23 +79,29 @@ const noteDrafts = reactive(new Map<string, string>())
 let noteSaveTimer: number | undefined
 let noteSaveStarted = 0
 const demoMode = ref(questions.length === 0)
-const goodQuestionView = computed(() => !isBook && route.query.view === 'favorites')
-const mode = computed(() => route.query.view === 'removed' ? 'removed' : route.query.view === 'notes' ? 'notes' : route.query.view === 'review' || goodQuestionView.value ? 'review' : 'all')
+const linkedQuestion = computed(() => questionById.get(String(route.query.question ?? '')))
+const goodQuestionView = computed(() => !isBook && route.query.view === 'favorites' && !linkedQuestion.value?.challenge)
+const mode = computed(() => {
+  const view = route.query.view
+  if (view === 'removed' || view === 'notes') return view
+  if (view === 'review' || goodQuestionView.value) return 'review'
+  if (!isBook && (view === 'challenge' || linkedQuestion.value?.challenge === 'standalone' || (view === 'favorites' && linkedQuestion.value?.challenge))) return 'challenge'
+  return 'all'
+})
 const selectedYear = computed(() => {
-  if (mode.value === 'review') return ''
-  const requestedPaper = questions.find(q => paperKey(q) === String(route.query.paper ?? ''))
+  if (mode.value === 'review' || mode.value === 'challenge' || linkedQuestion.value?.challenge === 'standalone') return ''
+  const requestedPaper = catalog.papers.find(paper => paper.id === String(route.query.paper ?? ''))
   if (requestedPaper) return String(requestedPaper.year)
   const requested = Number(route.query.year)
-  if (questions.some(q => q.year === requested)) return String(requested)
-  const linked = questionById.get(String(route.query.question ?? ''))
-  return String(linked?.year || (['notes', 'removed'].includes(mode.value) ? '' : questions[0]?.year) || '')
+  if (catalog.papers.some(paper => paper.year === requested)) return String(requested)
+  return String(linkedQuestion.value?.year || (['notes', 'removed'].includes(mode.value) ? '' : catalog.papers[0]?.year) || '')
 })
 const selectedPaper = computed(() => {
   if (!selectedYear.value) return ''
   const group = catalog.papers.filter(paper => String(paper.year) === selectedYear.value)
   const requested = String(route.query.paper ?? '')
   if (group.some(paper => paper.id === requested)) return requested
-  const linked = questionById.get(String(route.query.question ?? ''))
+  const linked = linkedQuestion.value
   if (linked && String(linked.year) === selectedYear.value) return paperKey(linked)
   return group[0]?.id ?? ''
 })
@@ -106,6 +118,8 @@ const selectedChapter = computed(() => ll880Chapters.find(chapter => chapter.id 
 const chapterTypes = computed(() => selectedChapter.value?.types ?? [])
 const directoryOpen = ref(false)
 const directoryPanel = ref<HTMLElement>()
+const selectingPaper = ref(false)
+const paperDirectoryHeading = ref<HTMLElement>()
 const practiceBar = ref<HTMLElement>()
 const practiceTools = ref<HTMLDetailsElement>()
 const filtersOpen = ref(false)
@@ -123,7 +137,7 @@ const queueIdSet = computed(() => new Set(queueIds.value))
 const { deadlines: autoHideDeadlines, hidden: hiddenMastered, previous: autoHidePriorProgress, cancel: cancelAutoHide, save: saveAutoHides, restore: restoreAutoHides, schedule: scheduleAutoHide, flush: flushAutoHides, reconcile: reconcileAutoHides, reveal: revealHidden } = usePracticeAutoHide({
   collection: props.collection, progress: activeProgress, paused: exportingPdf, demo: demoMode,
   isKnown: id => questionById.has(id), isRemovedView: () => mode.value === 'removed',
-  onHide: id => { if (!viewingMistakes.value && id !== revealedBreakpointId.value) removeFromQueue(id) },
+  onHide: id => { if (mode.value !== 'challenge' && !viewingMistakes.value && id !== revealedBreakpointId.value) removeFromQueue(id) },
   onFailure: () => { storageFailed.value = true },
 })
 
@@ -163,21 +177,24 @@ const visibleQuestions = computed(() => questions.filter(q => !progress.value[q.
 const removedCount = computed(() => questions.filter(q => progress.value[q.id]?.removed && !progress.value[q.id]?.deletedAt).length)
 const pendingCount = computed(() => visibleQuestions.value.filter(q => isPending(progress.value[q.id])).length)
 const notedCount = computed(() => visibleQuestions.value.filter(q => hasNote(progress.value[q.id])).length)
-const favoriteCount = computed(() => visibleQuestions.value.filter(q => progress.value[q.id]?.favorite).length)
-const hiddenInScope = computed(() => questions.filter(q => hiddenMastered.value.has(q.id) && isCurrentScope(q)).length)
-const workspaceTitle = computed(() => mode.value === 'all' ? (papers.value.find(paper => paper.id === selectedPaper.value)?.title.replace('李林880 · ', '') ?? heading.value) : mode.value === 'review' ? viewingFavorites.value ? favoriteTitle : '错题库' : mode.value === 'notes' ? '题目笔记' : '已移除题目')
+const favoriteCount = computed(() => visibleQuestions.value.filter(q => !q.challenge && progress.value[q.id]?.favorite).length)
+const challengeCount = computed(() => catalog.challenges.filter(q => !progress.value[q.id]?.removed && !progress.value[q.id]?.deletedAt).length)
+const hiddenInScope = computed(() => mode.value === 'challenge' ? 0 : questions.filter(q => hiddenMastered.value.has(q.id) && isCurrentScope(q)).length)
+const workspaceTitle = computed(() => mode.value === 'all' ? (papers.value.find(paper => paper.id === selectedPaper.value)?.title.replace('李林880 · ', '') ?? heading.value) : mode.value === 'challenge' ? challengeTitle : mode.value === 'review' ? viewingFavorites.value ? favoriteTitle : '错题库' : mode.value === 'notes' ? '题目笔记' : '已移除题目')
 const selectedMockPaper = computed(() => catalog.papers.some(paper => paper.id === selectedPaper.value && paper.series !== 'real'))
 const workspaceSubtitle = computed(() => mode.value === 'removed' ? '移除满 5 小时后自动清理，到期前可恢复。' : mode.value === 'all' ? isBook ? `2027 版 · ${selectedChapter.value?.types.length ?? 0} 个题型` : selectedMockPaper.value ? '模拟试卷与配套练习' : '数学二真题与配套练习' : `${isBook ? '李林 880' : '试卷题库'} · ${selectedYear.value ? papers.value.find(paper => paper.id === selectedPaper.value)?.title ?? '' : '全部' + (isBook ? '章节' : '试卷')}`)
 const masteredCount = computed(() => visibleQuestions.value.filter(q => progress.value[q.id]?.mastery === 'mastered').length)
 function isCurrentScope(q: (typeof questions)[number]) {
-  return mode.value === 'review' || demoMode.value || (['notes', 'removed'].includes(mode.value) && !selectedYear.value) || paperKey(q) === selectedPaper.value
+  if (mode.value === 'challenge') return Boolean(q.challenge)
+  return mode.value === 'review' || demoMode.value || (['notes', 'removed'].includes(mode.value) && !selectedYear.value) || (q.challenge !== 'standalone' && paperKey(q) === selectedPaper.value)
 }
 function matchesQuestion(q: (typeof questions)[number], view = mode.value) {
   const item = activeProgress.value[q.id]
-  const retainPriorStatus = autoHideDeadlines.value[q.id] && statusFilter.value !== 'mastered' && !isFavoriteFilter(statusFilter.value)
+  const retainPriorStatus = view !== 'challenge' && autoHideDeadlines.value[q.id] && statusFilter.value !== 'mastered' && !isFavoriteFilter(statusFilter.value)
   const filterItem = retainPriorStatus ? autoHidePriorProgress.get(q.id) : item
   return !item?.deletedAt && (view === 'removed' ? Boolean(item?.removed) : !item?.removed)
     && (view !== 'review' || !viewingMistakes.value || isPending(item))
+    && (view !== 'review' || !goodQuestionView.value || !q.challenge)
     && (view !== 'notes' || hasNote(item))
     && (typeFilter.value === 'all' || q.questionTypes?.some(type => type.id === typeFilter.value))
     && (levelFilter.value === 'all' || q.level === levelFilter.value)
@@ -188,12 +205,17 @@ function isListed(q: (typeof questions)[number], view = mode.value) {
   if (view === mode.value && isCurrentScope(q)) return queueIdSet.value.has(q.id)
   return matchesQuestion(q, view) && (!hiddenMastered.value.has(q.id) || Boolean(activeProgress.value[q.id]?.favorite))
 }
-const allDisplayCount = computed(() => questions.filter(q => isListed(q, 'all')).length)
-const papers = computed(() => catalog.papers.filter(paper => paper.questions.some(q => !progress.value[q.id]?.deletedAt)).map(({ questions: group, ...paper }) => ({ ...paper, count: group.filter(q => isListed(q)).length })))
+const allDisplayCount = computed(() => questions.filter(q => q.challenge !== 'standalone' && (mode.value === 'challenge' ? !progress.value[q.id]?.removed && !progress.value[q.id]?.deletedAt : isListed(q, 'all'))).length)
+const papers = computed(() => catalog.papers.flatMap(({ questions: group, ...paper }) => {
+  const retained = group.filter(q => !progress.value[q.id]?.deletedAt)
+  return retained.length ? [{ ...paper, count: retained.filter(q => isListed(q)).length, practiceCount: retained.filter(q => !progress.value[q.id]?.removed).length }] : []
+}))
 const directoryPapers = computed(() => ['removed', 'notes'].includes(mode.value) ? papers.value.filter(item => item.count > 0) : papers.value)
-const directoryTotal = computed(() => papers.value.reduce((sum, item) => sum + item.count, 0))
+const directoryTotal = computed(() => papers.value.reduce((sum, item) => sum + item.count, 0)
+  + catalog.challenges.filter(q => q.challenge === 'standalone' && isListed(q)).length)
 const bookDirectory = computed(() => directoryPapers.value.filter(item => item.book))
-const examDirectory = computed(() => directoryPapers.value.filter(item => !item.book))
+const examDirectoryView = computed(() => !selectingPaper.value && (mode.value === 'notes' || mode.value === 'removed') ? mode.value : 'all')
+const examDirectory = computed(() => examDirectoryView.value === mode.value ? directoryPapers.value : papers.value.map(item => ({ ...item, count: item.practiceCount })))
 const examGroups = computed(() => practicePaperSeries.map(series => ({
   ...series, papers: examDirectory.value.filter(paper => paper.series === series.id),
 })).filter(group => group.papers.length))
@@ -206,7 +228,7 @@ function toggleGroup(id: string, event: Event) {
   const open = (event.target as HTMLDetailsElement).open
   expandedGroups.value = open ? [...new Set([...expandedGroups.value, id])] : expandedGroups.value.filter(value => value !== id)
 }
-const filtered = computed(() => sourceQuestions.value.filter(q => isCurrentScope(q) && matchesQuestion(q)))
+const filtered = computed(() => (mode.value === 'challenge' ? catalog.challenges : sourceQuestions.value).filter(q => isCurrentScope(q) && matchesQuestion(q)))
 const queue = computed(() => queueIds.value.map(id => questionById.get(id)).filter(q => q !== undefined))
 const heading = computed(() => demoMode.value ? '错题示例' : mode.value === 'removed' ? (isBook ? '880 · 已移除题目' : '试卷 · 已移除题目') : mode.value === 'notes' ? (isBook ? '880 · 题目笔记' : '试卷 · 题目笔记') : mode.value === 'review' ? `${isBook ? '李林 880' : '试卷'} · ${practiceStatusLabels[statusFilter.value]}` : isBook ? '李林 880 · 按题型练习' : '数学二试卷错题本')
 const markedInQueue = computed(() => queue.value.filter(q => activeProgress.value[q.id]?.mastery).length)
@@ -214,8 +236,10 @@ const paperScope = computed(() => {
   const selected = papers.value.find(item => item.id === selectedPaper.value)
   return selected ? selected.title : isBook ? '李林 880' : '错题卷'
 })
-const yearGroups = computed(() => [...new Set(queue.value.map(q => q.paperId ?? String(q.year)))].map(id => {
-  const group = queue.value.filter(q => (q.paperId ?? String(q.year)) === id)
+const questionGroupKey = (q: PracticeQuestion) => q.challenge === 'standalone' ? 'challenge' : paperKey(q)
+const yearGroups = computed(() => [...new Set(queue.value.map(questionGroupKey))].map(id => {
+  const group = queue.value.filter(q => questionGroupKey(q) === id)
+  if (id === 'challenge') return { id, title: challengeTitle, label: '', questions: group, sections: [{ id, title: '', questions: group }] }
   const chapter = ll880Chapters.find(item => item.id === id)
   const types = chapter?.types ?? [...new Map(group.flatMap(q => q.questionTypes ?? []).map(type => [type.id, type])).values()]
   const sections = types.filter(type => typeFilter.value === 'all' || type.id === typeFilter.value).map(type => ({ id: type.id, title: type.title, questions: group.filter(q => typeFilter.value === 'all' ? q.questionTypes?.[0]?.id === type.id : q.questionTypes?.some(item => item.id === type.id)) })).filter(section => section.questions.length)
@@ -225,6 +249,7 @@ const yearGroups = computed(() => [...new Set(queue.value.map(q => q.paperId ?? 
   return { id, title: group[0].paperTitle ?? `${group[0].year} 年数学二`, label, questions: group, sections }
 }))
 const displayGroups = computed(() => {
+  if (mode.value === 'challenge') return [{ id: 'challenge', title: challengeTitle, label: '', questions: queue.value, sections: [{ id: 'challenge', title: '', questions: queue.value }] }]
   if (viewingMistakes.value || goodQuestionView.value) return groupMistakesByChapter(queue.value, ll880Chapters).map(group => ({
     ...group, sections: [{ id: group.id, title: '', questions: group.questions }],
   }))
@@ -279,9 +304,15 @@ function jumpToQuestion(index: number) {
   rememberQuestion(card.id)
 }
 
-function openDirectory() {
+async function openDirectory(choosePaper = false) {
   finishLocationTracking()
-  if (directoryPanel.value instanceof HTMLDialogElement) directoryPanel.value.showModal()
+  selectingPaper.value = choosePaper
+  if (!(directoryPanel.value instanceof HTMLDialogElement)) return
+  directoryPanel.value.showModal()
+  if (choosePaper) {
+    await nextTick()
+    paperDirectoryHeading.value?.focus()
+  }
 }
 function closeDirectory() {
   directoryOpen.value = false
@@ -315,7 +346,7 @@ function restartQueue() {
 }
 function updateQueue() {
   const next = filtered.value
-    .filter(q => viewingMistakes.value || q.id === revealedBreakpointId.value || !hiddenMastered.value.has(q.id) || activeProgress.value[q.id]?.favorite)
+    .filter(q => mode.value === 'challenge' || viewingMistakes.value || q.id === revealedBreakpointId.value || !hiddenMastered.value.has(q.id) || activeProgress.value[q.id]?.favorite)
     .map(q => q.id)
   if (next.length !== queueIds.value.length || next.some((id, index) => queueIds.value[index] !== id)) queueIds.value = next
 }
@@ -375,7 +406,7 @@ async function selectView(view: PracticeLocation['view'] | 'favorites', targetYe
   else if (view !== mode.value) statusFilter.value = 'all'
   typeFilter.value = 'all'
   levelFilter.value = 'all'
-  const showPaper = view !== 'review' && view !== 'favorites' && targetYear
+  const showPaper = (view === 'all' || view === 'notes' || view === 'removed') && targetYear
   await router.push({ name: routeName, query: { ...(view !== 'all' ? { view } : {}), ...(showPaper ? { year: targetYear } : {}), ...(showPaper && targetPaper && targetPaper !== targetYear ? { paper: targetPaper } : {}) } })
   await jumpToRoute()
 }
@@ -410,7 +441,7 @@ function markPatch(current: QuestionProgress, mastery: Mastery): ProgressPatch {
     attemptedAt: Date.now(),
   }
 }
-const missedPointNotice = '已标记「之前没有注意的点」，并加入收藏。'
+const missedPointNotice = (id: string) => questionById.get(id)?.challenge ? '已标记「之前没有注意的点」。' : '已标记「之前没有注意的点」，并加入收藏。'
 function mark(id: string, mastery: Mastery) {
   const previous = autoHidePriorProgress.has(id) ? autoHidePriorProgress.get(id) : activeProgress.value[id]
   cancelAutoHide(id)
@@ -419,7 +450,7 @@ function mark(id: string, mastery: Mastery) {
   if (mastery === 'mastered') scheduleAutoHide(id, previous)
   else saveAutoHides()
   if (statusFilter.value !== 'unmarked' && queueIdSet.value.has(id) && !matchesQuestion(questionById.get(id)!)) removeFromQueue(id)
-  notice.value = demoMode.value ? '示例状态已更新' : mastery === MISSED_POINT_MASTERY ? missedPointNotice : mastery === 'mastered' ? (activeProgress.value[id]?.favorite ? '已掌握，收藏仍保留。' : mode.value === 'removed' ? '已标记为掌握' : '已掌握，30 秒后自动隐藏；改标错因可取消。') : isBook ? '已加入 880 错题库' : '已加入试卷错题库'
+  notice.value = demoMode.value ? '示例状态已更新' : mastery === MISSED_POINT_MASTERY ? missedPointNotice(id) : mastery === 'mastered' ? (mode.value === 'challenge' || mode.value === 'removed' ? '已标记为掌握。' : activeProgress.value[id]?.favorite ? '已掌握，收藏仍保留。' : '已掌握，30 秒后自动隐藏；改标错因可取消。') : isBook ? '已加入 880 错题库' : '已加入试卷错题库'
 }
 function removeMistake(id: string) {
   if (!viewingMistakes.value || !persist(id, current => {
@@ -446,7 +477,7 @@ function changeFavorite(id: string, reason?: FavoriteReason) {
   else saveAutoHides()
   const checkFilter = isFavoriteFilter(statusFilter.value) || (markedMissedPoint && statusFilter.value !== 'unmarked')
   if (checkFilter && queueIdSet.value.has(id) && !matchesQuestion(questionById.get(id)!)) removeFromQueue(id)
-  notice.value = markedMissedPoint ? missedPointNotice : updated?.favorite ? reason ? '已更新收藏原因。' : '已加入好题收藏。' : '已取消收藏。'
+  notice.value = markedMissedPoint ? missedPointNotice(id) : questionById.get(id)?.challenge ? '已更新难点攻克标签。' : updated?.favorite ? reason ? '已更新收藏原因。' : '已加入好题收藏。' : '已取消收藏。'
 }
 function recordAttempt(id: string, correct: boolean | undefined) {
   if (correct === false) mark(id, 'wrong')
@@ -558,15 +589,16 @@ async function resumeLocation(saved: PracticeLocation | undefined, exact = false
   try {
     closeDirectory()
     if (practiceTools.value) practiceTools.value.open = false
-    const view = !isBook && practiceLocationContext(saved) === 'favorites' ? 'favorites' : saved.view
+    const view = savedLocationView(saved, original)
+    const showPaper = view !== 'challenge' && original.challenge !== 'standalone'
     await router.push({ name: routeName, query: {
       ...(view !== 'all' ? { view } : {}),
-      ...(saved.year ? { year: saved.year } : {}),
-      ...(saved.paper && saved.paper !== saved.year ? { paper: saved.paper } : {}),
+      ...(showPaper && saved.year ? { year: saved.year } : {}),
+      ...(showPaper && saved.paper && saved.paper !== saved.year ? { paper: saved.paper } : {}),
     } })
     await nextTick()
     if (!locationPageActive()) return
-    statusFilter.value = saved.view === 'review' && ['all', 'mastered', 'unmarked'].includes(saved.status) ? 'pending' : saved.status
+    statusFilter.value = view === 'challenge' && saved.view !== view ? 'all' : saved.view === 'review' && ['all', 'mastered', 'unmarked'].includes(saved.status) ? 'pending' : saved.status
     typeFilter.value = chapterTypes.value.some(type => type.id === saved.type) ? saved.type : 'all'
     levelFilter.value = saved.level
     keyword.value = saved.keyword
@@ -580,7 +612,11 @@ async function resumeLocation(saved: PracticeLocation | undefined, exact = false
       target = questions.slice(index + 1).find(q => available.has(q.id)) ?? questions.slice(0, index).reverse().find(q => available.has(q.id))
     }
     if (!target) {
-      await router.replace({ name: routeName, query: { year: String(original.year), ...(original.paperId ? { paper: original.paperId } : {}), ...(progress.value[original.id]?.removed ? { view: 'removed' } : {}) } })
+      const removed = progress.value[original.id]?.removed
+      const query = original.challenge === 'standalone'
+        ? { view: removed ? 'removed' : 'challenge' }
+        : { year: String(original.year), ...(original.paperId ? { paper: original.paperId } : {}), ...(removed ? { view: 'removed' } : {}) }
+      await router.replace({ name: routeName, query })
       await nextTick()
       statusFilter.value = 'all'; typeFilter.value = 'all'; levelFilter.value = 'all'; keyword.value = ''
       await nextTick()
@@ -643,9 +679,9 @@ onBeforeUnmount(() => {
     <MathHeader v-if="isBook" hide-search />
     <header v-else ref="practiceBar" class="practice-bar">
       <div class="practice-bar-inner">
-        <RouterLink class="practice-bar-icon practice-home" to="/" aria-label="返回数学站首页" title="返回数学站首页"><ArrowLeft aria-hidden="true" /></RouterLink>
+        <button type="button" class="practice-bar-icon practice-back" aria-label="返回选卷目录" title="返回选卷目录" aria-haspopup="dialog" aria-controls="exam-directory" @click="openDirectory(true)"><ArrowLeft aria-hidden="true" /></button>
         <h1 class="practice-bar-title" :aria-label="workspaceTitle">
-          <button type="button" class="practice-directory-toggle" aria-label="打开试卷与复习目录" aria-haspopup="dialog" aria-controls="exam-directory" @click="openDirectory">
+          <button type="button" class="practice-directory-toggle" aria-label="打开试卷与复习目录" aria-haspopup="dialog" aria-controls="exam-directory" @click="openDirectory()">
             <PanelLeft aria-hidden="true" /><span>{{ workspaceTitle }}</span><ChevronDown aria-hidden="true" />
           </button>
         </h1>
@@ -673,6 +709,7 @@ onBeforeUnmount(() => {
               </section>
               <WorkbookExport v-model:busy="exportingPdf" :disabled="!queue.length" :title="workbookTitle" :sections="workbookSections" />
               <button type="button" class="practice-tools-item" :disabled="!queue.length" @click="collapseAllQuestions($event.currentTarget as HTMLButtonElement)"><PracticeIcon name="close" />一键收起展开内容</button>
+              <RouterLink class="practice-tools-item" to="/"><ArrowLeft aria-hidden="true" />返回数学站首页</RouterLink>
             </div>
           </details>
         </div>
@@ -719,17 +756,18 @@ onBeforeUnmount(() => {
             <button :aria-pressed="viewingFavorites" :class="{ active: viewingFavorites }" @click="selectFavorites"><PracticeIcon name="star" />{{ favoriteTitle }}<span>{{ favoriteCount }}</span></button>
             <button :aria-pressed="mode === 'notes'" :class="{ active: mode === 'notes' }" @click="selectView('notes')"><PracticeIcon name="note" />题目笔记<span>{{ notedCount }}</span></button>
             <button :aria-pressed="mode === 'removed'" :class="{ active: mode === 'removed' }" @click="selectView('removed')"><PracticeIcon name="trash" />已移除题目<span>{{ removedCount }}</span></button>
+            <button v-if="!isBook" type="button" class="challenge-entry" :aria-pressed="mode === 'challenge'" :class="{ active: mode === 'challenge' }" @click="selectView('challenge')"><Target aria-hidden="true" />{{ challengeTitle }}<span>{{ challengeCount }}</span></button>
           </nav>
           <nav v-if="mode === 'notes' || mode === 'removed'" class="year-nav all-notes" aria-label="汇总题目">
             <button :aria-pressed="!selectedYear" :class="{ active: !selectedYear }" @click="selectView(mode)"><span>全部题目</span><span>{{ directoryTotal }}</span></button>
           </nav>
           <template v-if="mode !== 'review' && isBook"><div class="directory-heading">章节目录<span>{{ bookDirectory.length }} 章</span></div><nav class="year-nav book-nav" aria-label="李林880章节"><button v-for="item in bookDirectory" :key="item.id" :aria-pressed="selectedPaper === item.id" :class="{ active: selectedPaper === item.id }" @click="selectView(mode, String(item.year), item.id)"><span>{{ item.title.replace('李林880 · ', '') }}</span><span>{{ item.count }}</span></button></nav></template>
-          <template v-if="mode !== 'review' && !isBook">
-            <div class="directory-heading">{{ mode === 'removed' ? '移除试卷' : mode === 'notes' ? '笔记试卷' : '试卷目录' }}<span>{{ examDirectory.length }} 张试卷</span></div>
+          <template v-if="!isBook && (mode !== 'review' || selectingPaper)">
+            <h3 ref="paperDirectoryHeading" class="directory-heading" tabindex="-1">{{ examDirectoryView === 'removed' ? '移除试卷' : examDirectoryView === 'notes' ? '笔记试卷' : '试卷目录' }}<span>{{ examDirectory.length }} 张试卷</span></h3>
             <details v-for="group in examGroups" :key="group.id" class="exam-folder" :open="expandedGroups.includes(group.id)" @toggle="toggleGroup(group.id, $event)">
               <summary><span class="folder-chevron" aria-hidden="true"></span><span>{{ group.title }}</span><small>{{ group.papers.length }} {{ group.unit }}</small></summary>
               <nav class="year-nav" :aria-label="`${group.title}试卷目录`">
-                <button v-for="item in group.papers" :key="item.id" :aria-pressed="selectedPaper === item.id" :class="{ active: selectedPaper === item.id }" @click="selectView(mode, String(item.year), item.id)"><span>{{ group.id === 'real' ? item.title : item.title.split(' · ').at(-1) }}</span><span>{{ item.count }}</span></button>
+                <button v-for="item in group.papers" :key="item.id" :aria-pressed="mode === examDirectoryView && selectedPaper === item.id" :class="{ active: mode === examDirectoryView && selectedPaper === item.id }" @click="selectView(examDirectoryView, String(item.year), item.id)"><span>{{ group.id === 'real' ? item.title : item.title.split(' · ').at(-1) }}</span><span>{{ item.count }}</span></button>
               </nav>
             </details>
           </template>
@@ -764,11 +802,11 @@ onBeforeUnmount(() => {
           <div v-if="viewingFavorites && !goodQuestionView" class="year-questions review-questions"><PracticeQuestionCard v-for="(question, index) in queue" :key="`${round}-${question.id}`" :question="question" :index="index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :manageable="!demoMode" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div>
           <section v-for="group in displayGroups" :id="`practice-year-${group.id}`" :key="group.id" class="year-section" :class="{ 'single-paper': mode !== 'review' && displayGroups.length === 1 }" :aria-labelledby="`year-title-${group.id}`">
             <header class="paper-heading"><div><span class="paper-label">{{ group.label }}</span><h2 :id="`year-title-${group.id}`">{{ group.title }}{{ mode === 'removed' ? ' · 已移除题目' : mode === 'notes' ? ' · 笔记题目' : '' }}</h2></div><span>{{ group.questions.length }} 题</span></header>
-            <section v-for="section in group.sections" :key="section.id" class="type-section" :aria-label="section.title || group.title"><h3 v-if="section.title" class="type-heading">{{ section.title }}<small>{{ section.questions.length }} 题</small></h3><div class="year-questions"><PracticeQuestionCard v-for="(question, index) in section.questions" :key="`${round}-${question.id}`" :question="question" :index="index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="!viewingMistakes && Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :show-note="mode === 'notes' || mode === 'removed'" :manageable="!demoMode" :mistake-book="viewingMistakes" :exam-layout="!isBook" :removed="mode === 'removed'" @remove-mistake="removeMistake" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div></section>
+            <section v-for="section in group.sections" :key="section.id" class="type-section" :aria-label="section.title || group.title"><h3 v-if="section.title" class="type-heading">{{ section.title }}<small>{{ section.questions.length }} 题</small></h3><div class="year-questions"><PracticeQuestionCard v-for="(question, index) in section.questions" :key="`${round}-${question.id}`" :question="question" :index="index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="mode !== 'challenge' && !viewingMistakes && Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :show-note="mode === 'notes' || mode === 'removed'" :manageable="!demoMode" :mistake-book="viewingMistakes" :exam-layout="!isBook" :removed="mode === 'removed'" @remove-mistake="removeMistake" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div></section>
           </section>
-          <footer class="paper-end"><strong>{{ mode === 'review' ? viewingFavorites ? `${favoriteTitle} · 本页结束` : '错题库 · 本页结束' : mode === 'removed' ? '已移除题目 · 本页结束' : mode === 'notes' ? '笔记汇总 · 本页结束' : `${paperScope} · ${isBook ? '本章' : '本卷'}结束` }}</strong></footer>
+          <footer class="paper-end"><strong>{{ mode === 'review' ? viewingFavorites ? `${favoriteTitle} · 本页结束` : '错题库 · 本页结束' : mode === 'removed' ? '已移除题目 · 本页结束' : mode === 'notes' ? '笔记汇总 · 本页结束' : mode === 'challenge' ? '难点攻克 · 本页结束' : `${paperScope} · ${isBook ? '本章' : '本卷'}结束` }}</strong></footer>
         </div>
-        <section v-else class="empty-state"><PracticeIcon :name="mode === 'review' ? 'check' : 'book'" /><h2>{{ mode === 'removed' ? '暂无符合条件的已移除题目' : mode === 'notes' ? '暂无符合条件的笔记题目' : mode === 'review' ? viewingFavorites ? '暂无符合条件的收藏题' : '没有符合条件的错题' : questions.length ? '没有符合筛选条件的题目' : '准备好收集你的第一道错题' }}</h2><p>{{ mode === 'removed' ? '移除的题目保留 5 小时，到期前可恢复；清理后不再显示。' : mode === 'notes' ? '在题目下方写下笔记后，会自动收集到这里；也可以调整目录、状态或搜索条件。' : mode === 'review' ? viewingFavorites ? favoriteCount ? '试试切换收藏原因或清空搜索关键词。' : isBook ? '在题目下方直接点选收藏原因。' : '在试卷题目下方点击「收藏好题」，就能在这里找到。' : '标记任一错因或答错选择题后，题目会收录到错题里。' : questions.length ? '试试其他目录、状态，或清空搜索关键词。' : '上传题目时附上年份，我会把题干、答案和解析一起录入。' }}</p><button v-if="mode !== 'all'" class="primary-button" @click="selectView('all')">{{ isBook ? '返回 880 章节' : goodQuestionView ? '返回试卷练习' : '返回错题本' }}</button></section>
+        <section v-else class="empty-state"><PracticeIcon :name="mode === 'review' ? 'check' : 'book'" /><h2>{{ mode === 'removed' ? '暂无符合条件的已移除题目' : mode === 'notes' ? '暂无符合条件的笔记题目' : mode === 'review' ? viewingFavorites ? '暂无符合条件的收藏题' : '没有符合条件的错题' : mode === 'challenge' ? '暂无符合条件的难点攻克题目' : questions.length ? '没有符合筛选条件的题目' : '准备好收集你的第一道错题' }}</h2><p>{{ mode === 'removed' ? '移除的题目保留 5 小时，到期前可恢复；清理后不再显示。' : mode === 'notes' ? '在题目下方写下笔记后，会自动收集到这里；也可以调整目录、状态或搜索条件。' : mode === 'review' ? viewingFavorites ? favoriteCount ? '试试切换收藏原因或清空搜索关键词。' : isBook ? '在题目下方直接点选收藏原因。' : '在试卷题目下方点击「收藏好题」，就能在这里找到。' : '标记任一错因或答错选择题后，题目会收录到错题里。' : mode === 'challenge' ? '可以调整做题状态或清空搜索关键词。' : questions.length ? '试试其他目录、状态，或清空搜索关键词。' : '上传题目时附上年份，我会把题干、答案和解析一起录入。' }}</p><button v-if="mode !== 'all'" class="primary-button" @click="selectView('all')">{{ isBook ? '返回 880 章节' : goodQuestionView || mode === 'challenge' ? '返回试卷练习' : '返回错题本' }}</button></section>
         <p v-if="notice" class="notice" role="status" aria-live="polite">{{ notice }}<button v-if="undoRemovalId && notice.startsWith('已移除')" @click="restoreQuestion(undoRemovalId)">撤销</button></p>
       </main>
     </div>

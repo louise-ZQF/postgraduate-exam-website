@@ -286,7 +286,7 @@ h1 { margin: 0; font-size: 26px; font-weight: 650; line-height: 1.4; letter-spac
   color: var(--accent-dark);
 }
 .practice-bar-icon:disabled { opacity: .38; cursor: default; }
-.practice-home { margin-inline-start: -5px; }
+.practice-back { margin-inline-start: -5px; }
 .practice-bar-title {
   flex: 1;
   min-width: 0;
@@ -405,13 +405,15 @@ h1 { margin: 0; font-size: 26px; font-weight: 650; line-height: 1.4; letter-spac
 .exam-directory .return-breakpoint { width: calc(100% - 8px); }
 .exam-directory .collection-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .exam-directory .collection-nav button:first-child { grid-column: 1 / -1; }
+.exam-directory .collection-nav .challenge-entry { grid-column: 1 / -1; margin-top: 6px; }
 .exam-directory .collection-nav button, .exam-directory .year-nav button { min-height: 44px; }
+.exam-directory .directory-heading { scroll-margin-block-start: 68px; }
 
 @media (max-width: 600px) {
   .exam-practice .practice-layout { width: calc(100% - 24px); padding-top: 16px; }
   .exam-practice .year-questions { gap: 12px; }
   .practice-bar-inner { gap: 0; width: calc(100% - 14px); min-height: 54px; }
-  .practice-home { margin: 0; }
+  .practice-back { margin: 0; }
   .practice-directory-toggle { gap: 4px; padding: 0 4px; }
   .practice-directory-toggle svg:first-child, .question-jump svg { display: none; }
   .practice-bar-actions, .question-navigation { gap: 0; }

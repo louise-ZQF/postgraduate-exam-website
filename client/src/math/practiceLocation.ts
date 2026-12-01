@@ -3,7 +3,7 @@ import { isFavoriteFilter, normalizePracticeStatus, type PracticeStatus } from '
 export type PracticeCollection = 'exams' | 'll880'
 export type PracticeLocation = {
   questionId: string
-  view: 'all' | 'review' | 'notes' | 'removed'
+  view: 'all' | 'review' | 'notes' | 'removed' | 'challenge'
   year: string
   paper: string
   status: PracticeStatus
@@ -30,7 +30,7 @@ export function normalizePracticeLocation(value: unknown): PracticeLocation | un
   if (!validId(item.questionId)) return
   return {
     questionId: item.questionId,
-    view: ['review', 'notes', 'removed'].includes(item.view ?? '') ? item.view as PracticeLocation['view'] : 'all',
+    view: ['review', 'notes', 'removed', 'challenge'].includes(item.view ?? '') ? item.view as PracticeLocation['view'] : 'all',
     year: typeof item.year === 'string' && /^(19|20)\d{2}$/.test(item.year) ? item.year : '',
     paper: validId(item.paper) ? item.paper : '',
     status: normalizePracticeStatus(item.status),

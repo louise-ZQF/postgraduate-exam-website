@@ -37,12 +37,22 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 532)
+assert.equal(examsCatalog.questions.length, 533)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 20)
 assert.equal(bookCatalog.papers.length, 12)
 assert.equal(new Set([...examsCatalog.questions, ...bookCatalog.questions].map(q => q.id)).size, practiceQuestions.length)
-assert.equal(examsCatalog.papers.reduce((sum, paper) => sum + paper.questions.length, 0), 532)
+assert.equal(examsCatalog.papers.reduce((sum, paper) => sum + paper.questions.length, 0), 530)
+assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
+  'math1-2022-q21-quadratic-form', 'math2-2024-q16-exercise1', 'math2-2024-q16-original', 'math2-2025-q16-exercise11',
+])
+const paperQuestionIds = new Set(examsCatalog.papers.flatMap(paper => paper.questions.map(q => q.id)))
+for (const q of examsCatalog.challenges) {
+  assert.equal(paperQuestionIds.has(q.id), q.challenge === 'paper')
+  for (const picture of q.explanationImages ?? []) {
+    assert.ok(existsSync(resolve(root, 'client/public', picture.src)), `${q.id} 缺少解析图：${picture.src}`)
+  }
+}
 const group2025 = examsCatalog.papers.find(paper => paper.year === 2025).questions
 assert.equal(group2025[0].id, 'math2-2025-q4-original')
 assert.ok(examsCatalog.searchText.get('math2-2025-q4-original').includes('2025'))
@@ -287,6 +297,9 @@ assert.equal(normalizePracticeLocation({ ...checkpoint, status: 'unfamiliar' }).
 const favoriteCheckpoint = normalizePracticeLocation({ ...checkpoint, view: 'review', status: 'favorite-hard' })
 assert.equal(favoriteCheckpoint.status, 'favorite-hard')
 assert.equal(practiceLocationContext(favoriteCheckpoint), 'favorites')
+const challengeCheckpoint = normalizePracticeLocation({ ...checkpoint, view: 'challenge', paper: '', year: '' })
+assert.equal(challengeCheckpoint.view, 'challenge')
+assert.equal(practiceLocationContext(challengeCheckpoint), 'challenge')
 storage.set('math2-practice-location-v1-ll880', '{broken')
 assert.equal(readPracticeLocation('ll880'), undefined)
 const notesCheckpoint = { ...checkpoint, questionId: 'math2-2010-q5-original', view: 'notes', year: '', paper: '', status: 'all', keyword: '', updatedAt: 200 }
