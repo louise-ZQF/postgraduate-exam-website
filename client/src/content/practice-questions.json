@@ -12406,7 +12406,7 @@
     "year": 2026,
     "number": "1",
     "kind": "exercise",
-    "source": "用户提供 · 对角矩阵的合同变换",
+    "source": "对角元素重排时，用变量置换求合同变换矩阵",
     "topic": "线性代数 / 二次型 / 一个二次型变成另一个二次型，求变换矩阵",
     "type": "choice",
     "stem": "设\n$$\nA=\\begin{pmatrix}1&0&0\\\\0&2&0\\\\0&0&3\\end{pmatrix},\\qquad\nB=\\begin{pmatrix}2&0&0\\\\0&3&0\\\\0&0&1\\end{pmatrix}.\n$$\n已知 $A$ 与 $B$ 合同，则满足 $P^TAP=B$ 的合同变换矩阵 $P$ 为（　）。",

@@ -7,7 +7,7 @@ export function usePracticeAutoHide(options: {
   progress: Readonly<Ref<PracticeProgress>>
   paused: Ref<boolean>
   demo: Ref<boolean>
-  isKnown: (id: string) => boolean
+  canAutoHide: (id: string) => boolean
   isRemovedView: () => boolean
   onHide: (id: string) => void
   onFailure: () => void
@@ -32,7 +32,7 @@ export function usePracticeAutoHide(options: {
   }
   const eligible = (id: string) => {
     const item = options.progress.value[id]
-    return options.isKnown(id) && item?.mastery === 'mastered' && !item.removed && !item.favorite
+    return options.canAutoHide(id) && item?.mastery === 'mastered' && !item.removed && !item.favorite
   }
   function hide(id: string) {
     if (options.paused.value) return

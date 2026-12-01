@@ -136,7 +136,11 @@ const sourceQuestions = computed(() => demoMode.value ? [demoQuestion] : questio
 const queueIdSet = computed(() => new Set(queueIds.value))
 const { deadlines: autoHideDeadlines, hidden: hiddenMastered, previous: autoHidePriorProgress, cancel: cancelAutoHide, save: saveAutoHides, restore: restoreAutoHides, schedule: scheduleAutoHide, flush: flushAutoHides, reconcile: reconcileAutoHides, reveal: revealHidden } = usePracticeAutoHide({
   collection: props.collection, progress: activeProgress, paused: exportingPdf, demo: demoMode,
-  isKnown: id => questionById.has(id), isRemovedView: () => mode.value === 'removed',
+  canAutoHide: id => {
+    const question = questionById.get(id)
+    return Boolean(question && !question.challenge)
+  },
+  isRemovedView: () => mode.value === 'removed',
   onHide: id => { if (mode.value !== 'challenge' && !viewingMistakes.value && id !== revealedBreakpointId.value) removeFromQueue(id) },
   onFailure: () => { storageFailed.value = true },
 })
@@ -450,7 +454,7 @@ function mark(id: string, mastery: Mastery) {
   if (mastery === 'mastered') scheduleAutoHide(id, previous)
   else saveAutoHides()
   if (statusFilter.value !== 'unmarked' && queueIdSet.value.has(id) && !matchesQuestion(questionById.get(id)!)) removeFromQueue(id)
-  notice.value = demoMode.value ? '示例状态已更新' : mastery === MISSED_POINT_MASTERY ? missedPointNotice(id) : mastery === 'mastered' ? (mode.value === 'challenge' || mode.value === 'removed' ? '已标记为掌握。' : activeProgress.value[id]?.favorite ? '已掌握，收藏仍保留。' : '已掌握，30 秒后自动隐藏；改标错因可取消。') : isBook ? '已加入 880 错题库' : '已加入试卷错题库'
+  notice.value = demoMode.value ? '示例状态已更新' : mastery === MISSED_POINT_MASTERY ? missedPointNotice(id) : mastery === 'mastered' ? (questionById.get(id)?.challenge || mode.value === 'removed' ? '已标记为掌握。' : activeProgress.value[id]?.favorite ? '已掌握，收藏仍保留。' : '已掌握，30 秒后自动隐藏；改标错因可取消。') : isBook ? '已加入 880 错题库' : '已加入试卷错题库'
 }
 function removeMistake(id: string) {
   if (!viewingMistakes.value || !persist(id, current => {
