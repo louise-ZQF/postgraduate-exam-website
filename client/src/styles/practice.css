@@ -250,6 +250,26 @@ h1 { margin: 0; font-size: 26px; font-weight: 650; line-height: 1.4; letter-spac
   padding: 28px 0 58px;
 }
 .exam-practice .question-list { margin-top: 0; }
+.challenge-directory { margin: 0 0 24px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
+.challenge-directory h2 { margin: 0 0 8px; color: var(--ink); font-size: 15px; }
+.challenge-directory-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.challenge-directory-links button {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px;
+  color: var(--ink); background: var(--paper); font: inherit; font-size: 14px; cursor: pointer;
+}
+.challenge-directory-links button:hover,
+.challenge-directory-links button[aria-current] { border-color: var(--accent); background: var(--accent-tint); }
+.challenge-directory-links small { flex-shrink: 0; color: var(--ink-soft); }
+.challenge-topic .type-heading { color: var(--ink); font-size: 17px; scroll-margin-block-start: 82px; }
+.challenge-topic .type-heading small { color: var(--ink-soft); font-size: 13px; }
+.challenge-directory-links button:focus-visible,
+.challenge-topic .type-heading:focus-visible,
+.challenge-guide summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.challenge-guide { margin: 0 0 16px; border: 1px solid var(--line); border-radius: 12px; }
+.challenge-guide summary { min-height: 44px; padding: 11px 14px; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
+.challenge-guide[open] summary { border-bottom: 1px solid var(--line); }
+.challenge-guide > .math-markdown { padding: 0 14px 12px; }
 .exam-practice #practice-filters { margin: 0 0 18px; }
 .exam-practice .year-questions { gap: 16px; }
 .exam-practice .paper-heading { margin-top: 0; }

@@ -37,6 +37,18 @@ export function createPracticeCatalog(source: PracticeQuestion[], collection: Pr
   return { questions, papers, searchText, challenges: questions.filter(q => q.challenge) }
 }
 
+type PracticeChallengeTopic = { id: string; title: string; guide?: string }
+
+export function groupPracticeChallenges(questions: PracticeQuestion[], topics: PracticeChallengeTopic[]) {
+  const groups = new Map(topics.map(topic => [topic.id, { ...topic, questions: [] as PracticeQuestion[] }]))
+  const other = { id: 'other', title: '其他题型', questions: [] as PracticeQuestion[] }
+  for (const question of questions) {
+    const group = groups.get(question.challengeTopic ?? '') ?? other
+    group.questions.push(question)
+  }
+  return [...groups.values(), other].filter(group => group.questions.length)
+}
+
 type Chapter = { id: string; title: string; label: string; order: number }
 type BookChapter = { id: string; title: string; number: number }
 

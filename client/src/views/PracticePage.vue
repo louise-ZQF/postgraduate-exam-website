@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } 
 import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
 import { ArrowLeft, Bookmark, ChevronDown, ChevronLeft, ChevronRight, Ellipsis, ListOrdered, PanelLeft, SlidersHorizontal, Target, X } from '@lucide/vue'
 import MathHeader from '@/components/MathHeader.vue'
+import MathMarkdown from '@/components/MathMarkdown.vue'
 import PracticeQuestionCard from '@/components/PracticeQuestionCard.vue'
 import PracticeImagePreview from '@/components/PracticeImagePreview.vue'
 import PracticeIcon from '@/components/PracticeIcon.vue'
@@ -12,8 +13,9 @@ import { backupNoteImages, noteBackupLimit, restoreNoteImages } from '@/math/not
 import { workbookPaperSections, workbookQuestion, type WorkbookSection } from '@/math/workbook'
 import { usePracticeAutoHide } from '@/composables/usePracticeAutoHide'
 import { usePracticePosition } from '@/composables/usePracticePosition'
-import { createPracticeCatalog, groupMistakesByChapter, paperKey, practicePaperSeries } from '@/math/practiceCatalog'
+import { createPracticeCatalog, groupMistakesByChapter, groupPracticeChallenges, paperKey, practicePaperSeries } from '@/math/practiceCatalog'
 import ll880Chapters from '@/content/ll880-classification.json'
+import challengeTopics from '@/content/practice-challenge-topics.json'
 import { demoQuestion } from '@/math/practiceDemo'
 import { hasNote, isFavoriteFilter, isPending, matchesPracticeStatus, mergeProgress, MISSED_POINT_FAVORITE, MISSED_POINT_MASTERY, normalizeProgress, PRACTICE_STORAGE_KEY, PRACTICE_PROGRESS_SAVED_EVENT, PRACTICE_REMOVALS_CHANGED_EVENT, REMOVED_RETENTION_MS, practiceAutoHideKey, practiceMasteryPatch, practiceStatusLabels, readPracticeProgress, savePracticeProgress, togglePracticeFavorite, type FavoriteReason, type Mastery, type PracticeStatus, type QuestionImage, type QuestionProgress, type PracticeQuestion, type PracticeProgress } from '@/math/practice'
 import { practiceBreakpointKey, practiceLocationContext, readPracticeBreakpoints, readPracticeLocations, savePracticeBreakpoints, type PracticeLocation } from '@/math/practiceLocation'
@@ -252,14 +254,18 @@ const yearGroups = computed(() => [...new Set(queue.value.map(questionGroupKey))
   const label = mode.value === 'removed' ? '已移除题目' : mode.value === 'notes' ? '有笔记的题目' : chapter ? '2027 版 · 原分类题型' : group.every(q => q.kind === 'exercise') ? '非真题配套练习' : group[0].paperId ? '模拟卷与配套练习' : '真题与配套练习'
   return { id, title: group[0].paperTitle ?? `${group[0].year} 年数学二`, label, questions: group, sections }
 }))
-const displayGroups = computed(() => {
-  if (mode.value === 'challenge') return [{ id: 'challenge', title: challengeTitle, label: '', questions: queue.value, sections: [{ id: 'challenge', title: '', questions: queue.value }] }]
+type PracticeSection = { id: string; title: string; questions: PracticeQuestion[]; guide?: string }
+type PracticeGroup = { id: string; title: string; label: string; questions: PracticeQuestion[]; sections: PracticeSection[] }
+const challengeSections = computed(() => groupPracticeChallenges(queue.value, challengeTopics))
+const displayGroups = computed<PracticeGroup[]>(() => {
+  if (mode.value === 'challenge') return [{ id: 'challenge', title: challengeTitle, label: '', questions: queue.value, sections: challengeSections.value }]
   if (viewingMistakes.value || goodQuestionView.value) return groupMistakesByChapter(queue.value, ll880Chapters).map(group => ({
     ...group, sections: [{ id: group.id, title: '', questions: group.questions }],
   }))
   return viewingFavorites.value ? [] : yearGroups.value
 })
 const readingOrder = computed(() => displayGroups.value.flatMap(group => group.sections.flatMap(section => section.questions)))
+const readingNumbers = computed(() => new Map(readingOrder.value.map((question, index) => [question.id, index + 1])))
 const readingIndex = ref(0)
 const narrowedPractice = computed(() => Boolean(normalizedKeyword.value) || statusFilter.value !== defaultStatus())
 let readingFrame = 0
@@ -390,18 +396,27 @@ async function jumpToRoute() {
   await nextTick()
   const requested = String(route.query.question ?? '')
   const questionElement = queueIds.value.includes(requested) ? document.getElementById(requested) : null
+  const topic = mode.value === 'challenge' && challengeSections.value.find(section => section.id === route.query.topic)
+  const topicElement = topic ? document.getElementById('practice-challenge-topic-' + topic.id) : null
+  const destination = questionElement ?? topicElement
   const yearElement = document.getElementById('practice-main')
-  if (!isBook && !questionElement) {
+  if (!isBook && !destination) {
     window.scrollTo({ top: 0, behavior: 'instant' })
     return
   }
-  const target = questionElement ?? yearElement
+  const target = destination ?? yearElement
   if (target) {
     target.scrollIntoView({ block: 'start', behavior: isBook ? 'auto' : 'instant' })
-    questionElement?.focus({ preventScroll: true })
+    destination?.focus({ preventScroll: true })
   }
 }
-watch(() => [route.query.year, route.query.paper, route.query.question, route.query.view], jumpToRoute)
+watch(() => [route.query.year, route.query.paper, route.query.question, route.query.view, route.query.topic], jumpToRoute)
+
+function selectChallengeTopic(topic: string) {
+  finishLocationTracking()
+  if (route.query.topic === topic && !route.query.question) return jumpToRoute()
+  return router.push({ name: routeName, query: { view: 'challenge', topic } })
+}
 async function selectView(view: PracticeLocation['view'] | 'favorites', targetYear = ['notes', 'removed'].includes(view) ? '' : selectedYear.value, targetPaper = view === 'all' ? selectedPaper.value : '') {
   finishLocationTracking()
   closeDirectory()
@@ -803,10 +818,25 @@ onBeforeUnmount(() => {
         <p v-if="!isBook && mode === 'removed' && queue.length" class="removal-hint">{{ workspaceSubtitle }}</p>
         <PracticeToolbar v-show="isBook || filtersOpen" id="practice-filters" v-model:status="statusFilter" v-model:keyword="keyword" :count="queue.length" :marked="markedInQueue" :hidden="viewingMistakes || goodQuestionView ? 0 : hiddenInScope" :removed="mode === 'removed'" :notes="mode === 'notes'" :mistake-book="viewingMistakes" :good-questions="goodQuestionView" @reveal="showHiddenMastered" />
         <div v-if="queue.length" class="question-list">
+          <nav v-if="mode === 'challenge'" class="challenge-directory" aria-labelledby="challenge-directory-title">
+            <h2 id="challenge-directory-title">题型目录</h2>
+            <div class="challenge-directory-links">
+              <button v-for="section in challengeSections" :key="section.id" type="button" :aria-current="route.query.topic === section.id ? 'location' : undefined" @click="selectChallengeTopic(section.id)">
+                <span>{{ section.title }}</span><small>{{ section.questions.length }} 题</small>
+              </button>
+            </div>
+          </nav>
           <div v-if="viewingFavorites && !goodQuestionView" class="year-questions review-questions"><PracticeQuestionCard v-for="(question, index) in queue" :key="`${round}-${question.id}`" :question="question" :index="index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :manageable="!demoMode" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div>
           <section v-for="group in displayGroups" :id="`practice-year-${group.id}`" :key="group.id" class="year-section" :class="{ 'single-paper': mode !== 'review' && displayGroups.length === 1 }" :aria-labelledby="`year-title-${group.id}`">
             <header class="paper-heading"><div><span class="paper-label">{{ group.label }}</span><h2 :id="`year-title-${group.id}`">{{ group.title }}{{ mode === 'removed' ? ' · 已移除题目' : mode === 'notes' ? ' · 笔记题目' : '' }}</h2></div><span>{{ group.questions.length }} 题</span></header>
-            <section v-for="section in group.sections" :key="section.id" class="type-section" :aria-label="section.title || group.title"><h3 v-if="section.title" class="type-heading">{{ section.title }}<small>{{ section.questions.length }} 题</small></h3><div class="year-questions"><PracticeQuestionCard v-for="(question, index) in section.questions" :key="`${round}-${question.id}`" :question="question" :index="index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="mode !== 'challenge' && !viewingMistakes && Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :show-note="mode === 'notes' || mode === 'removed'" :manageable="!demoMode" :mistake-book="viewingMistakes" :exam-layout="!isBook" :removed="mode === 'removed'" @remove-mistake="removeMistake" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div></section>
+            <section v-for="section in group.sections" :key="section.id" class="type-section" :class="{ 'challenge-topic': mode === 'challenge' }" :aria-label="section.title || group.title">
+              <h3 v-if="section.title" class="type-heading" :id="mode === 'challenge' ? 'practice-challenge-topic-' + section.id : undefined" :tabindex="mode === 'challenge' ? -1 : undefined">{{ section.title }}<small>{{ section.questions.length }} 题</small></h3>
+              <details v-if="section.guide" class="challenge-guide">
+                <summary>方法对照与莱布尼茨公式</summary>
+                <MathMarkdown :source="section.guide" compact />
+              </details>
+              <div class="year-questions"><PracticeQuestionCard v-for="(question, index) in section.questions" :key="`${round}-${question.id}`" :question="question" :index="(mode === 'challenge' ? readingNumbers.get(question.id) : undefined) ?? index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="mode !== 'challenge' && !viewingMistakes && Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :show-note="mode === 'notes' || mode === 'removed'" :manageable="!demoMode" :mistake-book="viewingMistakes" :exam-layout="!isBook" :removed="mode === 'removed'" @remove-mistake="removeMistake" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div>
+            </section>
           </section>
           <footer class="paper-end"><strong>{{ mode === 'review' ? viewingFavorites ? `${favoriteTitle} · 本页结束` : '错题库 · 本页结束' : mode === 'removed' ? '已移除题目 · 本页结束' : mode === 'notes' ? '笔记汇总 · 本页结束' : mode === 'challenge' ? '难点攻克 · 本页结束' : `${paperScope} · ${isBook ? '本章' : '本卷'}结束` }}</strong></footer>
         </div>

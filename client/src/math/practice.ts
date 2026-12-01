@@ -51,6 +51,7 @@ export type PracticeQuestion = {
   exerciseIndex?: number
   kind?: 'original' | 'exercise'
   challenge?: 'standalone' | 'paper'
+  challengeTopic?: string
   source: string
   sourceCategory?: 'book' | 'mock'
   sourceUrl?: string

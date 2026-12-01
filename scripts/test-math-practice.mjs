@@ -16,7 +16,7 @@ const practiceModuleUrl = moduleUrl('client/src/math/practice.ts')
 const { normalizeProgress, mergeProgress, isPending, isUnattempted, matchesPracticeStatus, hasNote, readPracticeProgress, savePracticeProgress, togglePracticeFavorite, practiceMasteryPatch, MISSED_POINT_FAVORITE, MISSED_POINT_MASTERY, PRACTICE_STORAGE_KEY, practiceAutoHideKey, readPracticeAutoHides, savePracticeAutoHides, cleanExpiredRemovals, REMOVED_RETENTION_MS } = await import(practiceModuleUrl)
 const practiceQuestions = ['practice-questions.json', 'll880-questions.json'].flatMap(file => JSON.parse(readFileSync(resolve(root, 'client/src/content', file), 'utf8')))
 const { demoQuestion } = await loadModule('client/src/math/practiceDemo.ts')
-const { createPracticeCatalog, groupMistakesByChapter } = await loadModule('client/src/math/practiceCatalog.ts')
+const { createPracticeCatalog, groupMistakesByChapter, groupPracticeChallenges } = await loadModule('client/src/math/practiceCatalog.ts')
 const { proofWorkbookSections, workbookPaperSections, workbookQuestion } = await loadModule('client/src/math/workbook.ts')
 const { protectMarkdownMath, escapeMathHtml, formatNoteBold, normalizeNoteMath, repairFragmentedMath } = await loadModule('client/src/math/markdownMath.ts')
 const { colorNoteInsertion, formatNoteColor, noteColorAt, noteColorLineBreak, removeEmptyNoteColors } = await loadModule('client/src/math/noteColor.ts', {
@@ -37,7 +37,7 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 537)
+assert.equal(examsCatalog.questions.length, 539)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 20)
 assert.equal(bookCatalog.papers.length, 12)
@@ -45,9 +45,21 @@ assert.equal(new Set([...examsCatalog.questions, ...bookCatalog.questions].map(q
 assert.equal(examsCatalog.papers.reduce((sum, paper) => sum + paper.questions.length, 0), 530)
 assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math1-2017-challenge-derivative-parity', 'math1-2022-q21-quadratic-form', 'math2-2010-challenge-log-higher-derivative',
+  'math2-2015-challenge-exponential-product', 'math2-2015-challenge-log-taylor-coefficient',
   'math2-2024-q16-exercise1', 'math2-2024-q16-original', 'math2-2025-q16-exercise11',
   'math2-challenge-diagonal-congruence-permutation', 'math2-challenge-positive-definite-leading-minors-1997',
   'math2-ll6-2027-set3-q22-original',
+])
+const challengeTopics = JSON.parse(readFileSync(resolve(root, 'client/src/content/practice-challenge-topics.json'), 'utf8'))
+const challengeGroups = groupPracticeChallenges(examsCatalog.challenges, challengeTopics)
+assert.deepEqual(challengeGroups.map(group => [group.id, group.questions.length]), [
+  ['higher-derivatives', 4], ['vector-dependence', 2], ['linear-systems', 1], ['quadratic-forms', 4],
+])
+assert.deepEqual(challengeGroups[0].questions.map(q => q.id), [
+  'math1-2017-challenge-derivative-parity',
+  'math2-2015-challenge-log-taylor-coefficient',
+  'math2-2015-challenge-exponential-product',
+  'math2-2010-challenge-log-higher-derivative',
 ])
 const paperQuestionIds = new Set(examsCatalog.papers.flatMap(paper => paper.questions.map(q => q.id)))
 for (const q of examsCatalog.challenges) {

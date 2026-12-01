@@ -5785,6 +5785,7 @@
   },
   {
     "id": "math1-2022-q21-quadratic-form",
+    "challengeTopic": "quadratic-forms",
     "year": 2022,
     "number": "21",
     "examNumber": "21",
@@ -7296,6 +7297,7 @@
   },
   {
     "id": "math2-2024-q16-original",
+    "challengeTopic": "vector-dependence",
     "challenge": "paper",
     "year": 2024,
     "number": "16",
@@ -7310,6 +7312,7 @@
   },
   {
     "id": "math2-2024-q16-exercise1",
+    "challengeTopic": "vector-dependence",
     "challenge": "standalone",
     "year": 2024,
     "number": "16-1",
@@ -9607,6 +9610,7 @@
   },
   {
     "id": "math2-2025-q16-exercise11",
+    "challengeTopic": "linear-systems",
     "challenge": "standalone",
     "year": 2025,
     "paperTitle": "2025 年",
@@ -12377,6 +12381,7 @@
   },
   {
     "id": "math2-ll6-2027-set3-q22-original",
+    "challengeTopic": "quadratic-forms",
     "challenge": "paper",
     "year": 2027,
     "paperId": "ll6-2027-set3",
@@ -12402,6 +12407,7 @@
   },
   {
     "id": "math1-2017-challenge-derivative-parity",
+    "challengeTopic": "higher-derivatives",
     "challenge": "standalone",
     "year": 2017,
     "number": "1",
@@ -12416,6 +12422,7 @@
   },
   {
     "id": "math2-2010-challenge-log-higher-derivative",
+    "challengeTopic": "higher-derivatives",
     "challenge": "standalone",
     "year": 2010,
     "number": "11",
@@ -12429,7 +12436,39 @@
     "searchText": "对数 链式法则 高阶导数公式 易错点 负号"
   },
   {
+    "id": "math2-2015-challenge-log-taylor-coefficient",
+    "challenge": "standalone",
+    "challengeTopic": "higher-derivatives",
+    "year": 2015,
+    "number": "3",
+    "kind": "exercise",
+    "source": "浙江省 2015 年竞赛题",
+    "topic": "高等数学 / 一元微分 / 高阶导数",
+    "type": "fill",
+    "stem": "设 \\(f(x)=\\ln(1+x+x^2)\\)，则 \\(f^{(100)}(0)=\\underline{\\qquad}\\)",
+    "answer": "\\(99!\\)",
+    "explanation": "注意到 \\(f(x)=\\ln\\frac{1-x^3}{1-x}=\\ln(1-x^3)-\\ln(1-x)\\)。利用 \\(\\ln(1-u)=-\\sum_{n=1}^{\\infty}\\frac{u^n}{n}\\)，得 \\(f(x)=-\\sum_{n=1}^{\\infty}\\frac{x^{3n}}{n}+\\sum_{n=1}^{\\infty}\\frac{x^n}{n}\\)。\\(x^{100}\\) 只出现在第二个求和当 \\(n=100\\) 时，系数为 \\(\\frac{1}{100}\\)。故 \\(\\frac{f^{(100)}(0)}{100!}=\\frac{1}{100}\\)，所以 \\(f^{(100)}(0)=\\frac{100!}{100}=99!\\)。",
+    "searchText": "泰勒展开 比较系数 对数 复合函数 原点 一百阶导数"
+  },
+  {
+    "id": "math2-2015-challenge-exponential-product",
+    "challenge": "standalone",
+    "challengeTopic": "higher-derivatives",
+    "year": 2015,
+    "number": "10",
+    "examNumber": "10",
+    "kind": "original",
+    "source": "2015 年数学二真题 · 第 10 题",
+    "topic": "高等数学 / 一元微分 / 高阶导数",
+    "type": "fill",
+    "stem": "函数 $f(x)=x^2 2^x$ 在 $x=0$ 处的 $n$ 阶导数 $f^{(n)}(0)=\\underline{\\qquad}$。",
+    "answer": "$n(n-1)(\\ln2)^{n-2}$（$n\\ge2$）；$n=1$ 时为 $0$。",
+    "explanation": "因为我们要使用泰勒展开，而平时背诵的泰勒公式是 \\(e^x\\) 的，不是 \\(2^x\\) 的。\n\n所以遇到 \\(a^x\\) 需要泰勒展开时，先利用指数恒等式：\n\\[ \\boxed{a^x=e^{x\\ln a}} \\]\n本题就是\n\\[ 2^x=e^{x\\ln2} \\]\n然后直接套用熟悉的泰勒公式：\n\\[ e^u=1+u+\\frac{u^2}{2!}+\\cdots+\\frac{u^n}{n!}+\\cdots \\]\n把其中的 \\(u\\) 换成 \\(x\\ln2\\) 即可。\n\n实际上，你也可以直接记住 \\(a^x\\) 的泰勒公式：\n\\[ \\boxed{ a^x=1+x\\ln a+\\frac{x^2(\\ln a)^2}{2!} +\\cdots+\\frac{x^n(\\ln a)^n}{n!}+\\cdots } \\]\n以后遇到以常数 \\(a\\) 为底的指数函数，需要泰勒展开时，就优先转化为以 \\(e\\) 为底的指数函数。这是为了方便套公式，并不是必须转换。这道题与上一道 \\(x^2\\ln(1+x)\\) 完全一样，优先使用泰勒展开、比较系数。\n\n第一步，将 \\(2^x\\) 转化为指数函数：\n\\[ 2^x=e^{x\\ln2} \\]\n利用泰勒公式：\n\\[ e^x=1+x+\\frac{x^2}{2!}+\\cdots+\\frac{x^n}{n!}+\\cdots \\]\n因此\n\\[ 2^x=1+x\\ln2+\\cdots+ \\frac{x^n(\\ln2)^n}{n!}+\\cdots \\]\n第二步，乘以 \\(x^2\\)。\n\\[ f(x)=x^2 2^x =x^2+x^3\\ln2+\\cdots+ \\frac{x^{n+2}(\\ln2)^n}{n!}+\\cdots \\]\n第三步，比较 \\(x^{n+2}\\) 的系数。\n\\[ \\frac{f^{(n+2)}(0)}{(n+2)!} =\\frac{(\\ln2)^n}{n!} \\]\n所以\n\\[ f^{(n+2)}(0) =\\frac{(n+2)!}{n!}(\\ln2)^n \\]\n将所有的 \\(n\\) 替换成 \\(n-2\\)，得到\n\\[ \\begin{aligned} f^{(n)}(0) &=\\frac{n!}{(n-2)!}(\\ln2)^{n-2}\\\\ &=\\boxed{n(n-1)(\\ln2)^{n-2}} \\end{aligned} \\]\n当 \\(n\\geq2\\) 时成立，另外 \\(f'(0)=0\\)。\n\n题型总结：遇到 \\(x^m\\) 乘以一个容易泰勒展开的函数，直接展开后比较系数即可。乘以 \\(x^m\\) 只改变幂次，不改变原来的系数。",
+    "searchText": "幂次平移 指数换底 泰勒展开 比较系数 莱布尼茨公式"
+  },
+  {
     "id": "math2-challenge-diagonal-congruence-permutation",
+    "challengeTopic": "quadratic-forms",
     "challenge": "standalone",
     "year": 2026,
     "number": "1",
@@ -12463,6 +12502,7 @@
   },
   {
     "id": "math2-challenge-positive-definite-leading-minors-1997",
+    "challengeTopic": "quadratic-forms",
     "challenge": "standalone",
     "year": 1997,
     "number": "1",
