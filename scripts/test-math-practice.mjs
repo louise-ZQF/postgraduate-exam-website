@@ -45,6 +45,7 @@ assert.equal(new Set([...examsCatalog.questions, ...bookCatalog.questions].map(q
 assert.equal(examsCatalog.papers.reduce((sum, paper) => sum + paper.questions.length, 0), 530)
 assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math1-2022-q21-quadratic-form', 'math2-2024-q16-exercise1', 'math2-2024-q16-original', 'math2-2025-q16-exercise11',
+  'math2-ll6-2027-set3-q22-original',
 ])
 const paperQuestionIds = new Set(examsCatalog.papers.flatMap(paper => paper.questions.map(q => q.id)))
 for (const q of examsCatalog.challenges) {
