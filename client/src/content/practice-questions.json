@@ -4400,6 +4400,9 @@
   },
   {
     "id": "math2-2019-q22-original",
+    "challengeTopic": "vector-dependence",
+    "challenge": "paper",
+    "explanationImages": [{"src":"practice-figures/2019-q22-user-source.png","alt":"2019 年数学二第 22 题原图，两组向量等价与线性表示","width":1482,"height":824}],
     "year": 2019,
     "number": "22",
     "examNumber": "22",
@@ -7299,6 +7302,7 @@
     "id": "math2-2024-q16-original",
     "challengeTopic": "vector-dependence",
     "challenge": "paper",
+    "explanationImages": [{"src":"practice-figures/2024-q16-user-source.png","alt":"2024 年数学二第 16 题原图，向量组相关且任意两个向量无关","width":1748,"height":426}],
     "year": 2024,
     "number": "16",
     "examNumber": "16",
@@ -12465,6 +12469,80 @@
     "answer": "$n(n-1)(\\ln2)^{n-2}$（$n\\ge2$）；$n=1$ 时为 $0$。",
     "explanation": "因为我们要使用泰勒展开，而平时背诵的泰勒公式是 \\(e^x\\) 的，不是 \\(2^x\\) 的。\n\n所以遇到 \\(a^x\\) 需要泰勒展开时，先利用指数恒等式：\n\\[ \\boxed{a^x=e^{x\\ln a}} \\]\n本题就是\n\\[ 2^x=e^{x\\ln2} \\]\n然后直接套用熟悉的泰勒公式：\n\\[ e^u=1+u+\\frac{u^2}{2!}+\\cdots+\\frac{u^n}{n!}+\\cdots \\]\n把其中的 \\(u\\) 换成 \\(x\\ln2\\) 即可。\n\n实际上，你也可以直接记住 \\(a^x\\) 的泰勒公式：\n\\[ \\boxed{ a^x=1+x\\ln a+\\frac{x^2(\\ln a)^2}{2!} +\\cdots+\\frac{x^n(\\ln a)^n}{n!}+\\cdots } \\]\n以后遇到以常数 \\(a\\) 为底的指数函数，需要泰勒展开时，就优先转化为以 \\(e\\) 为底的指数函数。这是为了方便套公式，并不是必须转换。这道题与上一道 \\(x^2\\ln(1+x)\\) 完全一样，优先使用泰勒展开、比较系数。\n\n第一步，将 \\(2^x\\) 转化为指数函数：\n\\[ 2^x=e^{x\\ln2} \\]\n利用泰勒公式：\n\\[ e^x=1+x+\\frac{x^2}{2!}+\\cdots+\\frac{x^n}{n!}+\\cdots \\]\n因此\n\\[ 2^x=1+x\\ln2+\\cdots+ \\frac{x^n(\\ln2)^n}{n!}+\\cdots \\]\n第二步，乘以 \\(x^2\\)。\n\\[ f(x)=x^2 2^x =x^2+x^3\\ln2+\\cdots+ \\frac{x^{n+2}(\\ln2)^n}{n!}+\\cdots \\]\n第三步，比较 \\(x^{n+2}\\) 的系数。\n\\[ \\frac{f^{(n+2)}(0)}{(n+2)!} =\\frac{(\\ln2)^n}{n!} \\]\n所以\n\\[ f^{(n+2)}(0) =\\frac{(n+2)!}{n!}(\\ln2)^n \\]\n将所有的 \\(n\\) 替换成 \\(n-2\\)，得到\n\\[ \\begin{aligned} f^{(n)}(0) &=\\frac{n!}{(n-2)!}(\\ln2)^{n-2}\\\\ &=\\boxed{n(n-1)(\\ln2)^{n-2}} \\end{aligned} \\]\n当 \\(n\\geq2\\) 时成立，另外 \\(f'(0)=0\\)。\n\n题型总结：遇到 \\(x^m\\) 乘以一个容易泰勒展开的函数，直接展开后比较系数即可。乘以 \\(x^m\\) 只改变幂次，不改变原来的系数。",
     "searchText": "幂次平移 指数换底 泰勒展开 比较系数 莱布尼茨公式"
+  },
+  {
+    "id": "math2-challenge-daguanyuan-1591",
+    "challenge": "standalone",
+    "challengeTopic": "higher-derivatives",
+    "year": 2026,
+    "kind": "exercise",
+    "topic": "高等数学 / 一元微分 / 高阶导数",
+    "number": "15",
+    "source": "大观园 #1591 · 0.88k·第二章·基础·填空第15题",
+    "sourceUrl": "https://math.cxyonly.fans/?q=1591",
+    "type": "fill",
+    "stem": "设 \\(f(x)=\\ln(\\sqrt{1+x^2}-x)\\)，则 \\(f^{(5)}(0)=\\underline{\\qquad}\\)。",
+    "answer": "$-9$。",
+    "explanation": "这道题仍然使用泰勒展开，只不过多了一个技巧：原函数比较复杂时，可以先求一次导数，化简后再进行泰勒展开。\n\n### 第一步，先求一阶导数\n\n\\[ f(x)=\\ln(\\sqrt{1+x^2}-x) \\]\n\n直接求导：\n\n\\[\n\\begin{aligned}\nf'(x)\n&=\\frac{\\dfrac{x}{\\sqrt{1+x^2}}-1}{\\sqrt{1+x^2}-x}\\\\\n&=\\frac{x-\\sqrt{1+x^2}}{\\sqrt{1+x^2}(\\sqrt{1+x^2}-x)}\\\\\n&=-\\frac{1}{\\sqrt{1+x^2}}.\n\\end{aligned}\n\\]\n\n可以发现，求导后的式子比原函数简单很多。\n\n### 第二步，进行泰勒展开\n\n利用常用公式：\n\n\\[ (1+x)^\\alpha=1+\\alpha x+\\frac{\\alpha(\\alpha-1)}{2!}x^2+o(x^2) \\]\n\n本题中\n\n\\[ f'(x)=-(1+x^2)^{-\\frac12} \\]\n\n将公式中的 \\(x\\) 换成 \\(x^2\\)，将 \\(\\alpha\\) 换成 \\(-\\frac12\\)，得到\n\n\\[\n\\begin{aligned}\nf'(x)\n&=-\\left[1-\\frac12x^2+\\frac{(-\\frac12)(-\\frac32)}{2!}x^4+o(x^4)\\right]\\\\\n&=-1+\\frac12x^2-\\frac38x^4+o(x^4).\n\\end{aligned}\n\\]\n\n### 第三步，比较系数\n\n这里最容易出错的是：我们展开的是 \\(f'(x)\\)，而不是 \\(f(x)\\)。\n\n因此对应的泰勒公式为\n\n\\[\nf'(x)=f'(0)+f''(0)x+\\frac{f'''(0)}{2!}x^2+\\frac{f^{(4)}(0)}{3!}x^3+\\frac{f^{(5)}(0)}{4!}x^4+o(x^4).\n\\]\n\n比较 \\(x^4\\) 项的系数：\n\n\\[ \\frac{f^{(5)}(0)}{4!}=-\\frac38 \\]\n\n所以\n\n\\[ f^{(5)}(0)=-9 \\]",
+    "searchText": "先求导再展开 五阶导数 泰勒 比较系数 对数 根式"
+  },
+  {
+    "id": "math2-challenge-daguanyuan-1592",
+    "challenge": "standalone",
+    "challengeTopic": "higher-derivatives",
+    "year": 2026,
+    "kind": "exercise",
+    "topic": "高等数学 / 一元微分 / 高阶导数",
+    "number": "20",
+    "source": "大观园 #1592 · 0.88k·第二章·综合·解答第20题",
+    "sourceUrl": "https://math.cxyonly.fans/?q=1592",
+    "type": "solution",
+    "stem": "设 \\(f(x)=\\arctan x\\)，求 \\(f^{(n)}(0)\\)。",
+    "answer": "\\[ f^{(n)}(0)=\\begin{cases}(-1)^{\\frac{n-1}{2}}(n-1)!,&n\\text{ 为奇数},\\\\0,&n\\text{ 为偶数}.\\end{cases} \\]",
+    "explanation": "第二个题目的要点是奇函数为0。\n\n### 第一步，求一阶导数并进行泰勒展开。\n\n\\[ f'(x)=\\frac1{1+x^2} \\]\n\n利用泰勒公式：\n\n\\[ \\frac1{1+x^2}=1-x^2+x^4-\\cdots +(-1)^m x^{2m}+o(x^{2m}) \\]\n\n这里我用 \\(m\\) 表示展开项的编号，避免与题目中的 \\(n\\) 混淆。\n\n### 第二步，对 \\(f'(x)\\) 写出泰勒公式。\n\n\\[ \\begin{aligned} f'(x)={}&f'(0)+f''(0)x +\\frac{f'''(0)}{2!}x^2+\\cdots\\\\ &+\\frac{f^{(2m+1)}(0)}{(2m)!}x^{2m} +o(x^{2m}) \\end{aligned} \\]\n\n比较 \\(x^{2m}\\) 的系数：\n\n\\[ (-1)^m=\\frac{f^{(2m+1)}(0)}{(2m)!} \\]\n\n所以\n\n\\[ f^{(2m+1)}(0)=(-1)^m(2m)! \\]\n\n### 第三步，将 \\(2m+1\\) 阶转换成题目要求的 \\(n\\) 阶。\n\n令\n\n\\[ 2m+1=n \\]\n\n那么\n\n\\[ m=\\frac{n-1}{2},\\qquad 2m=n-1 \\]\n\n分别代入：\n\n\\[ f^{(n)}(0)= (-1)^{\\frac{n-1}{2}}(n-1)! \\]\n\n这里就是你最后容易出错的地方：\n\n\\[ \\begin{aligned} (-1)^m&\\longrightarrow (-1)^{\\frac{n-1}{2}}\\\\[4pt] (2m)!&\\longrightarrow (n-1)! \\end{aligned} \\]\n\n### 第四步，因为 \\(\\arctan x\\) 是奇函数，所以偶数阶导数在原点等于零。\n\n最终答案：\n\n\\[ \\boxed{ f^{(n)}(0)= \\begin{cases} (-1)^{\\frac{n-1}{2}}(n-1)!,&n\\text{ 为奇数}\\\\[6pt] 0,&n\\text{ 为偶数} \\end{cases} } \\]",
+    "searchText": "反正切 奇函数 奇偶性 先求导再展开 泰勒 比较系数"
+  },
+  {
+    "id": "math2-challenge-vector-block-independence",
+    "challenge": "standalone",
+    "challengeTopic": "vector-dependence",
+    "year": 2026,
+    "number": "7",
+    "kind": "exercise",
+    "source": "向量组判定 · 用户提供截图 · 第 7 题",
+    "topic": "线性代数 / 向量组 / 分块向量组的线性无关性",
+    "type": "choice",
+    "stem": "已知 \\(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4\\) 是三维非零向量，下列命题中错误的是（　）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "若 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 线性无关，则 \\(\\alpha_1+\\alpha_2,\\alpha_1-\\alpha_2,\\alpha_1-\\alpha_3\\) 线性无关。"
+      },
+      {
+        "key": "B",
+        "text": "若 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 线性无关，则 \\(\\alpha_1+\\alpha_4,\\alpha_2+\\alpha_4,\\alpha_3+\\alpha_4\\) 线性无关。"
+      },
+      {
+        "key": "C",
+        "text": "若 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 线性无关，则 \\(\\binom{\\alpha_1}{\\alpha_4},\\binom{\\alpha_2}{\\alpha_4},\\binom{\\alpha_3}{\\alpha_4}\\) 线性无关。"
+      },
+      {
+        "key": "D",
+        "text": "若 \\(\\alpha_4\\) 不能由 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 线性表示，则 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 线性相关。"
+      }
+    ],
+    "correctOption": "B",
+    "answer": "**B**。",
+    "explanation": "### 这题 C 为什么对？\n\n若\n\n\\[\n\\alpha_1,\\alpha_2,\\alpha_3\n\\]\n\n线性无关，设\n\n\\[\nk_1\\binom{\\alpha_1}{\\alpha_4}\n+k_2\\binom{\\alpha_2}{\\alpha_4}\n+k_3\\binom{\\alpha_3}{\\alpha_4}\n=0\n\\]\n\n则得到\n\n\\[\n\\begin{cases}\nk_1\\alpha_1+k_2\\alpha_2+k_3\\alpha_3=0,\\\\\n(k_1+k_2+k_3)\\alpha_4=0.\n\\end{cases}\n\\]\n\n因为 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 线性无关，第一式直接推出\n\n\\[\nk_1=k_2=k_3=0\n\\]\n\n所以这三个拼起来的向量也线性无关。\n\n注意这里其实**光靠第一块就够了**，第二块只是附带条件。\n\n### 一句总结\n\n“竖起来拼”就是把向量分块组成一个更高维向量，做线性组合时上下分别运算；这类题的通用做法就是**设线性组合为 0，再把上块、下块分别拆开判断**。\n\n### 其余选项\n\nA 对。设三个新向量的线性组合为零，比较 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 的系数，得到 \\(k_1+k_2+k_3=0\\)、\\(k_1-k_2=0\\)、\\(-k_3=0\\)，故三个系数均为零。\n\nB 错。取 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 为标准基向量，取 \\(\\alpha_4=-\\alpha_1\\)，此时 \\(\\alpha_1+\\alpha_4=0\\)，新向量组线性相关。\n\nD 对。若 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 线性无关，三个三维向量张成整个 \\(\\mathbb R^3\\)，于是 \\(\\alpha_4\\) 一定可以被它们线性表示，与题设矛盾。",
+    "explanationImages": [
+      {
+        "src": "practice-figures/vector-block-independence-user-source.png",
+        "alt": "用户提供的第 7 题原图，包含四个三维向量与分块拼接选项",
+        "width": 2026,
+        "height": 800
+      }
+    ],
+    "searchText": "分块向量 上块 下块 竖起来拼 向量拼接 线性无关 选项C"
   },
   {
     "id": "math2-challenge-diagonal-congruence-permutation",
