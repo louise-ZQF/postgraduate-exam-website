@@ -4402,7 +4402,6 @@
     "id": "math2-2019-q22-original",
     "challengeTopic": "vector-dependence",
     "challenge": "paper",
-    "explanationImages": [{"src":"practice-figures/2019-q22-user-source.png","alt":"2019 年数学二第 22 题原图，两组向量等价与线性表示","width":1482,"height":824}],
     "year": 2019,
     "number": "22",
     "examNumber": "22",
@@ -7302,7 +7301,6 @@
     "id": "math2-2024-q16-original",
     "challengeTopic": "vector-dependence",
     "challenge": "paper",
-    "explanationImages": [{"src":"practice-figures/2024-q16-user-source.png","alt":"2024 年数学二第 16 题原图，向量组相关且任意两个向量无关","width":1748,"height":426}],
     "year": 2024,
     "number": "16",
     "examNumber": "16",
@@ -12534,14 +12532,6 @@
     "correctOption": "B",
     "answer": "**B**。",
     "explanation": "### 这题 C 为什么对？\n\n若\n\n\\[\n\\alpha_1,\\alpha_2,\\alpha_3\n\\]\n\n线性无关，设\n\n\\[\nk_1\\binom{\\alpha_1}{\\alpha_4}\n+k_2\\binom{\\alpha_2}{\\alpha_4}\n+k_3\\binom{\\alpha_3}{\\alpha_4}\n=0\n\\]\n\n则得到\n\n\\[\n\\begin{cases}\nk_1\\alpha_1+k_2\\alpha_2+k_3\\alpha_3=0,\\\\\n(k_1+k_2+k_3)\\alpha_4=0.\n\\end{cases}\n\\]\n\n因为 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 线性无关，第一式直接推出\n\n\\[\nk_1=k_2=k_3=0\n\\]\n\n所以这三个拼起来的向量也线性无关。\n\n注意这里其实**光靠第一块就够了**，第二块只是附带条件。\n\n### 一句总结\n\n“竖起来拼”就是把向量分块组成一个更高维向量，做线性组合时上下分别运算；这类题的通用做法就是**设线性组合为 0，再把上块、下块分别拆开判断**。\n\n### 其余选项\n\nA 对。设三个新向量的线性组合为零，比较 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 的系数，得到 \\(k_1+k_2+k_3=0\\)、\\(k_1-k_2=0\\)、\\(-k_3=0\\)，故三个系数均为零。\n\nB 错。取 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 为标准基向量，取 \\(\\alpha_4=-\\alpha_1\\)，此时 \\(\\alpha_1+\\alpha_4=0\\)，新向量组线性相关。\n\nD 对。若 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 线性无关，三个三维向量张成整个 \\(\\mathbb R^3\\)，于是 \\(\\alpha_4\\) 一定可以被它们线性表示，与题设矛盾。",
-    "explanationImages": [
-      {
-        "src": "practice-figures/vector-block-independence-user-source.png",
-        "alt": "用户提供的第 7 题原图，包含四个三维向量与分块拼接选项",
-        "width": 2026,
-        "height": 800
-      }
-    ],
     "searchText": "分块向量 上块 下块 竖起来拼 向量拼接 线性无关 选项C"
   },
   {
@@ -12576,20 +12566,6 @@
     "correctOption": "D",
     "answer": "**D**。",
     "explanation": "### 极限推函数值：严格不等号不变\n\n\\[\n\\lim_{x\\to x_0}f(x)>\\lim_{x\\to x_0}g(x)\n\\quad\\Longrightarrow\\quad\nf(x)>g(x)\\quad\\text{（在充分小的去心邻域内）}\n\\]\n\n### 函数值推极限：严格不等号变松\n\n\\[\nf(x)>g(x)\\quad\\text{（在充分小的去心邻域内）}\n\\quad\\Longrightarrow\\quad\n\\lim_{x\\to x_0}f(x)\\ge\\lim_{x\\to x_0}g(x)\n\\]\n\n前提：两个极限均存在。\n\n### 逐项判断\n\n**A 错。** 取 \\(f(x)=-(x-x_0)^2,\\ g(x)=0\\)。两个极限都为 \\(0\\)，但去心邻域内 \\(f(x)<g(x)\\)。\n\n**B 错。** 取 \\(f(x)=(x-x_0)^2,\\ g(x)=0\\)。去心邻域内 \\(f(x)>g(x)\\)，两个极限都为 \\(0\\)。\n\n**C 错。** 题目缺少「两个极限均存在」这一条件。取 \\(f(x)=2+\\sin\\frac{1}{x-x_0},\\ g(x)=0\\)，去心邻域内始终有 \\(f(x)>g(x)\\)，但 \\(f(x)\\) 在 \\(x\\to x_0\\) 时没有极限。\n\n**D 对。** 令 \\(h(x)=f(x)-g(x)\\)，则 \\(\\lim_{x\\to x_0}h(x)>0\\)。由极限的保号性，在充分小的去心邻域内 \\(h(x)>0\\)，即 \\(f(x)>g(x)\\)。",
-    "explanationImages": [
-      {
-        "src": "practice-figures/limit-order-comparison-note.png",
-        "alt": "笔记原图，极限推函数值时严格不等号不变，函数值推极限时严格不等号变松",
-        "width": 1434,
-        "height": 950
-      },
-      {
-        "src": "practice-figures/660-2026-math3-q619-source.png",
-        "alt": "0.66k 26 版数三第 619 题原图，四个关于极限不等式的选项",
-        "width": 2130,
-        "height": 682
-      }
-    ],
     "searchText": "极限推函数值 函数值推极限 保号性 保序性 去心邻域 严格不等号 660 619"
   },
   {
@@ -12605,14 +12581,6 @@
     "stem": "当 \\(x\\to0\\) 时，\\(\\displaystyle\\int_0^x\\frac{(1+t^2)\\sin t^2}{1+\\cos^2t}\\,dt\\) 与 \\(x^k\\) 是同阶无穷小，则 \\(k=\\underline{\\qquad}\\)。",
     "answer": "\\(3\\)。",
     "explanation": "### 保留主项\n\n当 \\(x\\to0\\) 时，保留合并后次数最小的非零项，舍去高次项。\n\n当 \\(x\\to\\infty\\) 时，保留合并后次数最大的非零项，舍去低次项。\n\n这两条是对已经合并好的幂次项做比较。先看清同次数的项是否抵消，再确定主项。\n\n### 本题的变上限积分\n\n这里的 \\(\\sin t^2\\) 指 \\(\\sin(t^2)\\)。当 \\(t\\to0\\) 时，\n\n\\[\n(1+t^2)\\sin(t^2)=t^2+O(t^4),\\qquad 1+\\cos^2t=2+O(t^2),\n\\]\n\n所以被积函数为\n\n\\[\n\\frac{(1+t^2)\\sin(t^2)}{1+\\cos^2 t}=\\frac{t^2}{2}+O(t^4).\n\\]\n\n再积分，幂次由二次升到三次：\n\n\\[\n\\int_0^x\\frac{(1+t^2)\\sin(t^2)}{1+\\cos^2t}\\,dt\n=\\frac{x^3}{6}+O(|x|^5)\\sim\\frac{x^3}{6}.\n\\]\n\n它与 \\(x^3\\) 的比值趋于非零常数 \\(\\frac16\\)，所以 \\(k=3\\)。",
-    "explanationImages": [
-      {
-        "src": "practice-figures/2024-math3-integral-infinitesimal-source.png",
-        "alt": "2024 年数三原图，比较变上限积分与幂函数的无穷小阶数",
-        "width": 1298,
-        "height": 364
-      }
-    ],
     "searchText": "主项 次数最小 次数最大 合并同类项 同阶无穷小 变上限积分"
   },
   {
@@ -12628,14 +12596,6 @@
     "stem": "当 \\(x\\to0\\) 时，\\(\\alpha(x)=kx^2\\) 与\n\n\\[ \\beta(x)=\\sqrt{1+x\\arcsin x}-\\sqrt{\\cos x} \\]\n\n是等价无穷小，则 \\(k=\\underline{\\qquad}\\)。",
     "answer": "\\(\\dfrac34\\)。",
     "explanation": "### 第一步，拉格朗日中值定理用错了。\n\n你写的是\n\n\\[ \\frac12x^{-\\frac12} (1+x\\arcsin x-\\cos x) \\]\n\n正确的应该是\n\n\\[ \\beta(x)=\\frac{1}{2\\sqrt{\\xi}} (1+x\\arcsin x-\\cos x) \\]\n\n其中 \\(\\xi\\) 介于 \\(\\cos x\\) 和 \\(1+x\\arcsin x\\) 之间。\n\n当 \\(x\\to0\\) 时，两者均趋于 1，所以\n\n\\[ \\xi\\to1,\\qquad \\frac{1}{2\\sqrt{\\xi}}\\to\\frac12 \\]\n\n这里不能直接把 \\(\\xi\\) 写成 \\(x\\)。\n\n#### \\(\\xi\\) 的范围怎么找\n\n先写成 \\(F(u)-F(v)\\)，取 \\(F(s)=\\sqrt{s}\\)、\\(u=1+x\\arcsin x\\)、\\(v=\\cos x\\)。在 \\(u,v>0\\) 且 \\(u\\ne v\\) 时，拉格朗日中值定理给出\n\n\\[\nF(u)-F(v)=F'(\\xi)(u-v),\\qquad\n\\min(u,v)<\\xi<\\max(u,v).\n\\]\n\n**找区间时，盯住送进外层函数 \\(F\\) 的两个值。** 本题在 \\(0<|x|<1\\) 时，\\(x\\arcsin x>0\\) 且 \\(0<\\cos x<1\\)，因此\n\n\\[\n0<\\cos x<1<1+x\\arcsin x,\\qquad\n\\cos x<\\xi<1+x\\arcsin x.\n\\]\n\n左右端点都趋于 \\(1\\)，由夹逼定理得 \\(\\xi\\to1\\)。只需确定区间和极限，\\(\\xi\\) 的具体值可以留着。\n\n### 第二步，泰勒展开后消项错误。\n\n\\[\n\\begin{aligned}\n&1+x\\arcsin x-\\cos x\\\\\n&=1+x\\left(x+\\frac{x^3}{6}\\right)-\\left(1-\\frac{x^2}{2}+\\frac{x^4}{24}\\right)+o(x^4)\\\\\n&=1+x^2+\\frac{x^4}{6}-1+\\frac{x^2}{2}-\\frac{x^4}{24}+o(x^4)\\\\\n&=\\underbrace{\\frac32x^2}_{\\text{保留}}+\\underbrace{\\frac18x^4+o(x^4)}_{\\text{舍去}}.\n\\end{aligned}\n\\]\n\n你把两个二次项抵消了，但实际上它们都是正数，应该相加。另外，\\(\\cos x\\) 的四次项分母是 24，不是 4。\n\n### 第三步，得到\n\n\\[ \\beta(x)\\sim\\frac12\\cdot\\frac32x^2=\\frac34x^2 \\]\n\n所以\n\n\\[ \\boxed{k=\\frac34} \\]",
-    "explanationImages": [
-      {
-        "src": "practice-figures/radical-infinitesimal-mvt-source.png",
-        "alt": "根式差原图，求与其等价的无穷小系数",
-        "width": 1506,
-        "height": 344
-      }
-    ],
     "searchText": "拉格朗日 中值定理 中间点 取值范围 夹逼 根式差 等价无穷小 泰勒 消项"
   },
   {

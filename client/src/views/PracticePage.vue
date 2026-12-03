@@ -267,6 +267,10 @@ const displayGroups = computed<PracticeGroup[]>(() => {
 const readingOrder = computed(() => displayGroups.value.flatMap(group => group.sections.flatMap(section => section.questions)))
 const readingNumbers = computed(() => new Map(readingOrder.value.map((question, index) => [question.id, index + 1])))
 const readingIndex = ref(0)
+const activeChallengeTopic = computed(() => {
+  const question = readingOrder.value[readingIndex.value]
+  return challengeSections.value.find(section => section.questions.includes(question))?.id
+})
 const narrowedPractice = computed(() => Boolean(normalizedKeyword.value) || statusFilter.value !== defaultStatus())
 let readingFrame = 0
 let readingCards: HTMLElement[] = []
@@ -412,10 +416,14 @@ async function jumpToRoute() {
 }
 watch(() => [route.query.year, route.query.paper, route.query.question, route.query.view, route.query.topic], jumpToRoute)
 
-function selectChallengeTopic(topic: string) {
+const challengeTopicLocation = (topic: string) => ({ name: routeName, query: { view: 'challenge', topic } })
+
+function selectChallengeTopic(event: MouseEvent, topic: string) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
   finishLocationTracking()
   if (route.query.topic === topic && !route.query.question) return jumpToRoute()
-  return router.push({ name: routeName, query: { view: 'challenge', topic } })
+  return router.push(challengeTopicLocation(topic))
 }
 async function selectView(view: PracticeLocation['view'] | 'favorites', targetYear = ['notes', 'removed'].includes(view) ? '' : selectedYear.value, targetPaper = view === 'all' ? selectedPaper.value : '') {
   finishLocationTracking()
@@ -727,7 +735,7 @@ onBeforeUnmount(() => {
                 </button>
               </section>
               <WorkbookExport v-model:busy="exportingPdf" :disabled="!queue.length" :title="workbookTitle" :sections="workbookSections" />
-              <button type="button" class="practice-tools-item" :disabled="!queue.length" @click="collapseAllQuestions($event.currentTarget as HTMLButtonElement)"><PracticeIcon name="close" />一键收起展开内容</button>
+              <button v-if="mode !== 'challenge'" type="button" class="practice-tools-item" :disabled="!queue.length" @click="collapseAllQuestions($event.currentTarget as HTMLButtonElement)"><PracticeIcon name="close" />一键收起展开内容</button>
               <RouterLink class="practice-tools-item" to="/"><ArrowLeft aria-hidden="true" />返回数学站首页</RouterLink>
             </div>
           </details>
@@ -735,7 +743,7 @@ onBeforeUnmount(() => {
       </div>
       <progress class="practice-reading-progress" :style="{ visibility: readingOrder.length ? 'visible' : 'hidden' }" :value="readingOrder.length ? readingIndex + 1 : 0" :max="readingOrder.length || 1" aria-label="当前题目位置" />
     </header>
-    <div class="practice-layout">
+    <div class="practice-layout" :class="{ 'challenge-layout': mode === 'challenge' }">
       <component :is="isBook ? 'aside' : 'dialog'" ref="directoryPanel" :id="isBook ? undefined : 'exam-directory'" class="directory" :class="{ 'exam-directory': !isBook }" :aria-label="isBook ? '880章节与复习目录' : '试卷与复习目录'" @click.self="!isBook && closeDirectory()">
         <div v-if="!isBook" class="exam-directory-heading">
           <h2>试卷与复习目录</h2>
@@ -817,13 +825,13 @@ onBeforeUnmount(() => {
         </section>
         <p v-if="!isBook && mode === 'removed' && queue.length" class="removal-hint">{{ workspaceSubtitle }}</p>
         <PracticeToolbar v-show="isBook || filtersOpen" id="practice-filters" v-model:status="statusFilter" v-model:keyword="keyword" :count="queue.length" :marked="markedInQueue" :hidden="viewingMistakes || goodQuestionView ? 0 : hiddenInScope" :removed="mode === 'removed'" :notes="mode === 'notes'" :mistake-book="viewingMistakes" :good-questions="goodQuestionView" @reveal="showHiddenMastered" />
-        <div v-if="queue.length" class="question-list">
+        <div v-if="queue.length" class="question-list" :class="{ 'challenge-question-list': mode === 'challenge' }">
           <nav v-if="mode === 'challenge'" class="challenge-directory" aria-labelledby="challenge-directory-title">
-            <h2 id="challenge-directory-title">题型目录</h2>
+            <h2 id="challenge-directory-title">知识点目录</h2>
             <div class="challenge-directory-links">
-              <button v-for="section in challengeSections" :key="section.id" type="button" :aria-current="route.query.topic === section.id ? 'location' : undefined" @click="selectChallengeTopic(section.id)">
+              <a v-for="section in challengeSections" :key="section.id" :href="router.resolve(challengeTopicLocation(section.id)).href" :aria-current="activeChallengeTopic === section.id ? 'location' : undefined" @click="selectChallengeTopic($event, section.id)">
                 <span>{{ section.title }}</span><small>{{ section.questions.length }} 题</small>
-              </button>
+              </a>
             </div>
           </nav>
           <div v-if="viewingFavorites && !goodQuestionView" class="year-questions review-questions"><PracticeQuestionCard v-for="(question, index) in queue" :key="`${round}-${question.id}`" :question="question" :index="index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :manageable="!demoMode" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div>
@@ -831,11 +839,11 @@ onBeforeUnmount(() => {
             <header class="paper-heading"><div><span class="paper-label">{{ group.label }}</span><h2 :id="`year-title-${group.id}`">{{ group.title }}{{ mode === 'removed' ? ' · 已移除题目' : mode === 'notes' ? ' · 笔记题目' : '' }}</h2></div><span>{{ group.questions.length }} 题</span></header>
             <section v-for="section in group.sections" :key="section.id" class="type-section" :class="{ 'challenge-topic': mode === 'challenge' }" :aria-label="section.title || group.title">
               <h3 v-if="section.title" class="type-heading" :id="mode === 'challenge' ? 'practice-challenge-topic-' + section.id : undefined" :tabindex="mode === 'challenge' ? -1 : undefined">{{ section.title }}<small>{{ section.questions.length }} 题</small></h3>
-              <details v-if="section.guide" class="challenge-guide">
-                <summary>{{ section.guideTitle ?? '题型提示' }}</summary>
+              <div v-if="section.guide" class="challenge-guide">
+                <h4>{{ section.guideTitle ?? '题型提示' }}</h4>
                 <MathMarkdown :source="section.guide" compact />
-              </details>
-              <div class="year-questions"><PracticeQuestionCard v-for="(question, index) in section.questions" :key="`${round}-${question.id}`" :question="question" :index="(mode === 'challenge' ? readingNumbers.get(question.id) : undefined) ?? index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="mode !== 'challenge' && !viewingMistakes && Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :show-note="mode === 'notes' || mode === 'removed'" :manageable="!demoMode" :mistake-book="viewingMistakes" :exam-layout="!isBook" :removed="mode === 'removed'" @remove-mistake="removeMistake" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div>
+              </div>
+              <div class="year-questions"><PracticeQuestionCard v-for="(question, index) in section.questions" :key="`${round}-${question.id}`" :question="question" :index="(mode === 'challenge' ? readingNumbers.get(question.id) : undefined) ?? index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="mode !== 'challenge' && !viewingMistakes && Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :show-note="mode === 'notes' || mode === 'removed'" :always-show-content="mode === 'challenge'" :manageable="!demoMode" :mistake-book="viewingMistakes" :exam-layout="!isBook" :removed="mode === 'removed'" @remove-mistake="removeMistake" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div>
             </section>
           </section>
           <footer class="paper-end"><strong>{{ mode === 'review' ? viewingFavorites ? `${favoriteTitle} · 本页结束` : '错题库 · 本页结束' : mode === 'removed' ? '已移除题目 · 本页结束' : mode === 'notes' ? '笔记汇总 · 本页结束' : mode === 'challenge' ? '难点攻克 · 本页结束' : `${paperScope} · ${isBook ? '本章' : '本卷'}结束` }}</strong></footer>
