@@ -254,7 +254,7 @@ const yearGroups = computed(() => [...new Set(queue.value.map(questionGroupKey))
   const label = mode.value === 'removed' ? '已移除题目' : mode.value === 'notes' ? '有笔记的题目' : chapter ? '2027 版 · 原分类题型' : group.every(q => q.kind === 'exercise') ? '非真题配套练习' : group[0].paperId ? '模拟卷与配套练习' : '真题与配套练习'
   return { id, title: group[0].paperTitle ?? `${group[0].year} 年数学二`, label, questions: group, sections }
 }))
-type PracticeSection = { id: string; title: string; questions: PracticeQuestion[]; guide?: string }
+type PracticeSection = { id: string; title: string; questions: PracticeQuestion[]; guide?: string; guideTitle?: string }
 type PracticeGroup = { id: string; title: string; label: string; questions: PracticeQuestion[]; sections: PracticeSection[] }
 const challengeSections = computed(() => groupPracticeChallenges(queue.value, challengeTopics))
 const displayGroups = computed<PracticeGroup[]>(() => {
@@ -832,7 +832,7 @@ onBeforeUnmount(() => {
             <section v-for="section in group.sections" :key="section.id" class="type-section" :class="{ 'challenge-topic': mode === 'challenge' }" :aria-label="section.title || group.title">
               <h3 v-if="section.title" class="type-heading" :id="mode === 'challenge' ? 'practice-challenge-topic-' + section.id : undefined" :tabindex="mode === 'challenge' ? -1 : undefined">{{ section.title }}<small>{{ section.questions.length }} 题</small></h3>
               <details v-if="section.guide" class="challenge-guide">
-                <summary>方法对照与莱布尼茨公式</summary>
+                <summary>{{ section.guideTitle ?? '题型提示' }}</summary>
                 <MathMarkdown :source="section.guide" compact />
               </details>
               <div class="year-questions"><PracticeQuestionCard v-for="(question, index) in section.questions" :key="`${round}-${question.id}`" :question="question" :index="(mode === 'challenge' ? readingNumbers.get(question.id) : undefined) ?? index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="mode !== 'challenge' && !viewingMistakes && Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :show-note="mode === 'notes' || mode === 'removed'" :manageable="!demoMode" :mistake-book="viewingMistakes" :exam-layout="!isBook" :removed="mode === 'removed'" @remove-mistake="removeMistake" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div>

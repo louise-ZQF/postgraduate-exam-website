@@ -37,7 +37,7 @@ export function createPracticeCatalog(source: PracticeQuestion[], collection: Pr
   return { questions, papers, searchText, challenges: questions.filter(q => q.challenge) }
 }
 
-type PracticeChallengeTopic = { id: string; title: string; guide?: string }
+type PracticeChallengeTopic = { id: string; title: string; guide?: string; guideTitle?: string }
 
 export function groupPracticeChallenges(questions: PracticeQuestion[], topics: PracticeChallengeTopic[]) {
   const groups = new Map(topics.map(topic => [topic.id, { ...topic, questions: [] as PracticeQuestion[] }]))

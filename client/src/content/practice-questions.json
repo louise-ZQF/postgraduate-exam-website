@@ -12639,6 +12639,100 @@
     "searchText": "拉格朗日 中值定理 中间点 取值范围 夹逼 根式差 等价无穷小 泰勒 消项"
   },
   {
+    "id": "math2-1987-challenge-unbounded-oscillation",
+    "challenge": "standalone",
+    "challengeTopic": "unbounded-vs-infinite",
+    "year": 1987,
+    "number": "1",
+    "kind": "original",
+    "source": "1987年·数二",
+    "topic": "高等数学 / 极限 / 无界与无穷大",
+    "type": "choice",
+    "stem": "函数 \\(f(x)=x\\sin x\\)（　）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "当 \\(x\\to\\infty\\) 时为无穷大。"
+      },
+      {
+        "key": "B",
+        "text": "在 \\((-\\infty,+\\infty)\\) 内有界。"
+      },
+      {
+        "key": "C",
+        "text": "在 \\((-\\infty,+\\infty)\\) 内无界。"
+      },
+      {
+        "key": "D",
+        "text": "当 \\(x\\to\\infty\\) 时有有限极限。"
+      }
+    ],
+    "correctOption": "C",
+    "answer": "**C**。",
+    "explanation": "### 无界与无穷大\n\n取 \\(x_n=2n\\pi+\\frac{\\pi}{2}\\)，则 \\(\\sin x_n=1\\)，所以 \\(f(x_n)=x_n\\to+\\infty\\)。于是 \\(f\\) 在 \\((-\\infty,+\\infty)\\) 内无界，B 错，C 对。\n\n再取 \\(y_n=2n\\pi\\)，则 \\(f(y_n)=0\\)。因此 \\(x\\to+\\infty\\) 时 \\(|f(x)|\\) 不趋于无穷大，也不存在有限极限，A、D 错。\n\n| 类型 | 结果 |\n| --- | --- |\n| 无穷小 × 有界量 | 无穷小 |\n| 无穷大 × 有界量 | 不一定 |\n| 无穷大 × 无穷大 | 无穷大 |\n| 无穷大 × 无穷小 | 不一定 |\n\n本题属于「无穷大 × 振荡的有界量」。\n\n记忆口诀：无界是可以无限大，无穷大是必须无限大。",
+    "searchText": "无界 无穷大 振荡 有界量 乘积"
+  },
+  {
+    "id": "math1-1996-challenge-piecewise-inverse",
+    "challenge": "standalone",
+    "challengeTopic": "piecewise-inverse-continuity",
+    "year": 1996,
+    "number": "3",
+    "kind": "original",
+    "source": "1996年·数一",
+    "topic": "高等数学 / 函数与连续 / 分段反函数、间断点与不可导点",
+    "type": "solution",
+    "stem": "设函数\n\n\\[\nf(x)=\n\\begin{cases}\n1-2x^2, & x<-1,\\\\\nx^3, & -1\\le x\\le2,\\\\\n12x-16, & x>2.\n\\end{cases}\n\\]\n\n（1）写出 \\(f(x)\\) 的反函数 \\(g(x)\\) 的表达式。\n\n（2）\\(g(x)\\) 是否有间断点、不可导点？若有，指出这些点。",
+    "answer": "\\[\ng(x)=\n\\begin{cases}\n-\\sqrt{\\dfrac{1-x}{2}}, & x<-1,\\\\\n\\sqrt[3]{x}, & -1\\le x\\le8,\\\\\n\\dfrac{x+16}{12}, & x>8.\n\\end{cases}\n\\]\n\n\\(g\\) 无间断点，不可导点为 \\(x=-1,0\\)。",
+    "explanation": "求反函数就两个操作：先交换 \\(x,y\\)，再解出 \\(y\\)。如果是分段函数，还需要重新确定每一段的取值范围。\n\n### 第一步，求第一段的反函数。\n\n原函数为 \\(y=1-2x^2,\\ x<-1\\)。交换 \\(x,y\\)：\n\n\\[ x=1-2y^2 \\]\n\n解出 \\(y\\)：\n\n\\[ y=\\pm\\sqrt{\\frac{1-x}{2}} \\]\n\n因为原来的 \\(x<-1\\)，交换后就是 \\(y<-1\\)，所以必须取负号：\n\n\\[ y=-\\sqrt{\\frac{1-x}{2}} \\]\n\n再确定反函数的定义域。原函数在 \\(x<-1\\) 时，\\(y<-1\\)，所以反函数的定义域为 \\(x<-1\\)。\n\n### 第二步，求第二段的反函数。\n\n原函数为 \\(y=x^3,\\ -1\\le x\\le2\\)。交换 \\(x,y\\)，解得：\n\n\\[ x=y^3\\quad\\Rightarrow\\quad y=\\sqrt[3]{x} \\]\n\n原函数的值域为 \\([-1,8]\\)，所以反函数的定义域为 \\([-1,8]\\)。\n\n### 第三步，求第三段的反函数。\n\n原函数为 \\(y=12x-16,\\ x>2\\)。交换 \\(x,y\\)，解得：\n\n\\[ x=12y-16\\quad\\Rightarrow\\quad y=\\frac{x+16}{12} \\]\n\n原函数的值域为 \\((8,+\\infty)\\)，所以反函数的定义域为 \\(x>8\\)。\n\n### 最终答案\n\n\\[\ng(x)=\n\\begin{cases}\n-\\sqrt{\\dfrac{1-x}{2}}, & x<-1,\\\\\n\\sqrt[3]{x}, & -1\\le x\\le8,\\\\\n\\dfrac{x+16}{12}, & x>8.\n\\end{cases}\n\\]\n\n记住下面这个关系：\n\n| 原函数 | 反函数 |\n| --- | --- |\n| 定义域 | 值域 |\n| 值域 | 定义域 |\n\n### 第二问，判断间断点和不可导点\n\n分段点 \\(x=-1\\) 处，两侧极限与函数值同为 \\(-1\\)。分段点 \\(x=8\\) 处，两侧极限与函数值同为 \\(2\\)。各段内部也连续，因此 \\(g(x)\\) 无间断点。\n\n在 \\(x=-1\\) 处，左导数为 \\(\\frac14\\)，右导数为 \\(\\frac13\\)，因此不可导。在 \\(x=0\\) 处，差商 \\(\\frac{\\sqrt[3]{x}}{x}=\\frac1{x^{2/3}}\\to+\\infty\\)，因此不可导。在 \\(x=8\\) 处，左右导数均为 \\(\\frac1{12}\\)，因此可导。其余各点在分段内部可导，所以不可导点为 \\(x=-1,0\\)。\n\n### 间断点分类\n\n已知是间断点时，先看左右有限极限是否均存在。\n\n| 左右极限 | 分类 | 具体类型 |\n| --- | --- | --- |\n| 两个有限极限均存在且相等 | 第一类间断点 | 可去间断点 |\n| 两个有限极限均存在但不相等 | 第一类间断点 | 跳跃间断点 |\n| 至少一侧有限极限不存在，有一侧趋于无穷 | 第二类间断点 | 无穷间断点 |\n| 至少一侧有限极限不存在，由振荡导致 | 第二类间断点 | 振荡间断点 |",
+    "searchText": "交换自变量 反函数 分段 定义域 值域 可去 跳跃 振荡 无穷间断点 分段点 不可导点"
+  },
+  {
+    "id": "math2-challenge-mvt-intermediate-point-4",
+    "challenge": "standalone",
+    "challengeTopic": "mean-value-intermediate-point",
+    "year": 2026,
+    "kind": "exercise",
+    "topic": "高等数学 / 一元微分 / 拉格朗日中值定理与中间点趋向",
+    "type": "fill",
+    "number": "4",
+    "source": "第二组·注意中间值的趋向·第 4 题",
+    "stem": "求 \\(\\displaystyle\\lim_{x\\to0}\\frac{\\sqrt{4+x}-\\sqrt{4-x}}{x}\\)。",
+    "answer": "\\(\\frac12\\)。",
+    "explanation": "### 第 4 题：\\(\\xi\\) 的趋向判断错误\n\n\\[\n\\lim_{x\\to0}\\frac{\\sqrt{4+x}-\\sqrt{4-x}}{x}\n=\\lim_{x\\to0}\\frac{1}{2\\sqrt{\\xi}}\\cdot\\frac{2x}{x}.\n\\]\n\n你写成了 \\(\\xi\\to2\\)，但 \\(\\xi\\) 夹在 \\(4+x\\) 和 \\(4-x\\) 之间，所以\n\n\\[ \\xi\\to4 \\]\n\n因此原式\n\n\\[ =\\frac{1}{2\\sqrt4}\\times2 =\\boxed{\\frac12} \\]",
+    "searchText": "拉格朗日 中值点 根式 夹逼 中间值 趋于4"
+  },
+  {
+    "id": "math2-challenge-mvt-intermediate-point-5",
+    "challenge": "standalone",
+    "challengeTopic": "mean-value-intermediate-point",
+    "year": 2026,
+    "kind": "exercise",
+    "topic": "高等数学 / 一元微分 / 拉格朗日中值定理与中间点趋向",
+    "type": "fill",
+    "number": "5",
+    "source": "第二组·注意中间值的趋向·第 5 题",
+    "stem": "求 \\(\\displaystyle\\lim_{x\\to0}\\frac{\\sqrt{1+x\\sin x}-\\sqrt{\\cos x}}{x^2}\\)。",
+    "answer": "\\(\\frac34\\)。",
+    "explanation": "### 第 5 题：回答你红笔圈起来的问题\n\n把外层函数看成 \\(F(t)=\\sqrt t\\)。拉格朗日中值定理给出\n\n\\[\n\\sqrt{1+x\\sin x}-\\sqrt{\\cos x}\n=\\frac{1}{2\\sqrt\\xi}(1-\\cos x+x\\sin x).\n\\]\n\n\\(\\xi\\) 夹在 \\(1+x\\sin x\\) 和 \\(\\cos x\\) 之间，两端都趋于 \\(1\\)，所以 \\(\\xi\\to1\\)。\n\n你问那个 1 要不要去掉？要，但不是直接舍去，而是与 \\(\\cos x\\) 展开后的常数项抵消。\n\n\\[\n\\begin{aligned}\n&1-\\cos x+x\\sin x\\\\\n&=1-\\left(1-\\frac{x^2}{2}+o(x^2)\\right)+x\\left(x+o(x)\\right)\\\\\n&=\\underbrace{1-1}_{\\text{抵消}}+\\frac{x^2}{2}+x^2+o(x^2)\\\\\n&\\sim\\frac32x^2.\n\\end{aligned}\n\\]\n\n另外，你把 \\(x\\sin x\\) 写成了 \\(x\\)，实际上应该是\n\n\\[ x\\sin x\\sim x\\cdot x=x^2 \\]\n\n所以原式\n\n\\[ =\\lim_{x\\to0}\\frac12\\cdot\\frac{\\frac32x^2}{x^2}=\\boxed{\\frac34} \\]",
+    "searchText": "拉格朗日 中值点 根式 夹逼 中间值 泰勒 常数项抵消"
+  },
+  {
+    "id": "math2-challenge-mvt-intermediate-point-6",
+    "challenge": "standalone",
+    "challengeTopic": "mean-value-intermediate-point",
+    "year": 2026,
+    "kind": "exercise",
+    "topic": "高等数学 / 一元微分 / 拉格朗日中值定理与中间点趋向",
+    "type": "fill",
+    "number": "6",
+    "source": "第二组·注意中间值的趋向·第 6 题",
+    "stem": "求 \\(\\displaystyle\\lim_{x\\to0}\\frac{\\sin(1+x)-\\sin(1-x)}{x}\\)。",
+    "answer": "\\(2\\cos1\\)。",
+    "explanation": "### 第 6 题：\\(\\xi\\) 的趋向判断错误\n\n\\[\n\\begin{aligned}\n\\lim_{x\\to0}\\frac{\\sin(1+x)-\\sin(1-x)}{x}\n&=\\lim_{x\\to0}\\frac{\\cos\\xi\\cdot2x}{x}\\\\\n&=\\boxed{2\\cos1}.\n\\end{aligned}\n\\]\n\n因为 \\(\\xi\\) 夹在 \\(1+x\\) 和 \\(1-x\\) 之间，所以 \\(\\xi\\to1\\)，而不是 \\(\\sin1\\)。",
+    "searchText": "拉格朗日 中值点 正弦 夹逼 中间值 趋于1"
+  },
+  {
     "id": "math2-challenge-diagonal-congruence-permutation",
     "challengeTopic": "quadratic-forms",
     "challenge": "standalone",
