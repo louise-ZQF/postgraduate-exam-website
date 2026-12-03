@@ -12545,6 +12545,54 @@
     "searchText": "分块向量 上块 下块 竖起来拼 向量拼接 线性无关 选项C"
   },
   {
+    "id": "math3-2026-challenge-limit-order-619",
+    "challenge": "standalone",
+    "challengeTopic": "limit-order",
+    "year": 2026,
+    "number": "619",
+    "kind": "exercise",
+    "source": "0.66k·26版·数三·第619题（选做）",
+    "topic": "高等数学 / 函数极限 / 极限的保号性与保序性",
+    "type": "choice",
+    "stem": "下列命题中正确的是（　）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "若 \\(\\lim_{x\\to x_0}f(x)\\ge \\lim_{x\\to x_0}g(x)\\)，则存在 \\(\\delta>0\\)，当 \\(0<|x-x_0|<\\delta\\) 时有 \\(f(x)\\ge g(x)\\)。"
+      },
+      {
+        "key": "B",
+        "text": "若存在 \\(\\delta>0\\)，当 \\(0<|x-x_0|<\\delta\\) 时有 \\(f(x)>g(x)\\)，且 \\(\\lim_{x\\to x_0}f(x)=A_0\\)、\\(\\lim_{x\\to x_0}g(x)=B_0\\) 均存在，则 \\(A_0>B_0\\)。"
+      },
+      {
+        "key": "C",
+        "text": "若存在 \\(\\delta>0\\)，当 \\(0<|x-x_0|<\\delta\\) 时有 \\(f(x)>g(x)\\)，则 \\(\\lim_{x\\to x_0}f(x)\\ge\\lim_{x\\to x_0}g(x)\\)。"
+      },
+      {
+        "key": "D",
+        "text": "若 \\(\\lim_{x\\to x_0}f(x)>\\lim_{x\\to x_0}g(x)\\)，则存在 \\(\\delta>0\\)，当 \\(0<|x-x_0|<\\delta\\) 时有 \\(f(x)>g(x)\\)。"
+      }
+    ],
+    "correctOption": "D",
+    "answer": "**D**。",
+    "explanation": "### 极限推函数值：严格不等号不变\n\n\\[\n\\lim_{x\\to x_0}f(x)>\\lim_{x\\to x_0}g(x)\n\\quad\\Longrightarrow\\quad\nf(x)>g(x)\\quad\\text{（在充分小的去心邻域内）}\n\\]\n\n### 函数值推极限：严格不等号变松\n\n\\[\nf(x)>g(x)\\quad\\text{（在充分小的去心邻域内）}\n\\quad\\Longrightarrow\\quad\n\\lim_{x\\to x_0}f(x)\\ge\\lim_{x\\to x_0}g(x)\n\\]\n\n前提：两个极限均存在。\n\n### 逐项判断\n\n**A 错。** 取 \\(f(x)=-(x-x_0)^2,\\ g(x)=0\\)。两个极限都为 \\(0\\)，但去心邻域内 \\(f(x)<g(x)\\)。\n\n**B 错。** 取 \\(f(x)=(x-x_0)^2,\\ g(x)=0\\)。去心邻域内 \\(f(x)>g(x)\\)，两个极限都为 \\(0\\)。\n\n**C 错。** 题目缺少「两个极限均存在」这一条件。取 \\(f(x)=2+\\sin\\frac{1}{x-x_0},\\ g(x)=0\\)，去心邻域内始终有 \\(f(x)>g(x)\\)，但 \\(f(x)\\) 在 \\(x\\to x_0\\) 时没有极限。\n\n**D 对。** 令 \\(h(x)=f(x)-g(x)\\)，则 \\(\\lim_{x\\to x_0}h(x)>0\\)。由极限的保号性，在充分小的去心邻域内 \\(h(x)>0\\)，即 \\(f(x)>g(x)\\)。",
+    "explanationImages": [
+      {
+        "src": "practice-figures/limit-order-comparison-note.png",
+        "alt": "笔记原图，极限推函数值时严格不等号不变，函数值推极限时严格不等号变松",
+        "width": 1434,
+        "height": 950
+      },
+      {
+        "src": "practice-figures/660-2026-math3-q619-source.png",
+        "alt": "0.66k 26 版数三第 619 题原图，四个关于极限不等式的选项",
+        "width": 2130,
+        "height": 682
+      }
+    ],
+    "searchText": "极限推函数值 函数值推极限 保号性 保序性 去心邻域 严格不等号 660 619"
+  },
+  {
     "id": "math2-challenge-diagonal-congruence-permutation",
     "challengeTopic": "quadratic-forms",
     "challenge": "standalone",
