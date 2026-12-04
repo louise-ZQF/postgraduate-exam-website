@@ -37,7 +37,7 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 556)
+assert.equal(examsCatalog.questions.length, 560)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 20)
 assert.equal(bookCatalog.papers.length, 12)
@@ -46,18 +46,21 @@ assert.equal(examsCatalog.papers.reduce((sum, paper) => sum + paper.questions.le
 assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math1-1996-challenge-piecewise-inverse', 'math1-2017-challenge-derivative-parity',
   'math1-2020-q2-derivative-definition', 'math1-2022-q21-quadratic-form', 'math1-2024-q4-derivative-definition',
-  'math2-1987-challenge-unbounded-oscillation', 'math2-1998-challenge-absolute-value-product',
+  'math2-1987-challenge-unbounded-oscillation', 'math2-1994-challenge-piecewise-one-sided-derivative', 'math2-1998-challenge-absolute-value-product',
   'math2-2010-challenge-beijing-absolute-value-product', 'math2-2010-challenge-log-higher-derivative',
   'math2-2015-challenge-exponential-product', 'math2-2015-challenge-log-taylor-coefficient',
-  'math2-2019-q22-original',
+  'math2-2018-q2-original', 'math2-2019-q22-original',
   'math2-2024-q16-exercise1', 'math2-2024-q16-original', 'math2-2025-q16-exercise11',
   'math2-2025-q7-weak10',
+  'math2-2026-challenge-product-differentiability',
+  'math2-challenge-absolute-value-highest-derivative',
   'math2-challenge-daguanyuan-1591', 'math2-challenge-daguanyuan-1592',
   'math2-challenge-derivative-definition-criteria',
   'math2-challenge-diagonal-congruence-permutation',
   'math2-challenge-mvt-intermediate-point-4', 'math2-challenge-mvt-intermediate-point-5', 'math2-challenge-mvt-intermediate-point-6',
   'math2-challenge-positive-definite-leading-minors-1997',
   'math2-challenge-radical-infinitesimal-mvt',
+  'math2-challenge-trig-fractional-power-differentiability',
   'math2-challenge-vector-block-independence',
   'math2-ll6-2027-set3-q22-original',
   'math3-2012-q10-piecewise-composite-derivative', 'math3-2024-challenge-integral-infinitesimal-order',
@@ -68,7 +71,8 @@ const challengeGroups = groupPracticeChallenges(examsCatalog.challenges, challen
 assert.deepEqual(challengeGroups.map(group => [group.id, group.questions.length]), [
   ['limit-order', 1], ['infinitesimal-comparison', 2], ['mean-value-intermediate-point', 3],
   ['unbounded-vs-infinite', 1], ['piecewise-inverse-continuity', 1], ['derivative-definition', 4],
-  ['absolute-value-product-differentiability', 2], ['piecewise-composite-derivative', 1],
+  ['absolute-value-product-differentiability', 4], ['infinitesimal-order-differentiability', 2],
+  ['piecewise-one-sided-derivatives', 1], ['piecewise-composite-derivative', 1],
   ['higher-derivatives', 6],
   ['vector-dependence', 4], ['linear-systems', 1], ['quadratic-forms', 4],
 ])
