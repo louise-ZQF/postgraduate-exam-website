@@ -37,7 +37,7 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 550)
+assert.equal(examsCatalog.questions.length, 551)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 20)
 assert.equal(bookCatalog.papers.length, 12)
@@ -56,14 +56,15 @@ assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math2-challenge-radical-infinitesimal-mvt',
   'math2-challenge-vector-block-independence',
   'math2-ll6-2027-set3-q22-original',
-  'math3-2024-challenge-integral-infinitesimal-order',
+  'math3-2012-q10-piecewise-composite-derivative', 'math3-2024-challenge-integral-infinitesimal-order',
   'math3-2026-challenge-limit-order-619',
 ])
 const challengeTopics = JSON.parse(readFileSync(resolve(root, 'client/src/content/practice-challenge-topics.json'), 'utf8'))
 const challengeGroups = groupPracticeChallenges(examsCatalog.challenges, challengeTopics)
 assert.deepEqual(challengeGroups.map(group => [group.id, group.questions.length]), [
   ['limit-order', 1], ['infinitesimal-comparison', 2], ['mean-value-intermediate-point', 3],
-  ['unbounded-vs-infinite', 1], ['piecewise-inverse-continuity', 1], ['higher-derivatives', 6],
+  ['unbounded-vs-infinite', 1], ['piecewise-inverse-continuity', 1], ['piecewise-composite-derivative', 1],
+  ['higher-derivatives', 6],
   ['vector-dependence', 4], ['linear-systems', 1], ['quadratic-forms', 4],
 ])
 assert.deepEqual(challengeGroups.find(group => group.id === 'higher-derivatives').questions.map(q => q.id), [

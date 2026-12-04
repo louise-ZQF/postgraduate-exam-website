@@ -12633,6 +12633,21 @@
     "searchText": "无界 无穷大 振荡 有界量 乘积"
   },
   {
+    "id": "math3-2012-q10-piecewise-composite-derivative",
+    "challenge": "standalone",
+    "challengeTopic": "piecewise-composite-derivative",
+    "year": 2012,
+    "number": "10",
+    "kind": "original",
+    "source": "2012年·数三·第10题",
+    "topic": "高等数学 / 一元函数微分 / 分段函数的复合求导",
+    "type": "fill",
+    "stem": "设\n\n\\[\nf(x)=\\begin{cases}\n\\ln\\sqrt{x}, & x\\ge 1,\\\\\n2x-1, & x<1,\n\\end{cases}\n\\qquad y=f(f(x)),\n\\]\n\n则 \\(\\left.\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{x=\\mathrm{e}}=\\underline{\\qquad}\\)。",
+    "answer": "\\(\\dfrac1e\\)。",
+    "explanation": "> **关键点**　内层看 \\(x=e>1\\)，用第一段。外层看 \\(f(e)=\\tfrac12<1\\)，用第二段。\n\n你的复合函数求导公式完全正确，错在内外两层函数都使用了第一段，没有重新判断外层函数的取值范围。\n\n第一步，先写出分段函数的导数：\n\n\\[ f'(x)= \\begin{cases} \\dfrac{1}{2x},&x>1\\\\[4pt] 2,&x<1 \\end{cases} \\]\n\n第二步，按照你的复合函数求导公式：\n\n\\[ y'=f'(f(x))\\cdot f'(x) \\]\n\n当 \\(x=e\\) 时，由于 \\(e>1\\)，**内层使用第一段**：\n\n\\[ f(e)=\\ln\\sqrt e=\\frac12 \\]\n\n\\[ f'(e)=\\frac1{2e} \\]\n\n但是对于外层函数，\n\n\\[ f'(f(e))=f'\\left(\\frac12\\right) \\]\n\n因为 \\(\\dfrac12<1\\)，所以**应该使用第二段**：\n\n\\[ f'\\left(\\frac12\\right)=2 \\]\n\n第三步，代入求导公式：\n\n\\[ \\begin{aligned} y'\\big|_{x=e} &=f'(f(e))\\cdot f'(e)\\\\ &=2\\cdot\\frac1{2e}\\\\ &=\\boxed{\\frac1e} \\end{aligned} \\]\n\n记住：分段函数的复合求导，**内层根据 \\(x\\) 判断用哪一段，外层根据 \\(f(x)\\) 判断用哪一段，两层必须分别判断。**",
+    "searchText": "2012 数学三 第10题 分段函数 复合函数求导 链式法则 内层 外层 两层分别判段"
+  },
+  {
     "id": "math1-1996-challenge-piecewise-inverse",
     "challenge": "standalone",
     "challengeTopic": "piecewise-inverse-continuity",

@@ -22,6 +22,10 @@
     "title": "分段反函数与连续性"
   },
   {
+    "id": "piecewise-composite-derivative",
+    "title": "分段函数的复合求导"
+  },
+  {
     "id": "higher-derivatives",
     "title": "高阶导数",
     "guideTitle": "方法对照与莱布尼茨公式",
