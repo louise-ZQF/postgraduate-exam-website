@@ -9262,19 +9262,21 @@
   },
   {
     "id": "math2-2025-q7-weak10",
+    "challenge": "paper",
+    "challengeTopic": "derivative-definition",
     "year": 2025,
     "paperTitle": "2025 年",
     "number": "20",
     "examNumber": "7",
     "exerciseIndex": 10,
     "kind": "exercise",
-    "source": "非真题练习 · 26 版 1000 第三章强化 4",
+    "source": "非真题练习 · 26 版 1000 第三章强化 4 · 张宇八套 27 版卷八",
     "sourceCategory": "book",
     "topic": "绝对值与可导性 / 补基础：已知比值极限能否推出可导",
     "type": "choice",
     "stem": "设函数 $ f(x) $ 在区间 $ (-1,1) $ 内有定义，且在点 $ x=0 $ 处连续，则以下结论：\n①当 $ \\displaystyle\\lim_{x\\to0}\\frac{f(x)}{\\sqrt[3]{x}}=0 $ 时， $ f(x) $ 在点 $ x=0 $ 处可导；\n②当 $ \\displaystyle\\lim_{x\\to0}\\frac{f(x)}{x^{2}}=0 $ 时， $ f(x) $ 在点 $ x=0 $ 处可导；\n③当 $ f(x) $ 在点 $ x=0 $ 处可导时， $ \\displaystyle\\lim_{x\\to0}\\frac{f(x)}{\\sqrt[3]{x}}=0 $。\n所有正确结论的序号为（）",
     "answer": "**B**。",
-    "explanation": "答案 B，只有②正确。①取 $f(x)=|x|^{2/3}$，则 $f(x)/\\sqrt[3]x\\to0$，但原点不可导。\n\n②先由连续性得到 $f(0)=0$，再算\n$$\nf'(0)=\\lim_{x\\to0}\\frac{f(x)}x\n=\\lim_{x\\to0}\\frac{f(x)}{x^2}\\,x=0.\n$$\n③取 $f(x)\\equiv1$，在原点可导，但所列比值不趋于 0。漏掉 $f(0)=0$ 是这类题常见的陷阱。\n\n[原题来源，题库编号4137](https://cxyonly.fans/math/questions/4137)",
+    "explanation": "答案 B，只有②正确。①取 $f(x)=|x|^{2/3}$，则 $f(x)/\\sqrt[3]x\\to0$，但原点不可导。\n\n**②先确认 $f(0)=0$。** 已知 $f(x)/x^2\\to0$，所以 $f(x)=[f(x)/x^2]x^2\\to0$。再用题干的连续条件得到 $f(0)=0$，于是\n$$\nf'(0)=\\lim_{x\\to0}\\frac{f(x)}x\n=\\lim_{x\\to0}\\frac{f(x)}{x^2}\\,x=0.\n$$\n③取 $f(x)\\equiv1$，在原点可导，但所列比值不趋于 0。漏掉 $f(0)=0$ 是这类题常见的陷阱。\n\n[原题来源，题库编号4137](https://cxyonly.fans/math/questions/4137)",
     "questionTypes": [
       {
         "id": "math2-2025-weak-g02",
@@ -12631,6 +12633,74 @@
     "answer": "**C**。",
     "explanation": "### 无界与无穷大\n\n取 \\(x_n=2n\\pi+\\frac{\\pi}{2}\\)，则 \\(\\sin x_n=1\\)，所以 \\(f(x_n)=x_n\\to+\\infty\\)。于是 \\(f\\) 在 \\((-\\infty,+\\infty)\\) 内无界，B 错，C 对。\n\n再取 \\(y_n=2n\\pi\\)，则 \\(f(y_n)=0\\)。因此 \\(x\\to+\\infty\\) 时 \\(|f(x)|\\) 不趋于无穷大，也不存在有限极限，A、D 错。\n\n| 类型 | 结果 |\n| --- | --- |\n| 无穷小 × 有界量 | 无穷小 |\n| 无穷大 × 有界量 | 不一定 |\n| 无穷大 × 无穷大 | 无穷大 |\n| 无穷大 × 无穷小 | 不一定 |\n\n本题属于「无穷大 × 振荡的有界量」。\n\n记忆口诀：无界是可以无限大，无穷大是必须无限大。",
     "searchText": "无界 无穷大 振荡 有界量 乘积"
+  },
+  {
+    "id": "math1-2020-q2-derivative-definition",
+    "challenge": "standalone",
+    "challengeTopic": "derivative-definition",
+    "year": 2020,
+    "number": "2",
+    "kind": "original",
+    "source": "2020年·数一·第2题",
+    "topic": "高等数学 / 一元函数微分 / 导数定义与可导判定",
+    "type": "choice",
+    "stem": "设函数 \\(f(x)\\) 在区间 \\((-1,1)\\) 内有定义，且 \\(\\displaystyle\\lim_{x\\to0}f(x)=0\\)，则（　）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "当 \\(\\displaystyle\\lim_{x\\to0}\\frac{f(x)}{\\sqrt{|x|}}=0\\) 时，\\(f(x)\\) 在 \\(x=0\\) 处可导"
+      },
+      {
+        "key": "B",
+        "text": "当 \\(\\displaystyle\\lim_{x\\to0}\\frac{f(x)}{x^2}=0\\) 时，\\(f(x)\\) 在 \\(x=0\\) 处可导"
+      },
+      {
+        "key": "C",
+        "text": "当 \\(f(x)\\) 在 \\(x=0\\) 处可导时，\\(\\displaystyle\\lim_{x\\to0}\\frac{f(x)}{\\sqrt{|x|}}=0\\)"
+      },
+      {
+        "key": "D",
+        "text": "当 \\(f(x)\\) 在 \\(x=0\\) 处可导时，\\(\\displaystyle\\lim_{x\\to0}\\frac{f(x)}{x^2}=0\\)"
+      }
+    ],
+    "correctOption": "C",
+    "answer": "**C**。",
+    "explanation": "**关键点**　题干给出 \\(\\lim_{x\\to0}f(x)=0\\)。C、D 的「在零点可导」又给出连续性，因此这两项可以先确定 \\(f(0)=0\\)。\n\n**A、B 错。** 取 \\(f(0)=1\\)，且 \\(x\\ne0\\) 时 \\(f(x)=0\\)。两个比值的极限都为零，但函数在零点不连续，因而不可导。\n\n**C 对。** 先用「可导 \\(\\Rightarrow\\) 连续」得到 \\(f(0)=0\\)，再凑导数定义。\n\\[\n\\lim_{x\\to0}\\frac{f(x)}{\\sqrt{|x|}}\n=\\lim_{x\\to0}\\left(\\frac{f(x)-f(0)}{x}\\cdot\\frac{x}{\\sqrt{|x|}}\\right)\n=f'(0)\\cdot0=0.\n\\]\n\n**D 错。** 取 \\(f(x)=x\\)。它在零点可导，而 \\(f(x)/x^2=1/x\\) 的双侧极限不存在。",
+    "searchText": "2020 数学一 第2题 导数定义 可导 连续 函数值 极限 根号 比值阶数"
+  },
+  {
+    "id": "math1-2024-q4-derivative-definition",
+    "challenge": "standalone",
+    "challengeTopic": "derivative-definition",
+    "year": 2024,
+    "number": "4",
+    "kind": "original",
+    "source": "2024年·数一·第4题",
+    "topic": "高等数学 / 一元函数微分 / 导数定义与可导判定",
+    "type": "choice",
+    "stem": "设函数 \\(f(x)\\) 在区间 \\((-1,1)\\) 上有定义，且 \\(\\displaystyle\\lim_{x\\to0}f(x)=0\\)，则（　）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "当 \\(\\displaystyle\\lim_{x\\to0}\\frac{f(x)}{x}=m\\) 时，\\(f'(0)=m\\)"
+      },
+      {
+        "key": "B",
+        "text": "当 \\(f'(0)=m\\) 时，\\(\\displaystyle\\lim_{x\\to0}\\frac{f(x)}{x}=m\\)"
+      },
+      {
+        "key": "C",
+        "text": "当 \\(\\displaystyle\\lim_{x\\to0}f'(x)=m\\) 时，\\(f'(0)=m\\)"
+      },
+      {
+        "key": "D",
+        "text": "当 \\(f'(0)=m\\) 时，\\(\\displaystyle\\lim_{x\\to0}f'(x)=m\\)"
+      }
+    ],
+    "correctOption": "B",
+    "answer": "**B**。",
+    "explanation": "**关键点**　先判断 \\(f(0)\\) 能否确定，再区分四个量 \\(\\lim_{x\\to0}f(x)\\)、\\(\\lim_{x\\to0}f(x)/x\\)、\\(f'(0)\\) 和 \\(\\lim_{x\\to0}f'(x)\\)。\n\n**A、C 错。** 取 \\(f(0)=1\\)，且 \\(x\\ne0\\) 时 \\(f(x)=mx\\)。这时 \\(\\lim_{x\\to0}f(x)/x=m\\)，也有 \\(\\lim_{x\\to0}f'(x)=m\\)，但 \\(f\\) 在零点不连续，因而 \\(f'(0)\\) 不存在。\n\n**B 对。** 由零点可导得到连续，再由题干的极限条件得到 \\(f(0)=0\\)。因此\n\\[\n\\lim_{x\\to0}\\frac{f(x)}x\n=\\lim_{x\\to0}\\frac{f(x)-f(0)}x\n=f'(0)=m.\n\\]\n\n**D 错。** 取 \\(f(0)=0\\)，且 \\(x\\ne0\\) 时 \\(f(x)=mx+x^2\\sin(1/x)\\)。由差商得 \\(f'(0)=m\\)。当 \\(x\\ne0\\) 时，\\(f'(x)=m+2x\\sin(1/x)-\\cos(1/x)\\)，所以 \\(\\lim_{x\\to0}f'(x)\\) 不存在。",
+    "searchText": "2024 数学一 第4题 导数定义 零点可导 导函数极限 原函数连续 导函数连续"
   },
   {
     "id": "math2-challenge-derivative-definition-criteria",
