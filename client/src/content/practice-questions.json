@@ -12633,6 +12633,28 @@
     "searchText": "无界 无穷大 振荡 有界量 乘积"
   },
   {
+    "id": "math2-challenge-derivative-definition-criteria",
+    "challenge": "standalone",
+    "challengeTopic": "derivative-definition",
+    "year": 2026,
+    "number": "1",
+    "kind": "exercise",
+    "source": "2026年复盘 · 导数定义",
+    "topic": "高等数学 / 一元函数微分 / 导数定义与可导判定",
+    "type": "choice",
+    "stem": "设 \\(f(0)=0\\)。下列哪个极限存在且有限，是 \\(f\\) 在 \\(x=0\\) 处可导的充要条件？",
+    "options": [
+      { "key": "A", "text": "\\(\\displaystyle\\lim_{h\\to0}\\frac{f(1-\\cos h)}{h^2}\\)" },
+      { "key": "B", "text": "\\(\\displaystyle\\lim_{h\\to0}\\frac{f(1-e^h)}{h}\\)" },
+      { "key": "C", "text": "\\(\\displaystyle\\lim_{h\\to0}\\frac{f(h-\\sin h)}{h^2}\\)" },
+      { "key": "D", "text": "\\(\\displaystyle\\lim_{h\\to0}\\frac{f(2h)-f(h)}{h}\\)" }
+    ],
+    "correctOption": "B",
+    "answer": "B。",
+    "explanation": "### 二、第一道题\n\nA 选项：\n\n\\[ \\lim_{h\\to0}\\frac{f(1-\\cos h)}{h^2} \\]\n\n因为\n\n\\[ 1-\\cos h\\sim\\frac12h^2 \\]\n\n阶数一致，但是 \\(1-\\cos h\\geq0\\)，只能从右侧趋于零。\n\n不满足**左右兼顾**，排除。\n\nB 选项：\n\n\\[ \\lim_{h\\to0}\\frac{f(1-e^h)}h \\]\n\n因为\n\n\\[ 1-e^h\\sim-h \\]\n\n阶数一致，而且可以从左右两侧趋于零。\n\n三个条件全部满足，正确。\n\nC 选项：\n\n\\[ \\lim_{h\\to0}\\frac{f(h-\\sin h)}{h^2} \\]\n\n因为\n\n\\[ h-\\sin h\\sim\\frac16h^3 \\]\n\n分子中的增量是三阶，分母是二阶，**阶数不一致**，排除。\n\nD 选项：\n\n\\[ \\lim_{h\\to0}\\frac{f(2h)-f(h)}h \\]\n\n两个函数值都在变化，不满足**一动一静**，不能保证可导，排除。\n\n所以第一题选 B。",
+    "searchText": "一动一静 动静一致 左右兼顾 导数存在的充要条件 导数定义 差商 单侧导数"
+  },
+  {
     "id": "math3-2012-q10-piecewise-composite-derivative",
     "challenge": "standalone",
     "challengeTopic": "piecewise-composite-derivative",
