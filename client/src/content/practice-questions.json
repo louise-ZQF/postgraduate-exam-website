@@ -12725,6 +12725,55 @@
     "searchText": "一动一静 动静一致 左右兼顾 导数存在的充要条件 导数定义 差商 单侧导数"
   },
   {
+    "id": "math2-1998-challenge-absolute-value-product",
+    "challenge": "standalone",
+    "challengeTopic": "absolute-value-product-differentiability",
+    "year": 1998,
+    "number": "1",
+    "kind": "original",
+    "source": "1998年·数一二",
+    "topic": "高等数学 / 一元函数微分 / 绝对值乘积的可导判定",
+    "type": "choice",
+    "stem": "函数 \\(f(x)=(x^2-x-2)|x^3-x|\\) 的不可导点个数为（　）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "3"
+      },
+      {
+        "key": "B",
+        "text": "2"
+      },
+      {
+        "key": "C",
+        "text": "1"
+      },
+      {
+        "key": "D",
+        "text": "0"
+      }
+    ],
+    "correctOption": "B",
+    "answer": "**B，2 个。** 不可导点为 \\(x=0,1\\)。",
+    "explanation": "令 \\(g(x)=x^2-x-2=(x+1)(x-2)\\)，\\(h(x)=x^3-x=x(x-1)(x+1)\\)。由 \\(h(x)=0\\) 得到候选点 \\(x=-1,0,1\\)。\n\n内部导数 \\(h'(x)=3x^2-1\\) 在这三点的值分别为 \\(2,-1,2\\)，均非零。**外部函数在 \\(x=-1\\) 处为零，这一点可导。** \\(g(0)=g(1)=-2\\)，所以 \\(x=0,1\\) 都不可导。",
+    "searchText": "1998 数一 数二 绝对值乘积 绝对值内零点 不可导点个数"
+  },
+  {
+    "id": "math2-2010-challenge-beijing-absolute-value-product",
+    "challenge": "standalone",
+    "challengeTopic": "absolute-value-product-differentiability",
+    "year": 2010,
+    "number": "2",
+    "kind": "original",
+    "source": "北京市 2010 年竞赛题",
+    "topic": "高等数学 / 一元函数微分 / 绝对值乘积的可导判定",
+    "type": "fill",
+    "stem": "\\(f(x)=(x^2-5x+6)|x^3-3x^2+2x|\\) 不可导点的个数为 ______。",
+    "answer": "**2 个。** 不可导点为 \\(x=0,1\\)。",
+    "explanation": "令 \\(g(x)=x^2-5x+6=(x-2)(x-3)\\)，\\(h(x)=x^3-3x^2+2x=x(x-1)(x-2)\\)。由 \\(h(x)=0\\) 得到候选点 \\(x=0,1,2\\)。\n\n内部导数 \\(h'(x)=3x^2-6x+2\\) 在这三点的值分别为 \\(2,-1,2\\)，均非零。**外部函数在 \\(x=2\\) 处为零，这一点可导。** \\(g(0)=6,\\ g(1)=2\\)，所以 \\(x=0,1\\) 都不可导。",
+    "searchText": "北京市 2010 竞赛 绝对值乘积 绝对值项 外部函数 内部导数 不可导点个数"
+  },
+  {
     "id": "math3-2012-q10-piecewise-composite-derivative",
     "challenge": "standalone",
     "challengeTopic": "piecewise-composite-derivative",
