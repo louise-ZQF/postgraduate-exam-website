@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { Menu, X } from '@lucide/vue'
 import { FAVORITES_CHANGED_EVENT, readFavorites } from '@/math/favorites'
 import { clearRecentSearches, readRecentSearches, rememberSearch } from '@/math/recentSearches'
 import BrandLogo from './BrandLogo.vue'
@@ -11,7 +12,16 @@ const query = ref(props.initialQuery ?? '')
 const historyOpen = ref(false)
 const recentSearches = ref<string[]>([])
 const favoriteCount = ref(0)
+const navigationOpen = ref(false)
+const navigationToggle = ref<HTMLButtonElement>()
+watch(() => router.currentRoute.value.fullPath, () => { navigationOpen.value = false })
 let closeTimer: number | undefined
+
+function dismissNavigation() {
+  if (!navigationOpen.value) return
+  navigationOpen.value = false
+  navigationToggle.value?.focus()
+}
 
 function refreshFavorites() {
   favoriteCount.value = readFavorites().length
@@ -55,9 +65,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header class="site-header">
+  <header class="site-header" @keydown.esc="dismissNavigation">
     <div class="header-inner" :class="{ 'without-search': props.hideSearch }">
       <BrandLogo />
+      <button ref="navigationToggle" class="mobile-nav-toggle" type="button" :aria-expanded="navigationOpen" aria-controls="math-site-nav" @click="navigationOpen = !navigationOpen">
+        <X v-if="navigationOpen" :size="18" aria-hidden="true" /><Menu v-else :size="18" aria-hidden="true" />{{ navigationOpen ? '关闭菜单' : '菜单' }}
+      </button>
       <div v-if="!props.hideSearch" class="header-search-wrap">
         <form class="header-search" role="search" @submit.prevent="submit()">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
@@ -70,7 +83,7 @@ onBeforeUnmount(() => {
             @mousedown.prevent @click="submit(item)">{{ item }}</button>
         </section>
       </div>
-      <nav aria-label="主导航">
+      <nav id="math-site-nav" :class="{ 'nav-open': navigationOpen }" aria-label="主导航" @click="navigationOpen = false">
         <RouterLink to="/" :class="{ current: $route.name === 'search' }" :aria-current="$route.name === 'search' ? 'page' : undefined">公式检索</RouterLink>
         <RouterLink to="/favorites">待背公式<span v-if="favoriteCount" class="favorite-count">（{{ favoriteCount }}）</span></RouterLink>
         <RouterLink to="/practice">试卷练习</RouterLink>
@@ -154,6 +167,7 @@ nav a.router-link-exact-active::after, nav a.current::after {
 .history-heading button { color: var(--accent-dark); }
 .history-item { display: block; width: 100%; min-height: 44px; border-radius: 5px; padding: 7px 8px; color: var(--ink); text-align: left; }
 .history-item:hover { background: var(--accent-tint); }
+.mobile-nav-toggle { display: none; }
 @media (max-width: 1000px) {
   .header-inner { grid-template-columns: auto 1fr; gap: 4px 18px; }
   .header-inner:not(.without-search) { padding-bottom: 8px; }
@@ -161,13 +175,35 @@ nav a.router-link-exact-active::after, nav a.current::after {
 }
 @media (max-width: 680px) {
   .header-inner, .header-inner.without-search {
-    grid-template-columns: 1fr;
-    width: calc(100% - 32px);
-    gap: 0;
-    padding: 4px 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: calc(100% - 28px);
+    min-height: 52px;
+    gap: 0 8px;
+    padding: 3px 0;
   }
-  .header-search-wrap { grid-row: 3; margin-top: 6px; }
-  nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-self: stretch; gap: 0 4px; }
-  nav a { font-size: 12px; }
+  .header-inner:not(.without-search) { padding-bottom: 8px; }
+  .header-search-wrap { grid-row: 2; }
+  .mobile-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding-inline: 9px;
+    border-radius: 7px;
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+  .mobile-nav-toggle[aria-expanded="true"] { background: var(--accent-tint); color: var(--accent-dark); }
+  nav { display: none; grid-column: 1 / -1; }
+  nav.nav-open {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-self: stretch;
+    gap: 2px 8px;
+    margin-block: 4px 6px;
+    padding-top: 5px;
+    border-top: 1px solid var(--line);
+  }
 }
 </style>

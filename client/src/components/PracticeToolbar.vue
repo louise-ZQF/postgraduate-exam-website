@@ -73,4 +73,12 @@ svg { width: 16px; height: 16px; flex-shrink: 0; }
 .rules-panel strong { font-size: 13px; color: var(--ink); }.rules-panel p { margin: 8px 0 0; color: var(--ink-soft); line-height: 1.8; }
 @media (max-width: 1100px) { .filter-row { flex-wrap: wrap; gap: 8px; }.filter-tools { margin-left: auto; }.status-tabs { gap: 18px; } }
 @media (max-width: 600px) { .practice-toolbar { margin-top: 16px; }.filter-row { flex-direction: column; align-items: stretch; gap: 10px; }.status-tabs { justify-content: space-between; gap: 12px; order: 1; }.status-tabs button { min-height: 44px; font-size: 13px; }.filter-tools { width: 100%; margin: 0; padding: 0; }.question-search { width: auto; flex: 1; }.results-row { gap: 0 12px; }.result-count > span { margin-left: 8px; }.reveal-button { gap: 4px; }.reveal-button svg { display: none; }.practice-rules { margin-left: auto; }.practice-rules summary { font-size: 11px; }.practice-rules summary svg { width: 14px; } }
+@media (max-width: 600px) {
+  .practice-toolbar { padding-inline: 12px; }
+  .status-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
+  .status-tabs button { padding-inline: 2px; }
+  .question-search { height: 44px; padding-inline: 8px; gap: 5px; }
+  .question-search input, .detail-filter { font-size: 16px; }
+  .detail-filter { width: 44%; min-height: 44px; min-width: 0; text-overflow: ellipsis; }
+}
 </style>

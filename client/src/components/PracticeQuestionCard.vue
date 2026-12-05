@@ -120,7 +120,7 @@ const displayedMastery = computed(() => props.mistakeBook ? getMistakeReason(pro
     </header>
     <h3 :id="`title-${question.id}`" class="visually-hidden">{{ question.year }} 年 {{ question.source }} {{ question.number }}题</h3>
     <p v-if="removalDeadlineLabel" class="removal-deadline">将于 {{ removalDeadlineLabel }} 自动清理</p>
-    <div v-if="question.questionImages?.length" class="source-images question-source-images"><button v-for="picture in question.questionImages" :key="picture.src" type="button" class="image-preview-trigger" :aria-label="`${picture.alt}，放大预览`" @click="previewImage(picture, $event)"><img :src="practiceImageUrl(picture.src)" :alt="picture.alt" :width="picture.width" :height="picture.height" loading="lazy" decoding="async" /></button></div>
+    <div v-if="question.questionImages?.length" class="source-images question-source-images"><button v-for="picture in question.questionImages" :key="picture.src" type="button" class="image-preview-trigger" :aria-label="`${picture.alt}，放大预览`" @click="previewImage(picture, $event)"><img :src="practiceImageUrl(picture.src)" :alt="picture.alt" :width="picture.width" :height="picture.height" loading="lazy" decoding="async" /></button><p class="mobile-image-hint">点题图可放大</p></div>
     <MathMarkdown v-else class="question-stem" :source="question.stem" compact />
     <div v-if="question.figures?.length" class="question-figures"><figure v-for="figure in question.figures" :key="figure.src"><button type="button" class="image-preview-trigger" :aria-label="`${figure.alt}，放大预览`" @click="previewImage(figure, $event)"><img :src="practiceImageUrl(figure.src)" :alt="figure.alt" :width="figure.width" :height="figure.height" loading="lazy" decoding="async" /></button><figcaption v-if="figure.caption">{{ figure.caption }}</figcaption></figure></div>
     <fieldset v-if="question.options?.length" class="options">
@@ -220,6 +220,7 @@ summary::-webkit-details-marker { display: none; }
 .answer-panel { margin: 16px 0 0; border-top: 1px solid var(--line); padding: 18px 0 4px; font-size: 16px; line-height: 1.8; }.answer-panel h4 { margin: 0 0 8px; color: var(--ink); font-size: 14px; font-weight: 600; }.answer-panel h4:not(:first-child) { margin-top: 18px; }.choice-feedback { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.6; }.choice-feedback.correct { background: var(--success-tint); color: var(--success); }.choice-feedback.incorrect { background: var(--danger-tint); color: var(--danger); }
 .auto-hide-hint { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .question-classifications { display: contents; }
+.mobile-image-hint { display: none; }
 .exam-question {
   --ink: var(--exam-ink);
   --ink-soft: var(--exam-muted);
@@ -317,7 +318,7 @@ summary::-webkit-details-marker { display: none; }
   .exam-question .question-classifications :is(.mastery-controls, .favorite-controls) { flex-basis: 100%; }
 }
 @media (max-width: 600px) {
-  .exam-question { scroll-margin-top: 68px; }
+  .exam-question { scroll-margin-top: 100px; }
   .exam-question .options { grid-template-columns: minmax(0, 1fr); }
   .exam-question .question-meta { gap: 0 5px; }
   .exam-question .question-index { min-width: 30px; padding: 0 5px; }
@@ -326,5 +327,18 @@ summary::-webkit-details-marker { display: none; }
   .exam-question .options { margin-bottom: 12px; }
   .exam-question .option { min-height: 44px; font-size: 16px; }
   .exam-question .mastery-record { order: 1; flex-basis: 100%; }
+  .question-card:not(.exam-question) .reading-controls { flex-wrap: wrap; gap: 4px; }
+  .question-card:not(.exam-question) .reading-controls button { min-height: 44px; min-width: 44px; white-space: nowrap; }
+  .mobile-image-hint { display: block; margin: 0; color: var(--muted); font-size: 12px; text-align: center; }
+  .question-card .option input { inset: auto; width: 1px; height: 1px; }
+  .question-card .option :deep(.reading-math),
+  .question-card .question-stem :deep(.reading-math) {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 3px;
+    vertical-align: middle;
+  }
 }
 </style>

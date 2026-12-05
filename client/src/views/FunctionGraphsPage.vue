@@ -207,4 +207,8 @@ h1 em { color: var(--brand-600); font-style: normal; }
 @media (max-width: 720px) { .graph-grid, .graph-grid.detail-grid { grid-template-columns: 1fr; } }
 @media (max-width: 840px) { .integral-card .graph-body { grid-template-columns: 1fr; gap: 0; } }
 @media (max-width: 600px) { .graphs-hero { width: calc(100% - 36px); padding: 42px 0 34px; }.graphs-hero h1 { font-size: 39px; }.hero-copy p { font-size: 14px; }.hero-summary strong { font-size: 42px; }.graph-tools { position: relative; top: auto; padding: 14px 18px; }.atlas { width: calc(100% - 28px); padding: 44px 0 64px; }.graph-card { padding: 16px 12px; }.graph-card header { grid-template-columns: 28px 1fr; }.graph-card header strong { grid-column: 2; justify-self: start; }.graph-card dl { grid-template-columns: 1fr; }.atlas-heading h2 { font-size: 27px; } }
+@media (max-width: 600px) {
+  .category-tabs { flex-wrap: wrap; overflow: visible; }
+  .category-tabs button { min-height: 44px; }
+}
 </style>

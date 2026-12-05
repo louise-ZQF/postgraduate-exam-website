@@ -444,6 +444,9 @@ h1 { margin: 0; font-size: 26px; font-weight: 650; line-height: 1.4; letter-spac
 .exam-directory .directory-heading { scroll-margin-block-start: 68px; }
 
 @media (max-width: 600px) {
+  .practice-page:not(.exam-practice) .return-breakpoint.no-breakpoint,
+  .practice-page:not(.exam-practice) .resume-card:has(.resume-empty),
+  .practice-page:not(.exam-practice) .workspace-path { display: none; }
   .exam-practice .practice-layout { width: calc(100% - 24px); padding-top: 16px; }
   .exam-practice .year-questions { gap: 12px; }
   .practice-bar-inner { gap: 0; width: calc(100% - 14px); min-height: 54px; }
@@ -451,9 +454,16 @@ h1 { margin: 0; font-size: 26px; font-weight: 650; line-height: 1.4; letter-spac
   .practice-directory-toggle { gap: 4px; padding: 0 4px; }
   .practice-directory-toggle svg:first-child, .question-jump svg { display: none; }
   .practice-bar-actions, .question-navigation { gap: 0; }
-  .question-navigation { margin: 0 2px; }
-  .question-jump { min-width: 52px; padding: 0 5px; font-size: 12px; }
-}
-@media (max-width: 420px) {
-  .step-question { display: none; }
+  .question-navigation { margin: 0 auto 0 2px; }
+  .question-jump { min-width: 66px; padding: 0 5px; font-size: 12px; }
+  .practice-bar-inner:has(.question-navigation) {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    row-gap: 1px;
+    padding-block: 2px 4px;
+  }
+  .practice-bar-inner:has(.question-navigation) .practice-bar-actions {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
 }

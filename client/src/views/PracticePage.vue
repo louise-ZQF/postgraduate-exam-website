@@ -749,7 +749,7 @@ onBeforeUnmount(() => {
           <h2>试卷与复习目录</h2>
           <button type="button" class="practice-bar-icon" aria-label="关闭目录" title="关闭目录" autofocus @click="closeDirectory"><X aria-hidden="true" /></button>
         </div>
-        <button class="return-breakpoint" type="button" :disabled="!latestBreakpoint || resuming" @click="resumeLocation(latestBreakpoint?.location, true)">
+        <button class="return-breakpoint" :class="{ 'no-breakpoint': !latestBreakpoint && !breakpoints.length }" type="button" :disabled="!latestBreakpoint || resuming" @click="resumeLocation(latestBreakpoint?.location, true)">
           <Bookmark aria-hidden="true" />
           <span>
             <strong>返回断点</strong>

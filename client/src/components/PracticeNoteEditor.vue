@@ -9,7 +9,9 @@ import { colorNoteInsertion, formatNoteColor, noteColorAt, noteColorLineBreak, n
 
 const props = defineProps<{ modelValue: string; inputId: string; label: string; storageFailed: boolean }>()
 const emit = defineEmits<{ 'update:modelValue': [value: string]; blur: [] }>()
-const mode = ref('split')
+const mode = ref(window.matchMedia('(max-width: 600px)').matches
+  ? props.modelValue.trim() ? 'preview' : 'edit'
+  : 'split')
 const input = ref<HTMLTextAreaElement>()
 const root = ref<HTMLElement>()
 const feedback = ref('')
@@ -292,4 +294,17 @@ function blur(event: FocusEvent) {
 .color-swatch span { width: 14px; height: 14px; border-radius: 4px; background: var(--note-text-color, var(--ink)); }
 .editor-tools .color-swatch[aria-pressed="true"] { border-color: var(--line-strong); background: var(--paper); }
 @media (pointer: coarse) { .editor-tools .color-swatch { min-width: 42px; min-height: 44px; } }
+@media (max-width: 600px) {
+  .editor-topbar { flex-wrap: wrap; gap: 4px 8px; }
+  .editor-modes button, .copy-button, .editor-tools button { min-height: 44px; }
+  .editor-tools button, .editor-tools .color-swatch { min-width: 44px; }
+  .editor-colors { flex-wrap: wrap; margin-inline-start: 0; padding-inline-start: 0; border-inline-start: 0; }
+  .editor-panes { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .editor-panes.split .note-preview { order: 1; border-right: 0; border-top: 1px solid var(--line); }
+  .note-source textarea, .image-form input { font-size: 16px; }
+  .note-preview :deep(.math-markdown) { font-size: 16px; }
+  .image-form { flex-wrap: wrap; }
+  .image-form input { flex-basis: calc(100% - 72px); }
+  .image-form button { min-height: 44px; }
+}
 </style>
