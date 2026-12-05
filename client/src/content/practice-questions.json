@@ -6623,6 +6623,8 @@
   },
   {
     "id": "math2-2024-q11-original",
+    "challenge": "paper",
+    "challengeTopic": "curvature-circle",
     "year": 2024,
     "number": "11",
     "examNumber": "11",
@@ -12775,6 +12777,21 @@
     "answer": "**2 个。** 不可导点为 \\(x=0,1\\)。",
     "explanation": "令 \\(g(x)=x^2-5x+6=(x-2)(x-3)\\)，\\(h(x)=x^3-3x^2+2x=x(x-1)(x-2)\\)。由 \\(h(x)=0\\) 得到候选点 \\(x=0,1,2\\)。\n\n内部导数 \\(h'(x)=3x^2-6x+2\\) 在这三点的值分别为 \\(2,-1,2\\)，均非零。**外部函数在 \\(x=2\\) 处为零，这一点可导。** \\(g(0)=6,\\ g(1)=2\\)，所以 \\(x=0,1\\) 都不可导。",
     "searchText": "北京市 2010 竞赛 绝对值乘积 绝对值项 外部函数 内部导数 不可导点个数"
+  },
+  {
+    "id": "math2-challenge-curvature-circle-parabola",
+    "challenge": "standalone",
+    "challengeTopic": "curvature-circle",
+    "year": 2026,
+    "number": "1",
+    "kind": "exercise",
+    "source": "复盘例题 · 曲率圆",
+    "topic": "高等数学 / 一元函数微分 / 曲率圆与曲率半径",
+    "type": "solution",
+    "stem": "求曲线 \\(y=\\dfrac12x^2\\) 在点 \\(P(1,\\dfrac12)\\) 处的曲率圆。",
+    "answer": "\\[ \\boxed{(x+1)^2+\\left(y-\\frac52\\right)^2=8} \\]",
+    "explanation": "### 第一步，求曲率半径。\n\n\\[ y'=x,\\qquad y''=1 \\]\n\n在 \\(x=1\\) 处，\n\n\\[ R=\\frac{[1+(y')^2]^{3/2}}{|y''|}=2\\sqrt2 \\]\n\n### 第二步，求法线方程。\n\n切线斜率为 \\(1\\)，法线斜率为 \\(-1\\)，因此\n\n\\[ y-\\frac12=-(x-1) \\]\n\n### 第三步，求圆心。\n\n设圆心为 \\((a,b)\\)，因为圆心在法线上，且距离切点恰好为半径，所以\n\n\\[ \\begin{cases}\nb-\\dfrac12=-(a-1)\\\\[6pt]\n(a-1)^2+\\left(b-\\dfrac12\\right)^2=8\n\\end{cases} \\]\n\n代入得 \\(2(a-1)^2=8\\)，所以 \\(a=-1\\) 或 \\(a=3\\)。\n\n因为 \\(y''=1>0\\)，曲线向上弯曲，所以选择位于切点上方的圆心：\n\n\\[ C=\\left(-1,\\frac52\\right) \\]\n\n### 第四步，写出曲率圆方程。\n\n\\[ \\boxed{(x+1)^2+\\left(y-\\frac52\\right)^2=8} \\]",
+    "searchText": "曲率圆 曲率半径 法线 对x求导 圆心"
   },
   {
     "id": "math2-challenge-absolute-value-highest-derivative",
