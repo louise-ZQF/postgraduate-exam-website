@@ -3884,6 +3884,8 @@
   },
   {
     "id": "math2-2018-q20-original",
+    "challenge": "paper",
+    "challengeTopic": "related-rates",
     "year": 2018,
     "number": "20",
     "examNumber": "20",
