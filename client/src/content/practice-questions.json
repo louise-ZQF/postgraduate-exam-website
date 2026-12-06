@@ -12820,6 +12820,21 @@
     "searchText": "880 第四章 基础 解答第7题 二元函数 有界闭区域 圆盘 最大值 内部驻点 拉格朗日乘数法 边界条件极值"
   },
   {
+    "id": "math2-challenge-multivariable-direct-chain-rule-slot-notation",
+    "challenge": "standalone",
+    "challengeTopic": "multivariable-direct-chain-rule",
+    "year": 2000,
+    "number": "1",
+    "kind": "original",
+    "source": "2000 年试题 · 多元复合函数求偏导",
+    "topic": "高等数学 / 多元函数微分 / 多元复合函数直接求偏导（第一元与第二元偏导记号）",
+    "type": "fill",
+    "stem": "设 \\(z=f\\!\\left(xy,\\dfrac{x}{y}\\right)+g\\!\\left(\\dfrac{y}{x}\\right)\\)，其中 \\(f,g\\) 均可微，则 \\(\\dfrac{\\partial z}{\\partial x}=\\underline{\\qquad}\\)。",
+    "answer": "\\[\ny\\,f'_1\\!\\left(xy,\\frac{x}{y}\\right)+\\frac1y\\,f'_2\\!\\left(xy,\\frac{x}{y}\\right)-\\frac{y}{x^2}g'\\!\\left(\\frac{y}{x}\\right).\n\\]",
+    "explanation": "**做这道题时，先写 \\(f'_1、f'_2\\)。** \\(f\\) 的括号里，第一项是 \\(xy\\)，第二项是 \\(\\frac{x}{y}\\)。两个偏导都在 \\(\\left(xy,\\frac{x}{y}\\right)\\) 处取值。\n\n对 \\(x\\) 求偏导时，把 \\(y\\) 当常数。从左到右求这三个式子的导数：\n\\[\n(xy)_x=y,\\qquad \\left(\\frac{x}{y}\\right)_x=\\frac1y,\\qquad \\left(\\frac{y}{x}\\right)_x=-\\frac{y}{x^2}.\n\\]\n把它们分别乘到 \\(f'_1、f'_2、g'\\) 上再相加，就得到答案。",
+    "searchText": "多元复合函数 直接求偏导 链式求导 f1 f2 第一元偏导 第二元偏导 参数位置 固定 y"
+  },
+  {
     "id": "math2-challenge-reciprocal-substitution-argument-order",
     "challenge": "standalone",
     "challengeTopic": "multivariable-substitution-argument-order",
