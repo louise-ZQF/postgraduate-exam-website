@@ -12805,6 +12805,21 @@
     "searchText": "有界闭区域 最值 二元函数 最大值 最小值 内部驻点 半圆弧 底部线段 边界消元"
   },
   {
+    "id": "math2-challenge-multivariable-closed-region-extrema-lagrange",
+    "challenge": "standalone",
+    "challengeTopic": "multivariable-closed-region-extrema",
+    "year": 2026,
+    "number": "2",
+    "kind": "original",
+    "source": "0.88k·第四章·基础·解答第7题",
+    "topic": "高等数学 / 多元微分应用 / 二元函数在有界闭区域上的最大值（边界用拉格朗日乘数法）",
+    "type": "solution",
+    "stem": "求函数 \\(z=x^3-3x^2-3y^2\\) 在闭区域 \\(D:x^2+y^2\\leq16\\) 上的最大值。",
+    "answer": "在 \\((4,0)\\) 处取得最大值 \\(\\boxed{16}\\)。",
+    "explanation": "### 第一步：求区域内部的驻点\n\n已知\n\n\\[ z=x^3-3x^2-3y^2 \\]\n\n令一阶偏导数为 0：\n\n\\[ \\begin{cases} \\dfrac{\\partial z}{\\partial x}=3x^2-6x=0\\\\[6pt] \\dfrac{\\partial z}{\\partial y}=-6y=0 \\end{cases} \\]\n\n即\n\n\\[ \\begin{cases} 3x(x-2)=0\\\\ y=0 \\end{cases} \\]\n\n解得两个内部驻点：\n\n\\[ (0,0),\\quad(2,0). \\]\n\n分别代入原函数：\n\n\\[ z(0,0)=0 \\]\n\n\\[ z(2,0)=2^3-3\\times2^2=8-12=-4. \\]\n\n### 第二步：求区域边界上的条件极值\n\n边界条件为\n\n\\[ x^2+y^2-16=0. \\]\n\n构造拉格朗日函数：\n\n\\[ F(x,y,\\lambda)=x^3-3x^2-3y^2+\\lambda(x^2+y^2-16). \\]\n\n分别对 \\(x,y,\\lambda\\) 求偏导数，并令其等于 0：\n\n\\[ \\begin{cases}\n\\dfrac{\\partial F}{\\partial x}=3x^2-6x+2\\lambda x=0\\\\[6pt]\n\\dfrac{\\partial F}{\\partial y}=-6y+2\\lambda y=0\\\\[6pt]\n\\dfrac{\\partial F}{\\partial\\lambda}=x^2+y^2-16=0\n\\end{cases} \\]\n\n提取公因式：\n\n\\[ \\begin{cases} x(3x-6+2\\lambda)=0\\\\ 2y(\\lambda-3)=0\\\\ x^2+y^2=16 \\end{cases} \\]\n\n由第二个方程可知：\n\n\\[ y=0\\quad\\text{或}\\quad\\lambda=3. \\]\n\n下面分情况讨论。\n\n**（1）当 \\(y=0\\) 时**\n\n代入第三个方程：\n\n\\[ x^2=16 \\]\n\n解得\n\n\\[ x=\\pm4. \\]\n\n得到两个边界候选点：\n\n\\[ (4,0),\\quad(-4,0). \\]\n\n代入原函数：\n\n\\[ \\begin{aligned} z(4,0)&=4^3-3\\times4^2\\\\ &=64-48\\\\ &=16. \\end{aligned} \\]\n\n\\[ \\begin{aligned} z(-4,0)&=(-4)^3-3\\times(-4)^2\\\\ &=-64-48\\\\ &=-112. \\end{aligned} \\]\n\n**（2）当 \\(\\lambda=3\\) 时**\n\n代入第一个方程：\n\n\\[ x(3x-6+6)=0 \\]\n\n即\n\n\\[ 3x^2=0 \\]\n\n解得\n\n\\[ x=0. \\]\n\n代入第三个方程：\n\n\\[ y^2=16\\Rightarrow y=\\pm4. \\]\n\n得到两个边界候选点：\n\n\\[ (0,4),\\quad(0,-4). \\]\n\n代入原函数：\n\n\\[ z(0,4)=0-0-3\\times4^2=-48 \\]\n\n\\[ z(0,-4)=0-0-3\\times(-4)^2=-48. \\]\n\n### 第三步：比较所有函数值\n\n| 类型 | 候选点 | 函数值 |\n| --- | --- | --- |\n| 内部 | \\((0,0)\\) | \\(0\\) |\n| 内部 | \\((2,0)\\) | \\(-4\\) |\n| 边界 | \\((4,0)\\) | \\(16\\) |\n| 边界 | \\((-4,0)\\) | \\(-112\\) |\n| 边界 | \\((0,4)\\) | \\(-48\\) |\n| 边界 | \\((0,-4)\\) | \\(-48\\) |\n\n因为\n\n\\[ 16>0>-4>-48>-112 \\]\n\n所以函数在 \\((4,0)\\) 处取得最大值：\n\n\\[ \\boxed{z_{\\max}=16} \\]\n\n考场固定思路：内部令偏导数为零，边界构造拉格朗日函数，解方程组，最后统一比较函数值。",
+    "searchText": "880 第四章 基础 解答第7题 二元函数 有界闭区域 圆盘 最大值 内部驻点 拉格朗日乘数法 边界条件极值"
+  },
+  {
     "id": "math2-challenge-multivariable-extrema-degenerate",
     "challenge": "standalone",
     "challengeTopic": "multivariable-extrema-degenerate",
