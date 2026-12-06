@@ -180,6 +180,15 @@ const { interaction: trackQuestionInteraction, schedule: scheduleLocationSave, f
 })
 const retainedCount = computed(() => questions.filter(q => !progress.value[q.id]?.deletedAt).length)
 const visibleQuestions = computed(() => questions.filter(q => !progress.value[q.id]?.removed && !progress.value[q.id]?.deletedAt))
+const challengeSections = computed(() => groupPracticeChallenges(visibleQuestions.value.filter(q => q.challenge), challengeTopics))
+const activeChallengeSection = computed(() => {
+  if (mode.value !== 'challenge') return undefined
+  const linked = linkedQuestion.value
+  return (linked?.challenge ? challengeSections.value.find(section => section.questions.includes(linked)) : undefined)
+    ?? challengeSections.value.find(section => section.id === route.query.topic)
+    ?? challengeSections.value[0]
+})
+const activeChallengeTopic = computed(() => activeChallengeSection.value?.id)
 const removedCount = computed(() => questions.filter(q => progress.value[q.id]?.removed && !progress.value[q.id]?.deletedAt).length)
 const pendingCount = computed(() => visibleQuestions.value.filter(q => isPending(progress.value[q.id])).length)
 const notedCount = computed(() => visibleQuestions.value.filter(q => hasNote(progress.value[q.id])).length)
@@ -191,7 +200,7 @@ const selectedMockPaper = computed(() => catalog.papers.some(paper => paper.id =
 const workspaceSubtitle = computed(() => mode.value === 'removed' ? '移除满 5 小时后自动清理，到期前可恢复。' : mode.value === 'all' ? isBook ? `2027 版 · ${selectedChapter.value?.types.length ?? 0} 个题型` : selectedMockPaper.value ? '模拟试卷与配套练习' : '数学二真题与配套练习' : `${isBook ? '李林 880' : '试卷题库'} · ${selectedYear.value ? papers.value.find(paper => paper.id === selectedPaper.value)?.title ?? '' : '全部' + (isBook ? '章节' : '试卷')}`)
 const masteredCount = computed(() => visibleQuestions.value.filter(q => progress.value[q.id]?.mastery === 'mastered').length)
 function isCurrentScope(q: (typeof questions)[number]) {
-  if (mode.value === 'challenge') return Boolean(q.challenge)
+  if (mode.value === 'challenge') return activeChallengeSection.value?.questions.includes(q) ?? false
   return mode.value === 'review' || demoMode.value || (['notes', 'removed'].includes(mode.value) && !selectedYear.value) || (q.challenge !== 'standalone' && paperKey(q) === selectedPaper.value)
 }
 function matchesQuestion(q: (typeof questions)[number], view = mode.value) {
@@ -256,9 +265,11 @@ const yearGroups = computed(() => [...new Set(queue.value.map(questionGroupKey))
 }))
 type PracticeSection = { id: string; title: string; questions: PracticeQuestion[]; guide?: string; guideTitle?: string }
 type PracticeGroup = { id: string; title: string; label: string; questions: PracticeQuestion[]; sections: PracticeSection[] }
-const challengeSections = computed(() => groupPracticeChallenges(queue.value, challengeTopics))
 const displayGroups = computed<PracticeGroup[]>(() => {
-  if (mode.value === 'challenge') return [{ id: 'challenge', title: challengeTitle, label: '', questions: queue.value, sections: challengeSections.value }]
+  if (mode.value === 'challenge') {
+    const section = activeChallengeSection.value
+    return section ? [{ id: 'challenge', title: challengeTitle, label: '', questions: queue.value, sections: [{ ...section, questions: queue.value }] }] : []
+  }
   if (viewingMistakes.value || goodQuestionView.value) return groupMistakesByChapter(queue.value, ll880Chapters).map(group => ({
     ...group, sections: [{ id: group.id, title: '', questions: group.questions }],
   }))
@@ -267,10 +278,6 @@ const displayGroups = computed<PracticeGroup[]>(() => {
 const readingOrder = computed(() => displayGroups.value.flatMap(group => group.sections.flatMap(section => section.questions)))
 const readingNumbers = computed(() => new Map(readingOrder.value.map((question, index) => [question.id, index + 1])))
 const readingIndex = ref(0)
-const activeChallengeTopic = computed(() => {
-  const question = readingOrder.value[readingIndex.value]
-  return challengeSections.value.find(section => section.questions.includes(question))?.id
-})
 const narrowedPractice = computed(() => Boolean(normalizedKeyword.value) || statusFilter.value !== defaultStatus())
 let readingFrame = 0
 let readingCards: HTMLElement[] = []
@@ -381,7 +388,7 @@ function showHiddenMastered() {
 restoreAutoHides()
 watch(statusFilter, value => { if (!resuming.value && (value === 'all' || value === 'mastered')) revealHidden() }, { flush: 'sync' })
 watch([mode, goodQuestionView], () => { statusFilter.value = defaultStatus() })
-watch([mode, selectedYear, selectedPaper, demoMode], () => {
+watch([mode, selectedYear, selectedPaper, demoMode, activeChallengeTopic], () => {
   if (!resuming.value) revealedBreakpointId.value = ''
   restartQueue()
 }, { immediate: true })
@@ -400,8 +407,8 @@ async function jumpToRoute() {
   await nextTick()
   const requested = String(route.query.question ?? '')
   const questionElement = queueIds.value.includes(requested) ? document.getElementById(requested) : null
-  const topic = mode.value === 'challenge' && challengeSections.value.find(section => section.id === route.query.topic)
-  const topicElement = topic ? document.getElementById('practice-challenge-topic-' + topic.id) : null
+  const topicElement = activeChallengeTopic.value && (route.query.topic || requested)
+    ? document.getElementById('practice-challenge-topic-' + activeChallengeTopic.value) : null
   const destination = questionElement ?? topicElement
   const yearElement = document.getElementById('practice-main')
   if (!isBook && !destination) {
@@ -617,9 +624,11 @@ async function resumeLocation(saved: PracticeLocation | undefined, exact = false
     closeDirectory()
     if (practiceTools.value) practiceTools.value.open = false
     const view = savedLocationView(saved, original)
+    const topic = view === 'challenge' ? challengeSections.value.find(section => section.questions.includes(original))?.id : undefined
     const showPaper = view !== 'challenge' && original.challenge !== 'standalone'
     await router.push({ name: routeName, query: {
       ...(view !== 'all' ? { view } : {}),
+      ...(topic ? { topic } : {}),
       ...(showPaper && saved.year ? { year: saved.year } : {}),
       ...(showPaper && saved.paper && saved.paper !== saved.year ? { paper: saved.paper } : {}),
     } })
@@ -641,7 +650,7 @@ async function resumeLocation(saved: PracticeLocation | undefined, exact = false
     if (!target) {
       const removed = progress.value[original.id]?.removed
       const query = original.challenge === 'standalone'
-        ? { view: removed ? 'removed' : 'challenge' }
+        ? { view: removed ? 'removed' : 'challenge', ...(!removed && topic ? { topic } : {}) }
         : { year: String(original.year), ...(original.paperId ? { paper: original.paperId } : {}), ...(removed ? { view: 'removed' } : {}) }
       await router.replace({ name: routeName, query })
       await nextTick()
@@ -825,7 +834,7 @@ onBeforeUnmount(() => {
         </section>
         <p v-if="!isBook && mode === 'removed' && queue.length" class="removal-hint">{{ workspaceSubtitle }}</p>
         <PracticeToolbar v-show="isBook || filtersOpen" id="practice-filters" v-model:status="statusFilter" v-model:keyword="keyword" :count="queue.length" :marked="markedInQueue" :hidden="viewingMistakes || goodQuestionView ? 0 : hiddenInScope" :removed="mode === 'removed'" :notes="mode === 'notes'" :mistake-book="viewingMistakes" :good-questions="goodQuestionView" @reveal="showHiddenMastered" />
-        <div v-if="queue.length" class="question-list" :class="{ 'challenge-question-list': mode === 'challenge' }">
+        <div v-if="queue.length || activeChallengeSection" class="question-list" :class="{ 'challenge-question-list': mode === 'challenge' }">
           <nav v-if="mode === 'challenge'" class="challenge-directory" aria-labelledby="challenge-directory-title">
             <h2 id="challenge-directory-title">知识点目录</h2>
             <div class="challenge-directory-links">
@@ -843,10 +852,11 @@ onBeforeUnmount(() => {
                 <h4>{{ section.guideTitle ?? '题型提示' }}</h4>
                 <MathMarkdown :source="section.guide" compact />
               </div>
+              <p v-if="!section.questions.length" class="empty-state">本考点暂无符合筛选条件的题目。</p>
               <div class="year-questions"><PracticeQuestionCard v-for="(question, index) in section.questions" :key="`${round}-${question.id}`" :question="question" :index="(mode === 'challenge' ? readingNumbers.get(question.id) : undefined) ?? index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="mode !== 'challenge' && !viewingMistakes && Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :show-note="mode === 'notes' || mode === 'removed'" :always-show-content="mode === 'challenge'" :manageable="!demoMode" :mistake-book="viewingMistakes" :exam-layout="!isBook" :removed="mode === 'removed'" @remove-mistake="removeMistake" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div>
             </section>
           </section>
-          <footer class="paper-end"><strong>{{ mode === 'review' ? viewingFavorites ? `${favoriteTitle} · 本页结束` : '错题库 · 本页结束' : mode === 'removed' ? '已移除题目 · 本页结束' : mode === 'notes' ? '笔记汇总 · 本页结束' : mode === 'challenge' ? '难点攻克 · 本页结束' : `${paperScope} · ${isBook ? '本章' : '本卷'}结束` }}</strong></footer>
+          <footer class="paper-end"><strong>{{ mode === 'review' ? viewingFavorites ? `${favoriteTitle} · 本页结束` : '错题库 · 本页结束' : mode === 'removed' ? '已移除题目 · 本页结束' : mode === 'notes' ? '笔记汇总 · 本页结束' : mode === 'challenge' ? `${activeChallengeSection?.title} · 本考点结束` : `${paperScope} · ${isBook ? '本章' : '本卷'}结束` }}</strong></footer>
         </div>
         <section v-else class="empty-state"><PracticeIcon :name="mode === 'review' ? 'check' : 'book'" /><h2>{{ mode === 'removed' ? '暂无符合条件的已移除题目' : mode === 'notes' ? '暂无符合条件的笔记题目' : mode === 'review' ? viewingFavorites ? '暂无符合条件的收藏题' : '没有符合条件的错题' : mode === 'challenge' ? '暂无符合条件的难点攻克题目' : questions.length ? '没有符合筛选条件的题目' : '准备好收集你的第一道错题' }}</h2><p>{{ mode === 'removed' ? '移除的题目保留 5 小时，到期前可恢复；清理后不再显示。' : mode === 'notes' ? '在题目下方写下笔记后，会自动收集到这里；也可以调整目录、状态或搜索条件。' : mode === 'review' ? viewingFavorites ? favoriteCount ? '试试切换收藏原因或清空搜索关键词。' : isBook ? '在题目下方直接点选收藏原因。' : '在试卷题目下方点击「收藏好题」，就能在这里找到。' : '标记任一错因或答错选择题后，题目会收录到错题里。' : mode === 'challenge' ? '可以调整做题状态或清空搜索关键词。' : questions.length ? '试试其他目录、状态，或清空搜索关键词。' : '上传题目时附上年份，我会把题干、答案和解析一起录入。' }}</p><button v-if="mode !== 'all'" class="primary-button" @click="selectView('all')">{{ isBook ? '返回 880 章节' : goodQuestionView || mode === 'challenge' ? '返回试卷练习' : '返回错题本' }}</button></section>
         <p v-if="notice" class="notice" role="status" aria-live="polite">{{ notice }}<button v-if="undoRemovalId && notice.startsWith('已移除')" @click="restoreQuestion(undoRemovalId)">撤销</button></p>

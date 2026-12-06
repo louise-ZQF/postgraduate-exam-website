@@ -263,6 +263,7 @@ h1 { margin: 0; font-size: 26px; font-weight: 650; line-height: 1.4; letter-spac
 .challenge-directory-links small { flex-shrink: 0; color: var(--ink-soft); }
 .challenge-topic .type-heading { color: var(--ink); font-size: 17px; scroll-margin-block-start: 82px; }
 .challenge-topic .type-heading small { color: var(--ink-soft); font-size: 13px; }
+.exam-practice .challenge-topic .year-questions { gap: 28px; }
 .challenge-directory-links a:focus-visible,
 .challenge-topic .type-heading:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .challenge-guide { margin: 0 0 16px; border: 1px solid var(--line); border-radius: 12px; }
@@ -449,6 +450,7 @@ h1 { margin: 0; font-size: 26px; font-weight: 650; line-height: 1.4; letter-spac
   .practice-page:not(.exam-practice) .workspace-path { display: none; }
   .exam-practice .practice-layout { width: calc(100% - 24px); padding-top: 16px; }
   .exam-practice .year-questions { gap: 12px; }
+  .exam-practice .challenge-topic .year-questions { gap: 20px; }
   .practice-bar-inner { gap: 0; width: calc(100% - 14px); min-height: 54px; }
   .practice-back { margin: 0; }
   .practice-directory-toggle { gap: 4px; padding: 0 4px; }
