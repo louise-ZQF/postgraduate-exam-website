@@ -37,7 +37,7 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 563)
+assert.equal(examsCatalog.questions.length, 566)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 20)
 assert.equal(bookCatalog.papers.length, 12)
@@ -59,6 +59,9 @@ assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math2-challenge-derivative-definition-criteria',
   'math2-challenge-diagonal-congruence-permutation',
   'math2-challenge-multivariable-extrema-degenerate',
+  'math2-challenge-multivariable-extrema-degenerate-maximum',
+  'math2-challenge-multivariable-extrema-degenerate-minimum',
+  'math2-challenge-multivariable-extrema-degenerate-no-extremum',
   'math2-challenge-mvt-intermediate-point-4', 'math2-challenge-mvt-intermediate-point-5', 'math2-challenge-mvt-intermediate-point-6',
   'math2-challenge-positive-definite-leading-minors-1997',
   'math2-challenge-radical-infinitesimal-mvt',
@@ -76,7 +79,7 @@ assert.deepEqual(challengeGroups.map(group => [group.id, group.questions.length]
   ['absolute-value-product-differentiability', 4], ['infinitesimal-order-differentiability', 2],
   ['piecewise-one-sided-derivatives', 1], ['piecewise-composite-derivative', 1],
   ['higher-derivatives', 6], ['curvature-circle', 2], ['related-rates', 1],
-  ['multivariable-extrema-degenerate', 1], ['multivariable-partials-differentiability', 1],
+  ['multivariable-extrema-degenerate', 4], ['multivariable-partials-differentiability', 1],
   ['vector-dependence', 4], ['linear-systems', 1], ['quadratic-forms', 4],
 ])
 assert.deepEqual(challengeGroups.find(group => group.id === 'higher-derivatives').questions.map(q => q.id), [
