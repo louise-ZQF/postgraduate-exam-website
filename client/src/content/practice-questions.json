@@ -12820,6 +12820,55 @@
     "searchText": "880 第四章 基础 解答第7题 二元函数 有界闭区域 圆盘 最大值 内部驻点 拉格朗日乘数法 边界条件极值"
   },
   {
+    "id": "math2-challenge-partial-change-of-variables",
+    "challenge": "standalone",
+    "challengeTopic": "multivariable-chain-rule-partial-recovery",
+    "year": 2026,
+    "number": "1",
+    "kind": "original",
+    "source": "1k·26版·第十三章·基础·第8题",
+    "topic": "高等数学 / 多元函数微分 / 复合等式反求原函数第一元偏导（链式消元与变量还原）",
+    "type": "solution",
+    "stem": "设\n\\[ f\\!\\left(x+y,\\frac xy\\right)=x^2-xy+y^2, \\]\n求 \\(f'_x(x,y)\\)。",
+    "answer": "在上述变量替换有效的范围内，\\(\\boxed{f'_x(x,y)=\\dfrac{2x(y^2-y+1)}{(1+y)^2}}\\)。",
+    "explanation": "### 错点一：题目写 \\(f'_x\\)，为什么可以先求 \\(f_u\\)？\n\n**先看 \\(f\\) 的第一个自变量。** 题目问 \\(f'_x(x,y)\\)，就是求 \\(f\\) 对第一槽的偏导，第二槽保持固定。把两个槽叫作 \\(f(u,v)\\) 后，同一个偏导就叫 \\(f_u(u,v)\\)。\n\n为避免同名，下面把已知等式外面的两个独立变量暂时改叫 \\(s,t\\)。等式两边对 \\(s\\) 求导，得到的是**复合函数**对 \\(s\\) 的偏导，其中第一槽 \\(s+t\\) 和第二槽 \\(s/t\\) 都会随 \\(s\\) 变化。要求的 \\(f_u\\) 可以从这些方程里消元求出。\n\n### 第一步，写出变量关系\n\n\\[ \\begin{cases}u=s+t\\\\v=\\dfrac st\\end{cases},\\qquad f(u,v)=s^2-st+t^2. \\]\n\n### 第二步，对两个独立变量分别求偏导，再联立\n\n对 \\(s\\) 求偏导时固定 \\(t\\)，对 \\(t\\) 求偏导时固定 \\(s\\)。下列 \\(f_u,f_v\\) 都在复合等式对应的同一点 \\((u,v)\\) 取值：\n\n\\[\n\\begin{cases}\nf_u\\cdot1+f_v\\cdot\\dfrac1t=2s-t\\\\[8pt]\nf_u\\cdot1+f_v\\cdot\\left(-\\dfrac{s}{t^2}\\right)=2t-s\n\\end{cases}\n\\]\n\n第一个方程乘 \\(s\\)，第二个方程乘 \\(t\\)，相加消去 \\(f_v\\)：\n\n\\[\n(s+t)f_u=2s^2-st+2t^2-st,\\qquad\nf_u=\\frac{2(s^2-st+t^2)}{s+t}.\n\\]\n\n### 第三步，还原变量\n\n**到上一步时，已经求出了第一槽的偏导，但右边还是旧变量 \\(s,t\\)。** 先用 \\(u,v\\) 把旧变量换掉：\n\n\\[\ns=\\frac{uv}{1+v},\\qquad t=\\frac{u}{1+v}.\n\\]\n\n代入：\n\n\\[\n\\begin{aligned}\nf_u(u,v)\n&=\\frac2u\\cdot\\frac{u^2v^2-u^2v+u^2}{(1+v)^2}\\\\\n&=\\frac{2u(v^2-v+1)}{(1+v)^2}.\n\\end{aligned}\n\\]\n\n最后按题目的命名把 \\((u,v)\\) 写成 \\((x,y)\\)，就得到\n\n\\[\n\\boxed{f'_x(x,y)=\\frac{2x(y^2-y+1)}{(1+y)^2}}.\n\\]\n\n以上计算在换元可逆的范围内进行，原参数满足 \\(t\\ne0,\\ s+t\\ne0\\)。最后一步只是把第一、第二槽的名字改回题目所用的字母。\n\n### 什么时候可以直接求偏导？\n\n本题也可以先把 \\(s,t\\) 的反解代进右侧，直接得到\n\\[\nf(u,v)=u^2\\frac{v^2-v+1}{(1+v)^2}.\n\\]\n这时 \\(u,v\\) 已是 \\(f\\) 自己的两个自变量，固定 \\(v\\) 对 \\(u\\) 求偏导即可。若从原来的复合等式两边求导，就用前面的链式求导与联立消元。",
+    "searchText": "1k 第十三章 基础 第8题 第一槽 第一元 f_x f_u 换元 变量还原 链式求导 联立消元"
+  },
+  {
+    "id": "math2-2021-q6-differential-from-two-curves",
+    "challenge": "standalone",
+    "challengeTopic": "multivariable-chain-rule-partial-recovery",
+    "year": 2021,
+    "number": "6",
+    "kind": "original",
+    "source": "2021年数学二真题 · 第6题",
+    "topic": "高等数学 / 多元函数微分 / 由两条参数曲线反求同一点的偏导与全微分",
+    "type": "choice",
+    "stem": "设函数 \\(f(x,y)\\) 可微，且\n\\[ f(x+1,e^x)=x(x+1)^2, \\]\n\\[ f(x,x^2)=2x^2\\ln x, \\]\n则 \\(df(1,1)=\\)（　）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "\\(dx+dy\\)"
+      },
+      {
+        "key": "B",
+        "text": "\\(dx-dy\\)"
+      },
+      {
+        "key": "C",
+        "text": "\\(dy\\)"
+      },
+      {
+        "key": "D",
+        "text": "\\(-dy\\)"
+      }
+    ],
+    "correctOption": "C",
+    "answer": "**C。** \\(df(1,1)=dy\\)。",
+    "explanation": "### 错点二：什么时候用链式求导，什么时候用我这个方法？\n\n**你写的链式求导再联立消元，本题照样能用。** 第一题的同一个等式有两个独立变量。本题有两个等式，却每条都只含一个独立变量。每条等式都要用链式法则求一次普通导数，两条分别给一个方程。\n\n把 \\(f\\) 的两个槽叫 \\(u,v\\)。第一条曲线的参数记 \\(t\\)，第二条曲线的参数记 \\(s\\)。**先算每条曲线在什么参数值到达 \\((1,1)\\)，再把两个方程联立。** 第一条取 \\(t=0\\)，第二条取 \\(s=1\\)。参数值可以不同，联立时 \\(f_u,f_v\\) 的取值点必须相同。\n\n### 第一步，沿第一条曲线求导\n\n\\[\nf(t+1,e^t)=t(t+1)^2.\n\\]\n\n对 \\(t\\) 求导：\n\n\\[\nf_u(t+1,e^t)\\cdot1+f_v(t+1,e^t)\\cdot e^t\n=(t+1)^2+2t(t+1).\n\\]\n\n令 \\(t=0\\)，得到\n\n\\[\nf_u(1,1)+f_v(1,1)=1.\n\\]\n\n### 第二步，沿第二条曲线求导\n\n\\[\nf(s,s^2)=2s^2\\ln s.\n\\]\n\n对 \\(s\\) 求导：\n\n\\[\nf_u(s,s^2)\\cdot1+f_v(s,s^2)\\cdot2s=4s\\ln s+2s.\n\\]\n\n令 \\(s=1\\)，得到\n\n\\[\nf_u(1,1)+2f_v(1,1)=2.\n\\]\n\n### 第三步，联立求偏导，写全微分\n\n联立解得\n\n\\[\nf_u(1,1)=0,\\qquad f_v(1,1)=1.\n\\]\n\n按题目把 \\(f\\) 的两槽记作 \\(x,y\\)，于是\n\n\\[\ndf(1,1)=f_u(1,1)\\,dx+f_v(1,1)\\,dy=\\boxed{dy}.\n\\]\n\n**考场第一笔**：看到 \\(f(\\text{参数表达式},\\text{参数表达式})\\)，先给参数另起字母。两个槽都随它变，就分别乘各槽对参数的导数再相加。每条曲线固定了两个槽之间的关系，所以一条曲线只能给一个方程。这道题沿两条曲线分别求导后再联立。",
+    "searchText": "2021 数学二 第6题 全微分 两条参数曲线 相同取值点 链式求导 联立消元"
+  },
+  {
     "id": "math2-challenge-multivariable-closed-region-extrema-triangle",
     "challenge": "standalone",
     "challengeTopic": "multivariable-closed-region-extrema",
