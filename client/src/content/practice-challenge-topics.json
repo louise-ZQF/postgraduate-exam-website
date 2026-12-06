@@ -82,6 +82,10 @@
     "guide": "沿坐标轴检查偏导数时，只在指定轴上取点。检查二元偏导函数在原点连续时，还要考虑整个邻域里的点，并先确认偏导函数在邻域内有定义。"
   },
   {
+    "id": "multivariable-substitution-argument-order",
+    "title": "二元函数换元 · 反求表达式与偏导数"
+  },
+  {
     "id": "vector-dependence",
     "title": "向量组的线性相关性与等价"
   },

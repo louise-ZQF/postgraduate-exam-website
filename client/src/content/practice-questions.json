@@ -12820,6 +12820,55 @@
     "searchText": "880 第四章 基础 解答第7题 二元函数 有界闭区域 圆盘 最大值 内部驻点 拉格朗日乘数法 边界条件极值"
   },
   {
+    "id": "math2-challenge-reciprocal-substitution-argument-order",
+    "challenge": "standalone",
+    "challengeTopic": "multivariable-substitution-argument-order",
+    "year": 2026,
+    "number": "1",
+    "kind": "exercise",
+    "source": "复盘例题 · 反解变量与按位置改名",
+    "topic": "高等数学 / 多元函数微分 / 由复合关系反求二元函数表达式（反解与参数位置）",
+    "type": "choice",
+    "stem": "已知 \\(f\\!\\left(\\dfrac1y,\\dfrac1x\\right)=\\dfrac{xy-x^2}{x-2y}\\)，则 \\(f(x,y)=\\)（　）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "\\(\\dfrac{x-y}{xy-2x^2}\\)"
+      },
+      {
+        "key": "B",
+        "text": "\\(\\dfrac{x-y}{xy-2y^2}\\)"
+      },
+      {
+        "key": "C",
+        "text": "\\(\\dfrac{y-x}{xy-2x^2}\\)"
+      },
+      {
+        "key": "D",
+        "text": "\\(\\dfrac{y-x}{xy-2y^2}\\)"
+      }
+    ],
+    "correctOption": "D",
+    "answer": "**D。** \\(\\displaystyle f(x,y)=\\frac{y-x}{xy-2y^2}\\)。",
+    "explanation": "### 你的错点在哪一步？\n\n你前面的换元和化简都对。你说「按原来的对应关系」，在**反解旧变量、代回原式**这一步完全对。最后要做的是给函数的两个自变量改名，这时要看它们在括号里的位置。\n\n### 第一步，反解旧变量，再代回原式\n\n令\n\\[\na=\\frac1y,\\qquad b=\\frac1x.\n\\]\n按这两个等式反解，得到旧的 \\(x=\\frac1b,\\ y=\\frac1a\\)。代进原来的右边：\n\\[\n\\begin{aligned}\nf(a,b)&=\\frac{\\dfrac1{ab}-\\dfrac1{b^2}}{\\dfrac1b-\\dfrac2a}\\\\[8pt]\n&=\\frac{1-\\dfrac ab}{a-2b}\\\\[8pt]\n&=\\frac{b-a}{ab-2b^2}.\n\\end{aligned}\n\\]\n\n### 第二步，看括号里的位置，把名字改回去\n\n到这里就停一下。手里的式子已经是 \\(f(a,b)\\) 的表达式，**\\(a\\) 在第一项，\\(b\\) 在第二项**。题目要写 \\(f(x,y)\\)，就把第一项叫 \\(x\\)，第二项叫 \\(y\\)。因此\n\\[\na\\longrightarrow x,\\qquad b\\longrightarrow y,\\qquad b-a\\longrightarrow y-x.\n\\]\n所以\n\\[\n\\boxed{f(x,y)=\\frac{y-x}{xy-2y^2}}.\n\\]\n\n你在截图里选的 B，分母和 D 一样，分子写成了 \\(x-y\\)。下次先把分子里的 \\(b\\)、\\(a\\) 各自对应到第二项、第一项，再照它们原来的减法顺序写。\n\n**反解看等式，改名看位置。** 比如 \\(f(a,b)=a-b\\)，写成 \\(f(x,y)\\) 就是 \\(x-y\\)。",
+    "searchText": "反求二元函数表达式 倒数换元 逆代 反解 原变量 参数位置 顺序 分子符号 按位置改名"
+  },
+  {
+    "id": "math2-challenge-substitution-recover-first-partial",
+    "challenge": "standalone",
+    "challengeTopic": "multivariable-substitution-argument-order",
+    "year": 2026,
+    "number": "2",
+    "kind": "original",
+    "source": "1k·26版·第十三章·基础·第8题",
+    "topic": "高等数学 / 多元函数微分 / 复合等式反求原函数偏导（链式求导、联立消元、变量还原）",
+    "type": "solution",
+    "stem": "设 \\(f\\!\\left(x+y,\\dfrac xy\\right)=x^2-xy+y^2\\)，求 \\(f'_x(x,y)\\)。",
+    "answer": "在上述换元有效的范围内，\\(\\displaystyle\\boxed{f'_x(x,y)=\\frac{2x(y^2-y+1)}{(1+y)^2}}\\)。",
+    "explanation": "### 为什么先求 \\(f_u\\)？\n\n题目写 \\(f'_x(x,y)\\)，问的是 **\\(f\\) 对第一个自变量的偏导**。现在把 \\(f\\) 的两个自变量暂时叫 \\(u,v\\)，第一项叫 \\(u\\)，所以中间一直求 \\(f_u\\)。原等式外面的 \\(x\\) 同时影响 \\(u\\) 和 \\(v\\)，对它求导时，要把这两条路分开。\n\n### 第一步，写清楚两个中间变量\n\n\\[\n\\begin{cases}u=x+y\\\\v=\\dfrac xy\\end{cases}\n\\qquad f(u,v)=x^2-xy+y^2.\n\\]\n\n### 第二步，两边分别求导，列两条式子\n\n对外面的 \\(x\\) 求偏导时，固定 \\(y\\)：\n\\[\nf_u u_x+f_v v_x\n=f_u+\\frac1y f_v=2x-y.\n\\]\n\n对外面的 \\(y\\) 求偏导时，固定 \\(x\\)：\n\\[\nf_u u_y+f_v v_y\n=f_u-\\frac{x}{y^2}f_v=2y-x.\n\\]\n\n**你这里要盯住三件事。** 两条路分别写 \\(f_u,f_v\\)。等号右边也要跟着求导。第一条式子里还有两个未知偏导，再列第二条才能接着消元。\n\n### 第三步，联立消掉 \\(f_v\\)\n\n第一式乘 \\(x\\)，第二式乘 \\(y\\)：\n\\[\n\\begin{aligned}\nxf_u+\\frac xy f_v&=2x^2-xy,\\\\\nyf_u-\\frac xy f_v&=2y^2-xy.\n\\end{aligned}\n\\]\n相加得到\n\\[\n(x+y)f_u=2x^2-2xy+2y^2,\n\\qquad\nf_u\\!\\left(x+y,\\frac xy\\right)=\\frac{2(x^2-xy+y^2)}{x+y}.\n\\]\n\n### 第四步，先把右边换成 \\(u,v\\)，再按位置改名\n\n**上一步求出了 \\(f_u\\)，但右边还在用原来的 \\(x,y\\)。** 先从换元关系反解：\n\\[\nx=\\frac{uv}{1+v},\\qquad y=\\frac{u}{1+v}.\n\\]\n代入后得到\n\\[\n\\begin{aligned}\nf_u(u,v)&=\\frac2u\\cdot\\frac{u^2v^2-u^2v+u^2}{(1+v)^2}\\\\\n&=\\frac{2u(v^2-v+1)}{(1+v)^2}.\n\\end{aligned}\n\\]\n现在两边都只含 \\(u,v\\) 了。把第一项 \\(u\\) 叫 \\(x\\)，第二项 \\(v\\) 叫 \\(y\\)，就写成\n\\[\n\\boxed{f'_x(x,y)=\\frac{2x(y^2-y+1)}{(1+y)^2}}.\n\\]\n全程求的都是第一元偏导。上面除以 \\(y\\) 和 \\(x+y\\) 的计算要求原等式中 \\(y\\ne0,\\ x+y\\ne0\\)。\n\n### 以后看到什么题面，就用你的方法？\n\n看到 \\(f\\) 的括号里有两个由 \\(x,y\\) 写成的式子，等号右边是已知函数，题目又问 **原函数 \\(f\\) 的偏导**，就可以先想「链式求导＋联立消元」：\n\\[\nf\\bigl(u(x,y),v(x,y)\\bigr)=g(x,y)\n\\quad\\Longrightarrow\\quad\n\\begin{cases}\nf_u u_x+f_v v_x=g_x,\\\\\nf_u u_y+f_v v_y=g_y.\n\\end{cases}\n\\]\n\n你列的这三个例子，都可以这样起手。\n\n| 题面 | 怎么起手 |\n| --- | --- |\n| \\(f(x+y,x/y)=x^2-xy+y^2\\) | 分别对 \\(x,y\\) 求偏导 |\n| \\(f(xy,x-y)=x^2+y^2\\) | 分别对 \\(x,y\\) 求偏导 |\n| \\(f(e^x,x+y)=\\sin x+y\\) | 分别对 \\(x,y\\) 求偏导 |\n\n**顺序就四步：看两条求导路径 → 等式两边分别求导 → 联立消元 → 还原变量。** 两个方程独立时能解出两个偏导。遇到特殊点，如果两式不独立，就先看它们能不能单独确定题目问的那个偏导。",
+    "searchText": "1k 26版 十三章 基础 第8题 求原函数第一元偏导 链式求导 联立消元 两边求导 u v 还原变量 f_x"
+  },
+  {
     "id": "math2-challenge-multivariable-closed-region-extrema-triangle",
     "challenge": "standalone",
     "challengeTopic": "multivariable-closed-region-extrema",
