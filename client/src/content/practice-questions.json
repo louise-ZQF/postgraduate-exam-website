@@ -12820,6 +12820,30 @@
     "searchText": "880 第四章 基础 解答第7题 二元函数 有界闭区域 圆盘 最大值 内部驻点 拉格朗日乘数法 边界条件极值"
   },
   {
+    "id": "math2-challenge-multivariable-closed-region-extrema-triangle",
+    "challenge": "standalone",
+    "challengeTopic": "multivariable-closed-region-extrema",
+    "year": 2026,
+    "number": "3",
+    "kind": "original",
+    "source": "1k·26版·第十三章·强化·第36题",
+    "topic": "高等数学 / 多元微分应用 / 二元函数在三角形闭区域上的最大值与最小值（三条边及顶点）",
+    "type": "solution",
+    "stem": "设 \\(D=\\{(x,y)\\mid x+y\\leq3,\\ x\\geq0,\\ y\\geq0\\}\\)，求函数 \\(f(x,y)=2x^3+2y^3-6x-6y+5\\) 在区域 \\(D\\) 上的最大值与最小值。",
+    "figures": [
+      {
+        "src": "practice-figures/triangle-closed-region-extrema.png",
+        "alt": "三角形闭区域。蓝边为 x+y=3，红边为 x=0 与 y=0，标出三条边的驻点及三个顶点",
+        "caption": "三条边界与边界候选点",
+        "width": 1616,
+        "height": 1090
+      }
+    ],
+    "answer": "在 \\((3,0)\\)、\\((0,3)\\) 处取得最大值 \\(41\\)，在 \\((1,1)\\) 处取得最小值 \\(-3\\)。",
+    "explanation": "### 第一处错误：漏掉两条边界\n\n你只考虑了 \\(x+y=3\\)，但题目的区域是一个三角形，有三条边界。\n\n蓝色是你已经计算的边界，红色是你漏掉的边界。\n\n你已经正确求出了：\n\n\\[ \\text{内部驻点：}(1,1) \\]\n\n\\[ \\text{斜边驻点：}\\left(\\frac32,\\frac32\\right) \\]\n\n但还需要计算另外两条边界。\n\n当 \\(x=0\\) 时：\n\n\\[ f(0,y)=2y^3-6y+5 \\]\n\n求导：\n\n\\[ 6y^2-6=0\\Rightarrow y=1. \\]\n\n得到 \\((0,1)\\)。\n\n同理，当 \\(y=0\\) 时，得到 \\((1,0)\\)。\n\n最后，还要考虑三个顶点：\n\n\\[ (0,0),\\quad(0,3),\\quad(3,0). \\]\n\n### 第二处错误：代入计算错误\n\n你求出的\n\n\\[ f(1,1)=-3 \\]\n\n是正确的。\n\n但是计算另一个点时，你把立方算错了。\n\n\\[ \\left(\\frac32\\right)^3=\\frac{27}{8} \\]\n\n所以\n\n\\[ \\begin{aligned} f\\left(\\frac32,\\frac32\\right) &=4\\times\\frac{27}{8}-18+5\\\\ &=\\frac{27}{2}-13\\\\ &=\\boxed{\\frac12}. \\end{aligned} \\]\n\n不是你写的 \\(-\\dfrac{17}{2}\\)。\n\n### 第三步，比较全部函数值\n\n| 点 | 函数值 |\n| --- | --- |\n| \\((1,1)\\) | −3（最小值） |\n| \\(\\left(\\frac32,\\frac32\\right)\\) | \\(\\frac12\\) |\n| \\((0,1)\\) | 1 |\n| \\((1,0)\\) | 1 |\n| \\((0,0)\\) | 5 |\n| \\((3,0)\\) | 41（最大值） |\n| \\((0,3)\\) | 41（最大值） |\n\n因此\n\n\\[ \\boxed{f_{\\max}=41,\\qquad f_{\\min}=-3} \\]\n\n这类闭区域最值问题，必须记住三个计算对象：\n\n\\[ \\boxed{\\text{内部驻点＋所有边界驻点＋顶点}} \\]\n\n你不是拉格朗日乘数法不会用，而是没有把所有边界考虑完整。",
+    "searchText": "1000题 26版 十三章 强化 第36题 三角形 有界闭区域 最大值 最小值 三条边界 顶点 边界驻点 候选点"
+  },
+  {
     "id": "math2-challenge-multivariable-extrema-degenerate",
     "challenge": "standalone",
     "challengeTopic": "multivariable-extrema-degenerate",
