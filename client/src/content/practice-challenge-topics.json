@@ -69,9 +69,7 @@
   },
   {
     "id": "multivariable-extrema-degenerate",
-    "title": "二元极值 · 二阶判别式为零",
-    "guideTitle": "求出哪个驻点，就减去哪个驻点的函数值",
-    "guide": "\\[ f(x,y)-f(x_0,y_0) \\]\n\n| 驻点附近函数差的正负 | 结论 |\n| --- | --- |\n| 恒非负 | 极小值 |\n| 恒非正 | 极大值 |\n| 在任意小邻域内有正有负 | 不存在极值 |\n\n作差后优先考虑因式分解、配方。如果怀疑不存在极值，就取不同路径验证是否有正有负。"
+    "title": "二元极值 · 二阶判别式为零"
   },
   {
     "id": "multivariable-partials-differentiability",
