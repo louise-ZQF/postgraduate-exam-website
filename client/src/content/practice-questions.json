@@ -12781,6 +12781,55 @@
     "searchText": "北京市 2010 竞赛 绝对值乘积 绝对值项 外部函数 内部导数 不可导点个数"
   },
   {
+    "id": "math2-challenge-multivariable-extrema-degenerate",
+    "challenge": "standalone",
+    "challengeTopic": "multivariable-extrema-degenerate",
+    "year": 2026,
+    "number": "1",
+    "kind": "exercise",
+    "source": "复盘例题 · 二元函数极值",
+    "topic": "高等数学 / 多元微分应用 / 二元函数极值",
+    "type": "solution",
+    "stem": "求函数\n\\[ f(x,y)=x^4-4x^3+7x^2-4x-2xy+y^2 \\]\n的极值。",
+    "answer": "唯一极值点为 \\((1,1)\\)，极小值为 \\(\\boxed{-1}\\)。",
+    "explanation": "### 第一步，求驻点\n\n\\[\n\\begin{cases}\n\\dfrac{\\partial f}{\\partial x}=4x^3-12x^2+14x-4-2y=0\\\\[6pt]\n\\dfrac{\\partial f}{\\partial y}=-2x+2y=0\n\\end{cases}\n\\]\n\n由第二个式子得到 \\(y=x\\)，代入第一个式子：\n\n\\[ 4x^3-12x^2+12x-4=0,\\qquad 4(x-1)^3=0. \\]\n\n解得 \\(x=1,\\ y=1\\)。所以唯一驻点为 \\((1,1)\\)。\n\n### 第二步，使用极值判别法\n\n\\[\nA=\\frac{\\partial^2 f}{\\partial x^2}=12x^2-24x+14,\\quad\nB=\\frac{\\partial^2 f}{\\partial x\\,\\partial y}=-2,\\quad\nC=\\frac{\\partial^2 f}{\\partial y^2}=2.\n\\]\n\n代入驻点 \\((1,1)\\)，得 \\(A=2,\\ B=-2,\\ C=2\\)，因此\n\n\\[ AC-B^2=2\\times2-(-2)^2=0. \\]\n\n判别法失效，无法判断是否为极值点。\n\n### 第三步，作差判断正负\n\n**求出来的驻点是 \\((1,1)\\)，所以用原函数减去 \\(f(1,1)\\)。**\n\n先计算驻点的函数值：\n\n\\[ f(1,1)=1-4+7-4-2+1=-1. \\]\n\n作差并配方：\n\n\\[\n\\begin{aligned}\n&f(x,y)-f(1,1)\\\\\n&=x^4-4x^3+7x^2-4x-2xy+y^2+1\\\\\n&=(x^4-4x^3+6x^2-4x+1)+(x^2-2xy+y^2)\\\\\n&=(x-1)^4+(x-y)^2\\geq0.\n\\end{aligned}\n\\]\n\n且等号仅在 \\((1,1)\\) 处成立。因此，\\((1,1)\\) 为极小值点，极小值为 \\(\\boxed{f(1,1)=-1}\\)。",
+    "searchText": "二元极值 驻点 作差 配方 Hessian 判别式为零 AC B平方"
+  },
+  {
+    "id": "math2-2026-challenge-partials-660-q242",
+    "challenge": "standalone",
+    "challengeTopic": "multivariable-partials-differentiability",
+    "year": 2026,
+    "number": "242",
+    "kind": "original",
+    "source": "0.66k·26版·数一二三·第242题",
+    "topic": "高等数学 / 多元函数微分 / 偏导数与可微性",
+    "type": "choice",
+    "stem": "设\n\\[\nf(x,y)=\\begin{cases}\nxy,&xy\\ne0,\\\\\n1,&xy=0.\n\\end{cases}\n\\]\n下列命题中，成立的个数为（　）。\n\n（1）\\(f'_x(0,0)\\) 和 \\(f'_y(0,0)\\) 都存在。\n\n（2）\\(f'_x(x,0)\\) 在 \\(x=0\\) 处连续，且 \\(f'_y(0,y)\\) 在 \\(y=0\\) 处连续。\n\n（3）\\(f'_x(x,y)\\) 和 \\(f'_y(x,y)\\) 都在 \\((0,0)\\) 处连续。\n\n（4）\\(f(x,y)\\) 在 \\((0,0)\\) 处可微。",
+    "options": [
+      {
+        "key": "A",
+        "text": "1"
+      },
+      {
+        "key": "B",
+        "text": "2"
+      },
+      {
+        "key": "C",
+        "text": "3"
+      },
+      {
+        "key": "D",
+        "text": "4"
+      }
+    ],
+    "correctOption": "B",
+    "answer": "**B。** 只有（1）（2）成立。",
+    "explanation": "**（1）（2）成立。** 在两条坐标轴上，\\(f(x,0)\\equiv1\\)，\\(f(0,y)\\equiv1\\)。所以 \\(f'_x(x,0)\\equiv0\\)，\\(f'_y(0,y)\\equiv0\\)。这既给出原点的两个偏导数，也说明这两个沿轴得到的一元函数在原点连续。\n\n**（3）不成立。** 例如固定任意 \\(y_0\\ne0\\)，在 \\((0,y_0)\\) 处沿 \\(x\\) 方向的差商是\n\\[\n\\frac{f(h,y_0)-f(0,y_0)}h=y_0-\\frac1h.\n\\]\n它没有有限极限，因此原点附近的这些点上 \\(f'_x\\) 不存在。同理，在任意 \\((x_0,0)\\) 且 \\(x_0\\ne0\\) 处，\\(f'_y\\) 不存在。\n\n**（4）不成立。** 沿 \\(y=x\\) 取 \\(x\\ne0\\)，有 \\(f(x,x)=x^2\\to0\\)，而 \\(f(0,0)=1\\)。函数在原点不连续，因而不可微。",
+    "searchText": "660 242 偏导数 沿坐标轴连续 二元偏导函数连续 可微"
+  },
+  {
     "id": "math2-challenge-curvature-circle-parabola",
     "challenge": "standalone",
     "challengeTopic": "curvature-circle",

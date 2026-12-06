@@ -37,7 +37,7 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 561)
+assert.equal(examsCatalog.questions.length, 563)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 20)
 assert.equal(bookCatalog.papers.length, 12)
@@ -52,12 +52,13 @@ assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math2-2018-q2-original', 'math2-2018-q20-original', 'math2-2019-q22-original',
   'math2-2024-q11-original', 'math2-2024-q16-exercise1', 'math2-2024-q16-original', 'math2-2025-q16-exercise11',
   'math2-2025-q7-weak10',
-  'math2-2026-challenge-product-differentiability',
+  'math2-2026-challenge-partials-660-q242', 'math2-2026-challenge-product-differentiability',
   'math2-challenge-absolute-value-highest-derivative',
   'math2-challenge-curvature-circle-parabola',
   'math2-challenge-daguanyuan-1591', 'math2-challenge-daguanyuan-1592',
   'math2-challenge-derivative-definition-criteria',
   'math2-challenge-diagonal-congruence-permutation',
+  'math2-challenge-multivariable-extrema-degenerate',
   'math2-challenge-mvt-intermediate-point-4', 'math2-challenge-mvt-intermediate-point-5', 'math2-challenge-mvt-intermediate-point-6',
   'math2-challenge-positive-definite-leading-minors-1997',
   'math2-challenge-radical-infinitesimal-mvt',
@@ -75,6 +76,7 @@ assert.deepEqual(challengeGroups.map(group => [group.id, group.questions.length]
   ['absolute-value-product-differentiability', 4], ['infinitesimal-order-differentiability', 2],
   ['piecewise-one-sided-derivatives', 1], ['piecewise-composite-derivative', 1],
   ['higher-derivatives', 6], ['curvature-circle', 2], ['related-rates', 1],
+  ['multivariable-extrema-degenerate', 1], ['multivariable-partials-differentiability', 1],
   ['vector-dependence', 4], ['linear-systems', 1], ['quadratic-forms', 4],
 ])
 assert.deepEqual(challengeGroups.find(group => group.id === 'higher-derivatives').questions.map(q => q.id), [
