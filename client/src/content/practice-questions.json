@@ -12781,6 +12781,30 @@
     "searchText": "北京市 2010 竞赛 绝对值乘积 绝对值项 外部函数 内部导数 不可导点个数"
   },
   {
+    "id": "math2-challenge-multivariable-closed-region-extrema",
+    "challenge": "standalone",
+    "challengeTopic": "multivariable-closed-region-extrema",
+    "year": 2026,
+    "number": "1",
+    "kind": "exercise",
+    "source": "复盘例题 · 有界闭区域最值",
+    "topic": "高等数学 / 多元微分应用 / 二元函数在有界闭区域上的最大值与最小值",
+    "type": "solution",
+    "stem": "求函数 \\(f(x,y)=x^2+2y^2-x^2y^2\\) 在区域 \\(D=\\{(x,y)\\mid x^2+y^2\\leq4,\\ y\\geq0\\}\\) 上的最大值和最小值。",
+    "figures": [
+      {
+        "src": "practice-figures/upper-semicircle-closed-region.png",
+        "alt": "上半圆区域，边界①为半圆弧，边界②为从横坐标负二到二的水平线段",
+        "caption": "区域内部、半圆弧和底部线段",
+        "width": 1436,
+        "height": 828
+      }
+    ],
+    "answer": "在 \\((0,2)\\) 处取得最大值 \\(8\\)，在 \\((0,0)\\) 处取得最小值 \\(0\\)。",
+    "explanation": "这是一道有界闭区域上的最值问题，按照「内部驻点—边界最值—比较大小」完整计算。\n\n已知\n\n\\[ f(x,y)=x^2+2y^2-x^2y^2 \\]\n\n\\[ D=\\{(x,y)\\mid x^2+y^2\\leq4,\\ y\\geq0\\} \\]\n\n### 第一步：求区域内部的驻点\n\n令一阶偏导数等于 0：\n\n\\[ \\begin{cases} \\dfrac{\\partial f}{\\partial x}=2x-2xy^2=0\\\\[6pt] \\dfrac{\\partial f}{\\partial y}=4y-2x^2y=0 \\end{cases} \\]\n\n提取公因式：\n\n\\[ \\begin{cases} 2x(1-y^2)=0\\\\ 2y(2-x^2)=0 \\end{cases} \\]\n\n因为区域内部 \\(y>0\\)，所以由第二个方程得\n\n\\[ x^2=2\\Rightarrow x=\\pm\\sqrt2. \\]\n\n由于 \\(x\\neq0\\)，代入第一个方程得\n\n\\[ 1-y^2=0\\Rightarrow y=1. \\]\n\n因此内部驻点为\n\n\\[ (\\sqrt2,1),\\quad(-\\sqrt2,1). \\]\n\n代入原函数：\n\n\\[ f(\\pm\\sqrt2,1)=2+2-2=2. \\]\n\n### 第二步：求区域边界上的最值\n\n（1）边界①：半圆弧\n\n\\[ x^2+y^2=4,\\quad 0\\leq y\\leq2. \\]\n\n由边界条件得\n\n\\[ x^2=4-y^2. \\]\n\n代入原函数：\n\n\\[ \\begin{aligned} f(x,y) &=4-y^2+2y^2-(4-y^2)y^2\\\\ &=4-y^2+2y^2-4y^2+y^4\\\\ &=y^4-3y^2+4. \\end{aligned} \\]\n\n令\n\n\\[ g(y)=y^4-3y^2+4. \\]\n\n求导：\n\n\\[ g'(y)=4y^3-6y=2y(2y^2-3). \\]\n\n令 \\(g'(y)=0\\)，得\n\n\\[ y=0\\quad\\text{或}\\quad y=\\frac{\\sqrt6}{2}. \\]\n\n分别计算驻点和区间端点的函数值：\n\n\\[ g(0)=4 \\]\n\n\\[ \\begin{aligned} g\\left(\\frac{\\sqrt6}{2}\\right) &=\\frac94-3\\times\\frac32+4\\\\ &=\\frac74 \\end{aligned} \\]\n\n\\[ g(2)=16-12+4=8. \\]\n\n所以半圆弧上的最值为\n\n\\[ f_{\\max}=8,\\qquad f_{\\min}=\\frac74. \\]\n\n（2）边界②：底部线段\n\n\\[ y=0,\\quad -2\\leq x\\leq2. \\]\n\n代入原函数：\n\n\\[ f(x,0)=x^2. \\]\n\n令\n\n\\[ h(x)=x^2. \\]\n\n求导：\n\n\\[ h'(x)=2x=0\\Rightarrow x=0. \\]\n\n分别计算驻点和端点的函数值：\n\n\\[ h(0)=0 \\]\n\n\\[ h(-2)=4,\\qquad h(2)=4. \\]\n\n所以底部线段上的最值为\n\n\\[ f_{\\max}=4,\\qquad f_{\\min}=0. \\]\n\n### 第三步：比较所有函数值\n\n| 位置 | 候选函数值 |\n| --- | --- |\n| 区域内部 | \\(2\\) |\n| 半圆弧 | \\(4,\\ \\dfrac74,\\ 8\\) |\n| 底部线段 | \\(0,\\ 4\\) |\n\n因此，在 \\((0,2)\\) 处取得最大值，在 \\((0,0)\\) 处取得最小值。\n\n\\[ \\boxed{f_{\\max}=8,\\qquad f_{\\min}=0} \\]\n\n总结：闭区域最值问题，内部求驻点，边界消元转化为一元函数求最值，最后统一比较所有函数值。",
+    "searchText": "有界闭区域 最值 二元函数 最大值 最小值 内部驻点 半圆弧 底部线段 边界消元"
+  },
+  {
     "id": "math2-challenge-multivariable-extrema-degenerate",
     "challenge": "standalone",
     "challengeTopic": "multivariable-extrema-degenerate",

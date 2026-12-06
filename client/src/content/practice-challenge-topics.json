@@ -69,7 +69,11 @@
   },
   {
     "id": "multivariable-extrema-degenerate",
-    "title": "二元极值 · 二阶判别式为零"
+    "title": "二元函数极值 · 二阶判别法失效"
+  },
+  {
+    "id": "multivariable-closed-region-extrema",
+    "title": "二元函数在有界闭区域上的最大值与最小值"
   },
   {
     "id": "multivariable-partials-differentiability",
