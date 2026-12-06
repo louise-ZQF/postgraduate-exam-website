@@ -181,6 +181,16 @@ export function practiceMasteryPatch(item: QuestionProgress, mastery: Mastery): 
   return { mastery: reason, mistakeReason: reason }
 }
 
+export function clearPracticeMasteryPatch(item: QuestionProgress, selected: Mastery): Pick<QuestionProgress, 'mastery' | 'mistakeReason'> | undefined {
+  const reason = getMistakeReason(item)
+  if (item.mastery !== selected && reason !== selected) return
+  const remainingReason = reason === selected ? undefined : reason
+  return {
+    mastery: item.mastery === selected ? remainingReason : item.mastery,
+    mistakeReason: remainingReason,
+  }
+}
+
 export function mergeProgress(current: PracticeProgress, incoming: PracticeProgress): PracticeProgress {
   const result = normalizeProgress(current)
   for (const [id, item] of Object.entries(normalizeProgress(incoming))) {

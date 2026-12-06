@@ -17,7 +17,7 @@ import { createPracticeCatalog, groupMistakesByChapter, groupPracticeChallenges,
 import ll880Chapters from '@/content/ll880-classification.json'
 import challengeTopics from '@/content/practice-challenge-topics.json'
 import { demoQuestion } from '@/math/practiceDemo'
-import { hasNote, isFavoriteFilter, isPending, matchesPracticeStatus, mergeProgress, MISSED_POINT_FAVORITE, MISSED_POINT_MASTERY, normalizeProgress, PRACTICE_STORAGE_KEY, PRACTICE_PROGRESS_SAVED_EVENT, PRACTICE_REMOVALS_CHANGED_EVENT, REMOVED_RETENTION_MS, practiceAutoHideKey, practiceMasteryPatch, practiceStatusLabels, readPracticeProgress, savePracticeProgress, togglePracticeFavorite, type FavoriteReason, type Mastery, type PracticeStatus, type QuestionImage, type QuestionProgress, type PracticeQuestion, type PracticeProgress } from '@/math/practice'
+import { clearPracticeMasteryPatch, hasNote, isFavoriteFilter, isPending, matchesPracticeStatus, mergeProgress, MISSED_POINT_FAVORITE, MISSED_POINT_MASTERY, normalizeProgress, PRACTICE_STORAGE_KEY, PRACTICE_PROGRESS_SAVED_EVENT, PRACTICE_REMOVALS_CHANGED_EVENT, REMOVED_RETENTION_MS, practiceAutoHideKey, practiceMasteryPatch, practiceStatusLabels, readPracticeProgress, savePracticeProgress, togglePracticeFavorite, type FavoriteReason, type Mastery, type PracticeStatus, type QuestionImage, type QuestionProgress, type PracticeQuestion, type PracticeProgress } from '@/math/practice'
 import { practiceBreakpointKey, practiceLocationContext, readPracticeBreakpoints, readPracticeLocations, savePracticeBreakpoints, type PracticeLocation } from '@/math/practiceLocation'
 
 const props = withDefaults(defineProps<{ collection?: 'exams' | 'll880'; source: PracticeQuestion[] }>(), { collection: 'exams' })
@@ -476,15 +476,15 @@ function markPatch(current: QuestionProgress, mastery: Mastery): ProgressPatch {
   }
 }
 const missedPointNotice = (id: string) => questionById.get(id)?.challenge ? '已标记「之前没有注意的点」。' : '已标记「之前没有注意的点」，并加入收藏。'
-function mark(id: string, mastery: Mastery) {
+function mark(id: string, mastery: Mastery, cancel = false) {
   const previous = autoHidePriorProgress.has(id) ? autoHidePriorProgress.get(id) : activeProgress.value[id]
+  if (!persist(id, current => cancel ? clearPracticeMasteryPatch(current, mastery) : markPatch(current, mastery))) return
   cancelAutoHide(id)
   hiddenMastered.value.delete(id)
-  if (!persist(id, current => markPatch(current, mastery))) return
-  if (mastery === 'mastered') scheduleAutoHide(id, previous)
+  if (!cancel && mastery === 'mastered') scheduleAutoHide(id, previous)
   else saveAutoHides()
   if (statusFilter.value !== 'unmarked' && queueIdSet.value.has(id) && !matchesQuestion(questionById.get(id)!)) removeFromQueue(id)
-  notice.value = demoMode.value ? '示例状态已更新' : mastery === MISSED_POINT_MASTERY ? missedPointNotice(id) : mastery === 'mastered' ? (questionById.get(id)?.challenge || mode.value === 'removed' ? '已标记为掌握。' : activeProgress.value[id]?.favorite ? '已掌握，收藏仍保留。' : '已掌握，30 秒后自动隐藏；改标错因可取消。') : isBook ? '已加入 880 错题库' : '已加入试卷错题库'
+  notice.value = demoMode.value ? '示例状态已更新' : cancel ? (mastery === 'mastered' ? '已取消掌握标记。' : '已取消错因。') : mastery === MISSED_POINT_MASTERY ? missedPointNotice(id) : mastery === 'mastered' ? (questionById.get(id)?.challenge || mode.value === 'removed' ? '已标记为掌握。' : activeProgress.value[id]?.favorite ? '已掌握，收藏仍保留。' : '已掌握，30 秒后自动隐藏；改标错因可取消。') : isBook ? '已加入 880 错题库' : '已加入试卷错题库'
 }
 function removeMistake(id: string) {
   if (!viewingMistakes.value || !persist(id, current => {
@@ -744,7 +744,7 @@ onBeforeUnmount(() => {
                 </button>
               </section>
               <WorkbookExport v-model:busy="exportingPdf" :disabled="!queue.length" :title="workbookTitle" :sections="workbookSections" />
-              <button v-if="mode !== 'challenge'" type="button" class="practice-tools-item" :disabled="!queue.length" @click="collapseAllQuestions($event.currentTarget as HTMLButtonElement)"><PracticeIcon name="close" />一键收起展开内容</button>
+              <button type="button" class="practice-tools-item" :disabled="!queue.length" @click="collapseAllQuestions($event.currentTarget as HTMLButtonElement)"><PracticeIcon name="close" />一键收起展开内容</button>
               <RouterLink class="practice-tools-item" to="/"><ArrowLeft aria-hidden="true" />返回数学站首页</RouterLink>
             </div>
           </details>
@@ -853,7 +853,7 @@ onBeforeUnmount(() => {
                 <MathMarkdown :source="section.guide" compact />
               </div>
               <p v-if="!section.questions.length" class="empty-state">本考点暂无符合筛选条件的题目。</p>
-              <div class="year-questions"><PracticeQuestionCard v-for="(question, index) in section.questions" :key="`${round}-${question.id}`" :question="question" :index="(mode === 'challenge' ? readingNumbers.get(question.id) : undefined) ?? index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="mode !== 'challenge' && !viewingMistakes && Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :show-note="mode === 'notes' || mode === 'removed'" :always-show-content="mode === 'challenge'" :manageable="!demoMode" :mistake-book="viewingMistakes" :exam-layout="!isBook" :removed="mode === 'removed'" @remove-mistake="removeMistake" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div>
+              <div class="year-questions"><PracticeQuestionCard v-for="(question, index) in section.questions" :key="`${round}-${question.id}`" :question="question" :index="(mode === 'challenge' ? readingNumbers.get(question.id) : undefined) ?? index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="mode !== 'challenge' && !viewingMistakes && Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :show-note="mode === 'notes' || mode === 'removed'" :default-expanded="mode === 'challenge'" :manageable="!demoMode" :mistake-book="viewingMistakes" :exam-layout="!isBook" :removed="mode === 'removed'" @remove-mistake="removeMistake" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div>
             </section>
           </section>
           <footer class="paper-end"><strong>{{ mode === 'review' ? viewingFavorites ? `${favoriteTitle} · 本页结束` : '错题库 · 本页结束' : mode === 'removed' ? '已移除题目 · 本页结束' : mode === 'notes' ? '笔记汇总 · 本页结束' : mode === 'challenge' ? `${activeChallengeSection?.title} · 本考点结束` : `${paperScope} · ${isBook ? '本章' : '本卷'}结束` }}</strong></footer>

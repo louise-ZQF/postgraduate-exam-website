@@ -13,7 +13,7 @@ function moduleUrl(file, imports = {}) {
 }
 const loadModule = (file, imports) => import(moduleUrl(file, imports))
 const practiceModuleUrl = moduleUrl('client/src/math/practice.ts')
-const { normalizeProgress, mergeProgress, isPending, isUnattempted, matchesPracticeStatus, hasNote, readPracticeProgress, savePracticeProgress, togglePracticeFavorite, practiceMasteryPatch, MISSED_POINT_FAVORITE, MISSED_POINT_MASTERY, PRACTICE_STORAGE_KEY, practiceAutoHideKey, readPracticeAutoHides, savePracticeAutoHides, cleanExpiredRemovals, REMOVED_RETENTION_MS } = await import(practiceModuleUrl)
+const { normalizeProgress, mergeProgress, isPending, isUnattempted, matchesPracticeStatus, hasNote, readPracticeProgress, savePracticeProgress, togglePracticeFavorite, practiceMasteryPatch, clearPracticeMasteryPatch, MISSED_POINT_FAVORITE, MISSED_POINT_MASTERY, PRACTICE_STORAGE_KEY, practiceAutoHideKey, readPracticeAutoHides, savePracticeAutoHides, cleanExpiredRemovals, REMOVED_RETENTION_MS } = await import(practiceModuleUrl)
 const practiceQuestions = ['practice-questions.json', 'll880-questions.json'].flatMap(file => JSON.parse(readFileSync(resolve(root, 'client/src/content', file), 'utf8')))
 const { demoQuestion } = await loadModule('client/src/math/practiceDemo.ts')
 const { createPracticeCatalog, groupMistakesByChapter, groupPracticeChallenges } = await loadModule('client/src/math/practiceCatalog.ts')
@@ -449,6 +449,17 @@ assert.equal(dismissedMistake.mastery, 'mastered')
 assert.equal(dismissedMistake.note, restoredMissedPoint.note)
 assert.equal(dismissedMistake.favorite, true)
 assert.equal(matchesPracticeStatus(masteredMissedPoint, MISSED_POINT_FAVORITE), true, '掌握后仍能按收藏标签找到')
+const calculationNote = { ...favorite.q, ...practiceMasteryPatch(favorite.q, 'calculation-error'), attemptedAt: 350 }
+const canceledCalculation = mergeProgress({ q: calculationNote }, {
+  q: { ...calculationNote, ...clearPracticeMasteryPatch(calculationNote, 'calculation-error'), updatedAt: 351 },
+}).q
+assert.equal(isPending(canceledCalculation), false, '取消错因后，错题筛选不再收录这条标记')
+assert.equal(canceledCalculation.note, calculationNote.note, '取消错因保留笔记')
+assert.equal(canceledCalculation.favorite, true, '取消错因保留收藏')
+assert.equal(canceledCalculation.attemptedAt, 350, '取消错因保留作答历史')
+assert.equal(clearPracticeMasteryPatch(calculationNote, 'no-idea'), undefined, '取消旧状态不会覆盖另一条错因')
+assert.deepEqual(clearPracticeMasteryPatch(masteredMissedPoint, MISSED_POINT_MASTERY), { mastery: 'mastered', mistakeReason: undefined })
+assert.deepEqual(clearPracticeMasteryPatch(masteredMissedPoint, 'mastered'), { mastery: MISSED_POINT_MASTERY, mistakeReason: MISSED_POINT_MASTERY })
 assert.equal(isUnattempted(undefined), true)
 assert.equal(isUnattempted({ note: '只记了提醒' }), true)
 assert.equal(isUnattempted({ mastery: 'mastered' }), false, '旧的熟练度记录也表示做过')

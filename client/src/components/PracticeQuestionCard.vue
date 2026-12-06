@@ -7,15 +7,13 @@ import { Bookmark, BookText, Calculator, ChevronsDownUp, CircleCheck, CircleX, E
 import { practiceImageUrl } from '@/math/practiceImage'
 import { favoriteReasonLabels, getMistakeReason, manualErrorReasons, masteryLabels, MISSED_POINT_FAVORITE, MISSED_POINT_MASTERY, REMOVED_RETENTION_MS, type FavoriteReason, type ManualMastery, type PracticeQuestion, type QuestionImage, type QuestionProgress } from '@/math/practice'
 
-const props = defineProps<{ question: PracticeQuestion; index: number; progress?: QuestionProgress; noteDrafts: ReadonlyMap<string, string>; storageFailed: boolean; showNote?: boolean; alwaysShowContent?: boolean; removed?: boolean; manageable?: boolean; mistakeBook?: boolean; examLayout?: boolean; autoHidePending?: boolean; breakpoint?: boolean; collapseRequest: number }>()
-const emit = defineEmits<{ mark: [id: string, mastery: ManualMastery]; favorite: [id: string, reason?: FavoriteReason]; attempt: [id: string, correct: boolean | undefined]; note: [id: string, note: string]; noteBlur: []; remove: [id: string]; removeMistake: [id: string]; restore: [id: string]; collapseAll: [trigger: HTMLButtonElement]; preview: [image: QuestionImage, trigger: HTMLElement]; toggleBreakpoint: [id: string] }>()
+const props = defineProps<{ question: PracticeQuestion; index: number; progress?: QuestionProgress; noteDrafts: ReadonlyMap<string, string>; storageFailed: boolean; showNote?: boolean; defaultExpanded?: boolean; removed?: boolean; manageable?: boolean; mistakeBook?: boolean; examLayout?: boolean; autoHidePending?: boolean; breakpoint?: boolean; collapseRequest: number }>()
+const emit = defineEmits<{ mark: [id: string, mastery: ManualMastery, cancel: boolean]; favorite: [id: string, reason?: FavoriteReason]; attempt: [id: string, correct: boolean | undefined]; note: [id: string, note: string]; noteBlur: []; remove: [id: string]; removeMistake: [id: string]; restore: [id: string]; collapseAll: [trigger: HTMLButtonElement]; preview: [image: QuestionImage, trigger: HTMLElement]; toggleBreakpoint: [id: string] }>()
 function previewImage(picture: QuestionImage, event: MouseEvent) {
   emit('preview', { ...picture, src: practiceImageUrl(picture.src) }, event.currentTarget as HTMLElement)
 }
-const answerOpen = ref(false)
-const explanationOpen = ref(false)
-const answerVisible = computed(() => props.alwaysShowContent || answerOpen.value)
-const explanationVisible = computed(() => props.alwaysShowContent || explanationOpen.value)
+const answerOpen = ref(Boolean(props.defaultExpanded))
+const explanationOpen = ref(Boolean(props.defaultExpanded))
 const knowledgeMenu = ref<HTMLDetailsElement>()
 const managementMenu = ref<HTMLDetailsElement>()
 function closeMenu(event: FocusEvent) {
@@ -44,7 +42,7 @@ function closeAnswer() {
   cancelAutoCollapse()
 }
 function updateAutoCollapse() {
-  if (props.alwaysShowContent) return
+  if (props.defaultExpanded) return
   // 后台标签页可能延迟执行定时器，恢复时也检查实际离开时长。
   if ((answerOpen.value || explanationOpen.value) && collapseDeadline && Date.now() >= collapseDeadline) {
     closeAnswer()
@@ -57,11 +55,11 @@ function updateAutoCollapse() {
     collapseTimer = window.setTimeout(closeAnswer, 60_000)
   }
 }
-watch([answerPanel, () => props.alwaysShowContent], ([panel, alwaysShowContent]) => {
+watch([answerPanel, () => props.defaultExpanded], ([panel, defaultExpanded]) => {
   answerObserver?.disconnect()
   cancelAutoCollapse()
   answerInViewport = true
-  if (!panel || alwaysShowContent) return
+  if (!panel || defaultExpanded) return
   answerObserver = new IntersectionObserver(entries => {
     answerInViewport = entries.some(entry => entry.isIntersecting)
     updateAutoCollapse()
@@ -78,12 +76,11 @@ onBeforeUnmount(() => {
 const noteOpen = ref(props.showNote ?? false)
 function toggleNote() {
   noteOpen.value = !noteOpen.value
-  if (props.alwaysShowContent && noteOpen.value) {
+  if (props.defaultExpanded && noteOpen.value) {
     nextTick(() => document.getElementById('note-input-' + props.question.id)?.focus())
   }
 }
 watch(() => props.collapseRequest, () => {
-  if (props.alwaysShowContent) return
   closeAnswer()
   noteOpen.value = false
   if (knowledgeMenu.value) knowledgeMenu.value.open = false
@@ -91,13 +88,13 @@ watch(() => props.collapseRequest, () => {
 })
 const note = computed(() => props.noteDrafts.get(props.question.id) ?? props.progress?.note ?? '')
 const notePresent = computed(() => Boolean(note.value.trim()))
-watch([() => props.alwaysShowContent, notePresent], ([alwaysShowContent, present]) => {
-  if (alwaysShowContent && present) noteOpen.value = true
+watch([() => props.defaultExpanded, notePresent], ([defaultExpanded, present]) => {
+  if (defaultExpanded && present) noteOpen.value = true
 }, { immediate: true })
 const reasons = computed(() => props.progress?.favoriteReasons ?? [])
 const selectedOption = ref('')
 const removalDeadlineLabel = computed(() => props.removed && props.progress?.removedAt ? new Date(props.progress.removedAt + REMOVED_RETENTION_MS).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) : '')
-const showResult = computed(() => Boolean(selectedOption.value) || (props.question.answerAvailable !== false && (answerVisible.value || explanationVisible.value)))
+const showResult = computed(() => Boolean(selectedOption.value) || (props.question.answerAvailable !== false && (answerOpen.value || explanationOpen.value)))
 const knowledgeItems = computed(() => props.question.questionTypes?.length ? props.question.questionTypes.map(item => ({ title: item.title, detail: item.references.join('、') })) : [{ title: props.question.topic, detail: '' }])
 const lastUpdated = computed(() => props.progress?.updatedAt ? new Date(props.progress.updatedAt).toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }).replaceAll('/', '-') : '')
 const statuses = computed<readonly ManualMastery[]>(() => props.mistakeBook || props.examLayout ? manualErrorReasons : [...manualErrorReasons, 'mastered'])
@@ -132,20 +129,20 @@ const displayedMastery = computed(() => props.mistakeBook ? getMistakeReason(pro
     </fieldset>
     <p v-if="selectedOption && question.correctOption" class="choice-feedback" :class="selectedOption === question.correctOption ? 'correct' : 'incorrect'" role="status" aria-live="polite"><PracticeIcon :name="selectedOption === question.correctOption ? 'check' : 'unknown'" />{{ selectedOption === question.correctOption ? `回答正确，答案是 ${question.correctOption}` : `回答错误，你选了 ${selectedOption}，正确答案是 ${question.correctOption}` }}</p>
     <div class="question-actions">
-      <div v-if="!alwaysShowContent || !noteOpen" class="reading-controls">
-        <button class="note-toggle" :class="{ 'has-note': notePresent }" :aria-label="notePresent ? '查看错因笔记（已有笔记）' : '记录错因笔记'" :aria-expanded="noteOpen" :aria-controls="`note-${question.id}`" @click="toggleNote"><NotebookText /><span>笔记</span></button>
-        <template v-if="!alwaysShowContent && question.answerAvailable !== false">
+      <div class="reading-controls">
+        <button class="note-toggle" :class="{ 'has-note': notePresent }" :aria-label="noteOpen ? '收起笔记' : notePresent ? '查看笔记（已有笔记）' : '记录笔记'" :aria-expanded="noteOpen" :aria-controls="`note-${question.id}`" @click="toggleNote"><NotebookText /><span>笔记</span></button>
+        <template v-if="question.answerAvailable !== false">
           <button class="answer-toggle" :class="{ active: answerOpen }" :aria-label="answerOpen ? '收起答案' : '查看答案'" :aria-expanded="answerOpen" :aria-controls="`answer-${question.id}`" @click="answerOpen = !answerOpen"><Eye />答案</button>
           <button class="explanation-toggle" :class="{ active: explanationOpen }" :aria-label="explanationOpen ? '收起解析' : '查看解析'" :aria-expanded="explanationOpen" :aria-controls="`answer-${question.id}`" @click="explanationOpen = !explanationOpen"><BookText />解析</button>
         </template>
         <button v-if="!examLayout" type="button" class="collapse-all" title="收起当前列表所有题目的展开内容" @click="emit('collapseAll', $event.currentTarget as HTMLButtonElement)"><ChevronsDownUp aria-hidden="true" />一键收起</button>
       </div>
       <button v-if="examLayout && manageable && !question.challenge" class="quick-favorite" type="button" aria-label="收藏好题" :aria-pressed="Boolean(progress?.favorite)" :title="progress?.favorite ? '取消收藏' : '加入好题收藏'" @click="emit('favorite', question.id)"><Star aria-hidden="true" />{{ progress?.favorite ? '已收藏' : '收藏好题' }}</button>
-      <button v-if="examLayout && !mistakeBook" class="mastery-main" type="button" :class="{ marked: displayedMastery === 'mastered' }" :aria-pressed="displayedMastery === 'mastered'" @click="emit('mark', question.id, 'mastered')"><CircleCheck aria-hidden="true" />掌握</button>
+      <button v-if="examLayout && !mistakeBook" class="mastery-main" type="button" :class="{ marked: displayedMastery === 'mastered' }" :aria-pressed="displayedMastery === 'mastered'" @click="emit('mark', question.id, 'mastered', displayedMastery === 'mastered')"><CircleCheck aria-hidden="true" />掌握</button>
       <div class="question-classifications">
         <div class="mastery-controls" role="group" :aria-label="`第 ${index} 题${examLayout ? '错因' : '做题状态'}`">
           <span v-if="examLayout" class="favorite-caption"><Flag aria-hidden="true" />错因</span>
-          <button v-for="status in statuses" :key="status" type="button" :class="[status, { marked: displayedMastery === status }]" :aria-pressed="displayedMastery === status" :title="status === MISSED_POINT_MASTERY ? '同时标为错题并收藏' : undefined" @click="emit('mark', question.id, status)"><CircleCheck v-if="status === 'mastered'" aria-hidden="true" /><Calculator v-else-if="status === 'calculation-error'" aria-hidden="true" /><CircleX v-else aria-hidden="true" />{{ masteryLabels[status] }}</button>
+          <button v-for="status in statuses" :key="status" type="button" :class="[status, { marked: displayedMastery === status }]" :aria-pressed="displayedMastery === status" :title="displayedMastery === status ? '再次点击取消' : status === MISSED_POINT_MASTERY ? '同时标为错题并收藏' : undefined" @click="emit('mark', question.id, status, displayedMastery === status)"><CircleCheck v-if="status === 'mastered'" aria-hidden="true" /><Calculator v-else-if="status === 'calculation-error'" aria-hidden="true" /><CircleX v-else aria-hidden="true" />{{ masteryLabels[status] }}</button>
           <button v-if="mistakeBook && manageable" type="button" class="remove-mistake" title="移出错题库并将原题标为掌握" @click="emit('removeMistake', question.id)"><Trash2 aria-hidden="true" />删除错题</button>
         </div>
         <div v-if="manageable" class="favorite-controls" role="group" aria-label="收藏原因（可多选）">
@@ -155,13 +152,13 @@ const displayedMastery = computed(() => props.mistakeBook ? getMistakeReason(pro
         </div>
       </div>
     </div>
-    <section v-if="question.answerAvailable !== false && (answerVisible || explanationVisible)" ref="answerPanel" :id="`answer-${question.id}`" class="answer-panel" aria-label="答案与解析">
+    <section v-if="question.answerAvailable !== false && (answerOpen || explanationOpen)" ref="answerPanel" :id="`answer-${question.id}`" class="answer-panel" aria-label="答案与解析">
       <template v-if="question.answerImages?.length"><h4>原书答案与解析</h4><div class="source-images"><button v-for="picture in question.answerImages" :key="picture.src" type="button" class="image-preview-trigger" :aria-label="`${picture.alt}，放大预览`" @click="previewImage(picture, $event)"><img :src="practiceImageUrl(picture.src)" :alt="picture.alt" :width="picture.width" :height="picture.height" loading="lazy" decoding="async" /></button></div></template>
-      <template v-else><template v-if="answerVisible"><h4>答案</h4><MathMarkdown :source="question.answer" compact /></template><template v-if="explanationVisible"><h4>解析</h4><MathMarkdown :source="question.explanation" compact /></template></template>
-      <div v-if="explanationVisible && question.explanationImages?.length" class="source-images"><button v-for="picture in question.explanationImages" :key="picture.src" type="button" class="image-preview-trigger" :aria-label="`${picture.alt}，放大预览`" @click="previewImage(picture, $event)"><img :src="practiceImageUrl(picture.src)" :alt="picture.alt" :width="picture.width" :height="picture.height" loading="lazy" decoding="async" /></button></div>
+      <template v-else><template v-if="answerOpen"><h4>答案</h4><MathMarkdown :source="question.answer" compact /></template><template v-if="explanationOpen"><h4>解析</h4><MathMarkdown :source="question.explanation" compact /></template></template>
+      <div v-if="explanationOpen && question.explanationImages?.length" class="source-images"><button v-for="picture in question.explanationImages" :key="picture.src" type="button" class="image-preview-trigger" :aria-label="`${picture.alt}，放大预览`" @click="previewImage(picture, $event)"><img :src="practiceImageUrl(picture.src)" :alt="picture.alt" :width="picture.width" :height="picture.height" loading="lazy" decoding="async" /></button></div>
     </section>
     <p v-if="autoHidePending" class="auto-hide-hint" role="status">已掌握，稍后自动隐藏；改标错因可取消。</p>
-    <PracticeNoteEditor v-if="noteOpen" :id="`note-${question.id}`" :input-id="`note-input-${question.id}`" :label="`${question.source}的错因笔记`" :model-value="note" :storage-failed="storageFailed" @update:model-value="emit('note', question.id, $event)" @blur="emit('noteBlur')" />
+    <PracticeNoteEditor v-if="noteOpen" :id="`note-${question.id}`" :input-id="`note-input-${question.id}`" :label="`${question.source}的笔记`" :model-value="note" :storage-failed="storageFailed" @update:model-value="emit('note', question.id, $event)" @blur="emit('noteBlur')" />
   </article>
 </template>
 

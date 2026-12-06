@@ -249,8 +249,8 @@ function blur(event: FocusEvent) {
 </script>
 
 <template>
-  <section ref="root" class="note-editor note-area" aria-label="错因笔记编辑器" @focusout="blur">
-    <div class="note-heading"><strong>错因笔记</strong><span :class="{ failed: storageFailed }"><i aria-hidden="true"></i>{{ savedLabel }}</span></div>
+  <section ref="root" class="note-editor note-area" aria-label="笔记编辑器" @focusout="blur">
+    <div class="note-heading"><strong>我的笔记</strong><span :class="{ failed: storageFailed }"><i aria-hidden="true"></i>{{ savedLabel }}</span></div>
     <div class="editor-topbar">
       <div class="editor-modes" role="group" aria-label="笔记编辑布局"><button v-for="item in modes" :key="item.id" :aria-pressed="mode === item.id" :class="{ active: mode === item.id }" @click="mode = item.id">{{ item.title }}</button></div>
       <div><button v-if="repairedSource !== modelValue" class="copy-button" @click="update(repairedSource)">整理粘贴格式</button><button class="copy-button" :disabled="!modelValue" @click="copy">复制 Markdown</button></div>
