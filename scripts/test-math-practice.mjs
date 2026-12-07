@@ -37,7 +37,7 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 579)
+assert.equal(examsCatalog.questions.length, 582)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 20)
 assert.equal(bookCatalog.papers.length, 12)
@@ -55,6 +55,8 @@ assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math2-2025-q7-weak10',
   'math2-2026-challenge-partials-660-q242', 'math2-2026-challenge-product-differentiability',
   'math2-challenge-absolute-value-highest-derivative',
+  'math2-challenge-area-log-line-dx-dy',
+  'math2-challenge-area-reciprocal-curve-derivative',
   'math2-challenge-curvature-circle-parabola',
   'math2-challenge-daguanyuan-1591', 'math2-challenge-daguanyuan-1592',
   'math2-challenge-definite-integral-jump-antiderivative',
@@ -62,6 +64,7 @@ assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math2-challenge-definite-integral-midpoint-parity-quintic',
   'math2-challenge-derivative-definition-criteria',
   'math2-challenge-diagonal-congruence-permutation',
+  'math2-challenge-indefinite-integral-complete-square-split-numerator',
   'math2-challenge-multivariable-closed-region-extrema', 'math2-challenge-multivariable-closed-region-extrema-lagrange',
   'math2-challenge-multivariable-closed-region-extrema-triangle',
   'math2-challenge-multivariable-coordinate-change-eliminate-pure-partials',
@@ -91,6 +94,7 @@ assert.deepEqual(challengeGroups.map(group => [group.id, group.questions.length]
   ['piecewise-one-sided-derivatives', 1], ['piecewise-composite-derivative', 1],
   ['higher-derivatives', 6], ['curvature-circle', 2], ['related-rates', 1],
   ['definite-integral-midpoint-parity', 2], ['definite-integral-domain-and-breakpoints', 1],
+  ['plane-area-dx-dy-boundaries', 2], ['indefinite-integral-quadratic-radical', 1],
   ['multivariable-extrema-degenerate', 4], ['multivariable-closed-region-extrema', 3],
   ['multivariable-partials-differentiability', 1], ['multivariable-direct-chain-rule', 1],
   ['multivariable-chain-rule-derivative-conditions', 3], ['multivariable-coordinate-change-partials', 2],
