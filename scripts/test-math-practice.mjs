@@ -101,6 +101,22 @@ assert.deepEqual(challengeGroups.map(group => [group.id, group.questions.length]
   ['multivariable-substitution-argument-order', 2],
   ['vector-dependence', 4], ['linear-systems', 1], ['quadratic-forms', 4],
 ])
+for (const group of challengeGroups) {
+  for (const [, src] of (group.guide ?? '').matchAll(/\]\((practice-figures\/[^)]+)\)/g)) {
+    assert.ok(existsSync(resolve(root, 'client/public', src)), group.id + ' 缺少原图 ' + src)
+  }
+  for (const question of group.questions) {
+    for (const image of [...(question.figures ?? []), ...(question.explanationImages ?? [])]) {
+      assert.ok(existsSync(resolve(root, 'client/public', image.src)), question.id + ' 缺少原图 ' + image.src)
+      assert.ok(image.width > 0 && image.height > 0 && image.alt.trim())
+    }
+  }
+}
+const areaChallenge = challengeGroups.find(group => group.id === 'plane-area-dx-dy-boundaries')
+assert.match(areaChallenge.guide, /practice-figures\/user-area-dx-dy-comparison\.png/)
+assert.ok(areaChallenge.questions.every(question => question.figures?.some(image => image.caption === '题目原图')))
+assert.ok(challengeGroups.find(group => group.id === 'indefinite-integral-quadratic-radical').questions[0].figures
+  ?.some(image => image.src === 'practice-figures/user-quadratic-radical-problem.png'))
 assert.deepEqual(challengeGroups.find(group => group.id === 'higher-derivatives').questions.map(q => q.id), [
   'math2-challenge-daguanyuan-1591',
   'math2-challenge-daguanyuan-1592',
