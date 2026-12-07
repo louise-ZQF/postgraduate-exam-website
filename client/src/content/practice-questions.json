@@ -12853,6 +12853,36 @@
     "searchText": "880 第四章 基础 解答第7题 二元函数 有界闭区域 圆盘 最大值 内部驻点 拉格朗日乘数法 边界条件极值"
   },
   {
+    "id": "math2-challenge-definite-integral-midpoint-parity-cubic",
+    "challenge": "standalone",
+    "challengeTopic": "definite-integral-midpoint-parity",
+    "year": 2026,
+    "number": "1",
+    "kind": "original",
+    "source": "2026 年试题",
+    "topic": "高等数学 / 一元函数积分 / 定积分计算：移到中点后用奇函数积分为零",
+    "type": "fill",
+    "stem": "计算积分\n\\[ \\int_0^1 x(x-1)\\left(x-\\frac12\\right)\\,dx=\\underline{\\qquad}. \\]",
+    "answer": "\\[ \\boxed{0} \\]",
+    "explanation": "### 第一步，找到积分区间的中点\n\n\\([0,1]\\) 的中点是 \\(\\dfrac12\\)。题面刚好有一个因子 \\(x-\\dfrac12\\)，因此令 \\(t=x-\\dfrac12\\)，即 \\(x=t+\\dfrac12\\)，则 \\(dx=dt\\)，积分区间变成 \\(\\left[-\\dfrac12,\\dfrac12\\right]\\)。\n\n### 第二步，把关于中点对称的因子配起来\n\n原来的 \\(x\\) 和 \\(x-1\\) 变为 \\(t+\\dfrac12\\) 和 \\(t-\\dfrac12\\)，所以\n\\[ \\int_0^1 x(x-1)\\left(x-\\frac12\\right)\\,dx\n=\\int_{-1/2}^{1/2}\\left(t^2-\\frac14\\right)t\\,dt. \\]\n\n### 第三步，利用奇偶性\n\n\\(\\left(t^2-\\dfrac14\\right)\\) 是偶函数，\\(t\\) 是奇函数，乘积是奇函数。积分区间关于 \\(0\\) 对称，故积分为 \\(\\boxed{0}\\)。\n\n**考场第一眼**：看到 \\(x-\\dfrac12\\)，先确认 \\(\\dfrac12\\) 正好是 \\(0\\) 和 \\(1\\) 的中点。把区间移到原点后，剩下的两个因子自然就配成了平方差。",
+    "searchText": "2026 定积分 中点换元 奇偶性 转换 对称区间 0到1 平方差 奇函数积分为零"
+  },
+  {
+    "id": "math2-challenge-definite-integral-midpoint-parity-quintic",
+    "challenge": "standalone",
+    "challengeTopic": "definite-integral-midpoint-parity",
+    "year": 2010,
+    "number": "2",
+    "kind": "original",
+    "source": "2010 北京竞赛",
+    "topic": "高等数学 / 一元函数积分 / 定积分计算：中点换元后对称因子配对",
+    "type": "solution",
+    "stem": "计算积分\n\\[ \\int_0^4 x(x-1)(x-2)(x-3)(x-4)\\,dx. \\]",
+    "answer": "\\[ \\boxed{0} \\]",
+    "explanation": "### 第一步，用中点 \\(2\\) 换元\n\n令 \\(t=x-2\\)，则 \\(dx=dt\\)，区间 \\([0,4]\\) 变成 \\([-2,2]\\)。五个因子依次变为 \\(t+2,\\ t+1,\\ t,\\ t-1,\\ t-2\\)。\n\n### 第二步，把离中点等距的因子配对\n\n\\[\n\\begin{aligned}\n\\int_0^4 x(x-1)(x-2)(x-3)(x-4)\\,dx\n&=\\int_{-2}^2(t+2)(t+1)t(t-1)(t-2)\\,dt\\\\\n&=\\int_{-2}^2(t^2-4)(t^2-1)t\\,dt.\n\\end{aligned}\n\\]\n\n### 第三步，利用奇偶性\n\n\\((t^2-4)(t^2-1)\\) 是偶函数，乘上中心留下的一个 \\(t\\) 后是奇函数。在 \\([-2,2]\\) 上积分等于 \\(\\boxed{0}\\)。\n\n**考场第一眼**：零点 \\(0,4\\) 成一对，\\(1,3\\) 成一对，中间只剩零点 \\(2\\)。换元后两对都变成偶因子，中心留下的 \\(t\\) 决定了整个乘积是奇函数。",
+    "searchText": "2010 北京竞赛 定积分 中点换元 奇偶性 对称零点 五个因子 配对 平方差"
+  },
+  {
     "id": "math2-challenge-definite-integral-jump-antiderivative",
     "challenge": "standalone",
     "challengeTopic": "definite-integral-domain-and-breakpoints",
