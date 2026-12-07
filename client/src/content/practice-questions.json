@@ -12853,6 +12853,21 @@
     "searchText": "880 第四章 基础 解答第7题 二元函数 有界闭区域 圆盘 最大值 内部驻点 拉格朗日乘数法 边界条件极值"
   },
   {
+    "id": "math2-challenge-definite-integral-jump-antiderivative",
+    "challenge": "standalone",
+    "challengeTopic": "definite-integral-domain-and-breakpoints",
+    "year": 2026,
+    "number": "1",
+    "kind": "exercise",
+    "source": "张宇 1k · 第九章 · 基础 · 第 24 题",
+    "topic": "高等数学 / 一元函数积分 / 原函数有跳跃时的定积分分段计算",
+    "type": "fill",
+    "stem": "\\[ \\int_{-1}^{1}\\left(\\frac{1}{1+2^{1/x}}\\right)'\\,dx=\\underline{\\qquad}. \\]",
+    "answer": "\\[ \\boxed{\\frac23} \\]",
+    "explanation": "### 第一步，检查题面函数的定义域\n\n设 \\(F(x)=\\dfrac{1}{1+2^{1/x}}\\)。分母 \\(1+2^{1/x}\\) 始终为正，**真正限制定义域的是指数里的 \\(1/x\\)**，所以 \\(x\\ne0\\)。积分区间 \\([-1,1]\\) 跨过 \\(0\\)，要分别看两侧。\n\n### 第二步，先看 \\(1/x\\) 的方向，再判断整个 \\(F(x)\\) 的极限\n\n\\[\n\\begin{aligned}\nx\\to0^-&:\\quad \\frac1x\\to-\\infty,\\quad 2^{1/x}\\to0,\\quad F(x)\\to1,\\\\\nx\\to0^+&:\\quad \\frac1x\\to+\\infty,\\quad 2^{1/x}\\to+\\infty,\\quad F(x)\\to0.\n\\end{aligned}\n\\]\n\n**左段的终点是 \\(F(0^-)=1\\)，右段的起点是 \\(F(0^+)=0\\)。** 这两个数不一样，计算时都要保留。\n\n### 第三步，分别用牛顿—莱布尼茨公式\n\n\\(F(-1)=\\dfrac{2}{3}\\)，\\(F(1)=\\dfrac{1}{3}\\)。两段积分都收敛：\n\n\\[ \\begin{aligned}\n\\int_{-1}^{1}F'(x)\\,dx\n&=\\lim_{t\\to0^-}\\int_{-1}^{t}F'(x)\\,dx\n  +\\lim_{s\\to0^+}\\int_s^{1}F'(x)\\,dx\\\\\n&=\\bigl[F(0^-)-F(-1)\\bigr]+\\bigl[F(1)-F(0^+)\\bigr]\\\\\n&=\\left(1-\\frac23\\right)+\\left(\\frac13-0\\right)\\\\\n&=\\boxed{\\frac23}.\n\\end{aligned} \\]\n\n若只算 \\(F(1)-F(-1)\\)，会漏掉中间的 \\(F(0^-)-F(0^+)=1\\)。这里出问题的是题面给的 \\(F\\) 在 \\(0\\) 处有跳跃。实际上，\\(F'(x)\\) 在 \\(0\\) 两侧都趋于 \\(0\\)，把被积函数在这一点补成 \\(0\\) 也得到同一个积分值。",
+    "searchText": "张宇1000题 第九章 第24题 定积分 分段积分 牛顿莱布尼茨 定义域 1/x 指数 左右极限 原函数跳跃 断点"
+  },
+  {
     "id": "math2-challenge-multivariable-direct-chain-rule-slot-notation",
     "challenge": "standalone",
     "challengeTopic": "multivariable-direct-chain-rule",

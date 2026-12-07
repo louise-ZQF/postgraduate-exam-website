@@ -37,7 +37,7 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 576)
+assert.equal(examsCatalog.questions.length, 577)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 20)
 assert.equal(bookCatalog.papers.length, 12)
@@ -57,6 +57,7 @@ assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math2-challenge-absolute-value-highest-derivative',
   'math2-challenge-curvature-circle-parabola',
   'math2-challenge-daguanyuan-1591', 'math2-challenge-daguanyuan-1592',
+  'math2-challenge-definite-integral-jump-antiderivative',
   'math2-challenge-derivative-definition-criteria',
   'math2-challenge-diagonal-congruence-permutation',
   'math2-challenge-multivariable-closed-region-extrema', 'math2-challenge-multivariable-closed-region-extrema-lagrange',
@@ -87,6 +88,7 @@ assert.deepEqual(challengeGroups.map(group => [group.id, group.questions.length]
   ['absolute-value-product-differentiability', 4], ['infinitesimal-order-differentiability', 2],
   ['piecewise-one-sided-derivatives', 1], ['piecewise-composite-derivative', 1],
   ['higher-derivatives', 6], ['curvature-circle', 2], ['related-rates', 1],
+  ['definite-integral-domain-and-breakpoints', 1],
   ['multivariable-extrema-degenerate', 4], ['multivariable-closed-region-extrema', 3],
   ['multivariable-partials-differentiability', 1], ['multivariable-direct-chain-rule', 1],
   ['multivariable-chain-rule-derivative-conditions', 3], ['multivariable-coordinate-change-partials', 2],
