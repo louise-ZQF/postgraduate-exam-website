@@ -12868,6 +12868,36 @@
     "searchText": "多元复合函数 直接求偏导 链式求导 f1 f2 第一元偏导 第二元偏导 参数位置 固定 y"
   },
   {
+    "id": "math2-challenge-multivariable-coordinate-change-rearrange",
+    "challenge": "standalone",
+    "challengeTopic": "multivariable-coordinate-change-partials",
+    "year": 2026,
+    "number": "2",
+    "kind": "exercise",
+    "source": "880 · 例 2　移项后转换二阶偏导数",
+    "topic": "高等数学 / 多元函数微分 / 移项构造复合函数并转换二阶偏导数",
+    "type": "solution",
+    "stem": "设 \\(w=xy-z\\)，\\(z=z(x,y)\\) 有二阶连续的偏导数，且满足\n\\[ \\frac{\\partial^2z}{\\partial x^2}+2\\frac{\\partial^2z}{\\partial x\\,\\partial y}+\\frac{\\partial^2z}{\\partial y^2}=0, \\]\n作变换 \\(u=x+y,\\ v=x-y\\)。\n\n（Ⅰ）求 \\(\\dfrac{\\partial^2w}{\\partial u^2}\\)。\n\n（Ⅱ）若 \\(\\dfrac{\\partial w}{\\partial u}(0,v)=ve^{-v}\\)，\\(w(0,v)=\\dfrac{v^2}{4}\\)，求 \\(z(x,y)\\) 的表达式。",
+    "answer": "（Ⅰ）\\(\\displaystyle w_{uu}=\\frac12\\)。\n\n（Ⅱ）\\(\\displaystyle z(x,y)=-\\frac{(x-y)^2}{2}-(x+y)(x-y)e^{-(x-y)}\\)。",
+    "explanation": "### （Ⅰ）先移项，再对旧变量求偏导\n\n**题设给的是 \\(z\\) 的偏导，要求的是 \\(w\\) 的偏导。** 先移项，再把新变量代入 \\(w\\) 的括号：\n\\[ z(x,y)=xy-w(x+y,x-y). \\]\n这里 \\(w\\) 的第一元是 \\(u\\)，第二元是 \\(v\\)，所以 \\(w''_{11}=w_{uu}\\)。下面 \\(w\\) 的各个偏导均在 \\((x+y,x-y)\\) 处取值。\n\n先对 \\(x,y\\) 求一阶偏导：\n\\[ z_x=y-w_u-w_v,\\qquad z_y=x-w_u+w_v. \\]\n\n再求二阶偏导。由二阶偏导连续可交换混合偏导的顺序：\n\\[ \\begin{aligned}\nz_{xx}&=-w_{uu}-2w_{uv}-w_{vv},\\\\\nz_{xy}&=1-w_{uu}+w_{vv},\\\\\nz_{yy}&=-w_{uu}+2w_{uv}-w_{vv}.\n\\end{aligned} \\]\n\n按题设的系数合并，\\(w_{uv}\\) 和 \\(w_{vv}\\) 的项都抵消：\n\\[ z_{xx}+2z_{xy}+z_{yy}=2-4w_{uu}=0. \\]\n因此\n\\[ \\boxed{w_{uu}=w''_{11}=\\frac12}. \\]\n\n### （Ⅱ）对 \\(u\\) 积分两次，再换回 \\(x,y\\)\n\n对 \\(u\\) 积分，\\(v\\) 固定，积分常数可以是 \\(v\\) 的函数：\n\\[ w_u(u,v)=\\frac u2+C(v). \\]\n由 \\(w_u(0,v)=ve^{-v}\\)，得 \\(C(v)=ve^{-v}\\)。再对 \\(u\\) 积分：\n\\[ w(u,v)=\\frac{u^2}{4}+uv e^{-v}+D(v). \\]\n由 \\(w(0,v)=\\dfrac{v^2}{4}\\)，得 \\(D(v)=\\dfrac{v^2}{4}\\)。\n\n题目最后要的是 \\(z(x,y)\\)。将 \\(u=x+y,\\ v=x-y\\) 代入 \\(z=xy-w\\)：\n\\[ \\begin{aligned}\nz(x,y)\n&=xy-\\frac{(x+y)^2}{4}-(x+y)(x-y)e^{-(x-y)}-\\frac{(x-y)^2}{4}\\\\\n&=\\boxed{-\\frac{(x-y)^2}{2}-(x+y)(x-y)e^{-(x-y)}}.\n\\end{aligned} \\]",
+    "searchText": "880 变量替换 偏导数转换 移项构造复合关系 z=xy-w w11 二阶偏导 积分还原"
+  },
+  {
+    "id": "math2-challenge-multivariable-coordinate-change-eliminate-pure-partials",
+    "challenge": "standalone",
+    "challengeTopic": "multivariable-coordinate-change-partials",
+    "year": 2026,
+    "number": "3",
+    "kind": "exercise",
+    "source": "例 3　换元后只保留混合偏导数",
+    "topic": "高等数学 / 多元函数微分 / 更换自变量消去纯二阶偏导数项",
+    "type": "solution",
+    "stem": "已知 \\(u=f(x,y)\\)，且\n\\[ 4\\frac{\\partial^2u}{\\partial x^2}+12\\frac{\\partial^2u}{\\partial x\\,\\partial y}+5\\frac{\\partial^2u}{\\partial y^2}=0. \\]\n作变量替换 \\(\\xi=x+ay,\\ \\eta=x+by\\)，使原等式化为\n\\[ \\frac{\\partial^2u}{\\partial \\xi\\,\\partial \\eta}=0. \\]\n求 \\(a,b\\)。",
+    "answer": "\\[ \\boxed{\\{a,b\\}=\\left\\{-2,-\\frac25\\right\\}}. \\] \\(a,b\\) 可交换。",
+    "explanation": "### 第一步，把同一个函数写成新变量的复合函数\n\n要求换元可逆，所以 \\(a\\ne b\\)。把 \\(u\\) 写成 \\(u(\\xi,\\eta)=u(x+ay,x+by)\\)。由链式法则，\n\\[ u_x=u_\\xi+u_\\eta,\\qquad u_y=a u_\\xi+b u_\\eta. \\]\n\n### 第二步，把原式中的三个二阶偏导换成新变量的偏导\n\n\\[ \\begin{aligned}\nu_{xx}&=u_{\\xi\\xi}+2u_{\\xi\\eta}+u_{\\eta\\eta},\\\\\nu_{xy}&=a u_{\\xi\\xi}+(a+b)u_{\\xi\\eta}+b u_{\\eta\\eta},\\\\\nu_{yy}&=a^2 u_{\\xi\\xi}+2ab\\,u_{\\xi\\eta}+b^2 u_{\\eta\\eta}.\n\\end{aligned} \\]\n\n代回原式，合并同类项：\n\\[ \\begin{aligned}\n&(4+12a+5a^2)u_{\\xi\\xi}\\\\\n&\\quad+[8+12(a+b)+10ab]u_{\\xi\\eta}\\\\\n&\\quad+(4+12b+5b^2)u_{\\eta\\eta}=0.\n\\end{aligned} \\]\n\n### 第三步，消去两项纯二阶偏导\n\n要只保留混合偏导 \\(u_{\\xi\\eta}\\)，就令 \\(u_{\\xi\\xi}\\) 和 \\(u_{\\eta\\eta}\\) 的系数都为零。于是 \\(a,b\\) 都是方程\n\\[ 5t^2+12t+4=(5t+2)(t+2)=0 \\]\n的根。由 \\(a\\ne b\\)，两者分别取 \\(-2\\) 和 \\(-\\frac25\\)，顺序可交换。\n\n此时 \\(a+b=-\\frac{12}{5}\\)、\\(ab=\\frac45\\)，混合偏导项的系数为\n\\[ 8+12(a+b)+10ab=-\\frac{64}{5}\\ne0. \\]\n两边除以该系数，即得 \\(u_{\\xi\\eta}=0\\)。",
+    "searchText": "变量替换 偏导数转换 同一函数更换自变量 ξ η 纯二阶偏导数消项 混合偏导数 系数为零"
+  },
+  {
     "id": "math2-challenge-reciprocal-substitution-argument-order",
     "challenge": "standalone",
     "challengeTopic": "multivariable-substitution-argument-order",
