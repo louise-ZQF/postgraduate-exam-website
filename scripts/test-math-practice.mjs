@@ -37,7 +37,7 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 572)
+assert.equal(examsCatalog.questions.length, 574)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 20)
 assert.equal(bookCatalog.papers.length, 12)
@@ -45,12 +45,13 @@ assert.equal(new Set([...examsCatalog.questions, ...bookCatalog.questions].map(q
 assert.equal(examsCatalog.papers.reduce((sum, paper) => sum + paper.questions.length, 0), 530)
 assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math1-1996-challenge-piecewise-inverse', 'math1-2017-challenge-derivative-parity',
-  'math1-2020-q2-derivative-definition', 'math1-2022-q21-quadratic-form', 'math1-2024-q4-derivative-definition',
+  'math1-2020-q2-derivative-definition', 'math1-2022-q21-quadratic-form',
+  'math1-2024-challenge-composite-second-derivative-from-differential', 'math1-2024-q4-derivative-definition',
   'math2-1987-challenge-unbounded-oscillation', 'math2-1994-challenge-piecewise-one-sided-derivative', 'math2-1998-challenge-absolute-value-product',
   'math2-2010-challenge-beijing-absolute-value-product', 'math2-2010-challenge-log-higher-derivative',
   'math2-2015-challenge-exponential-product', 'math2-2015-challenge-log-taylor-coefficient',
   'math2-2018-q2-original', 'math2-2018-q20-original', 'math2-2019-q22-original',
-  'math2-2024-q11-original', 'math2-2024-q16-exercise1', 'math2-2024-q16-original', 'math2-2025-q16-exercise11',
+  'math2-2024-q11-original', 'math2-2024-q16-exercise1', 'math2-2024-q16-original', 'math2-2024-q20-original', 'math2-2025-q16-exercise11',
   'math2-2025-q7-weak10',
   'math2-2026-challenge-partials-660-q242', 'math2-2026-challenge-product-differentiability',
   'math2-challenge-absolute-value-highest-derivative',
@@ -72,6 +73,7 @@ assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math2-challenge-trig-fractional-power-differentiability',
   'math2-challenge-vector-block-independence',
   'math2-ll6-2027-set3-q22-original',
+  'math3-2003-challenge-composite-sum-second-partials',
   'math3-2012-q10-piecewise-composite-derivative', 'math3-2024-challenge-integral-infinitesimal-order',
   'math3-2026-challenge-limit-order-619',
 ])
@@ -84,7 +86,8 @@ assert.deepEqual(challengeGroups.map(group => [group.id, group.questions.length]
   ['piecewise-one-sided-derivatives', 1], ['piecewise-composite-derivative', 1],
   ['higher-derivatives', 6], ['curvature-circle', 2], ['related-rates', 1],
   ['multivariable-extrema-degenerate', 4], ['multivariable-closed-region-extrema', 3],
-  ['multivariable-partials-differentiability', 1], ['multivariable-direct-chain-rule', 1], ['multivariable-substitution-argument-order', 2],
+  ['multivariable-partials-differentiability', 1], ['multivariable-direct-chain-rule', 1],
+  ['multivariable-chain-rule-derivative-conditions', 3], ['multivariable-substitution-argument-order', 2],
   ['vector-dependence', 4], ['linear-systems', 1], ['quadratic-forms', 4],
 ])
 assert.deepEqual(challengeGroups.find(group => group.id === 'higher-derivatives').questions.map(q => q.id), [

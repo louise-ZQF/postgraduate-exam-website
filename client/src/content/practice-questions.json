@@ -7472,7 +7472,24 @@
     "explanation": "这是变限积分表示的体积最值题，先列体积，直接对积分求导找最值点。\n\n第一步，绕 $x$ 轴的圆盘截面积为 $\\pi y^2=\\pi xe^{-2x}$，所以\n$$V(t)=\\pi\\int_t^{2t}xe^{-2x}dx.$$\n上下限都随 $t$ 变化，求导时分别乘各自的导数：\n$$V'(t)=\\pi[(2t)e^{-4t}\\cdot2-te^{-2t}]\n=\\pi te^{-4t}(4-e^{2t}).$$\n\n第二步，$t>0$ 时前面的因子为正，因此 $t<\\ln2$ 时导数为正，$t>\\ln2$ 时为负，故最大值在 $t=\\ln2$ 取得。\n\n第三步，分部积分得 $\\int xe^{-2x}dx=-\\dfrac14(2x+1)e^{-2x}+C$，所以\n$$V(t)=\\frac\\pi4[(2t+1)e^{-2t}-(4t+1)e^{-4t}].$$\n代入 $e^{-2t}=1/4$、$e^{-4t}=1/16$，得 $V_{\\max}=\\dfrac{\\pi(4\\ln2+3)}{64}$。\n\n变限积分求最值先对原积分求导，找到最值点后再算积分值，通常计算更少。"
   },
   {
+    "id": "math3-2003-challenge-composite-sum-second-partials",
+    "challenge": "standalone",
+    "challengeTopic": "multivariable-chain-rule-derivative-conditions",
+    "year": 2003,
+    "number": "1",
+    "kind": "original",
+    "source": "2003 年数学三 · 已知二阶偏导数之和",
+    "topic": "高等数学 / 多元函数微分 / 已知二阶偏导数之和，求复合函数的二阶偏导数之和",
+    "type": "solution",
+    "stem": "设 \\(f(u,v)\\) 具有二阶连续偏导数，且\n\\[ \\frac{\\partial^2f}{\\partial u^2}+\\frac{\\partial^2f}{\\partial v^2}=1, \\]\n又\n\\[ g(x,y)=f\\left[xy,\\frac12(x^2-y^2)\\right], \\]\n求\n\\[ \\frac{\\partial^2g}{\\partial x^2}+\\frac{\\partial^2g}{\\partial y^2}. \\]",
+    "answer": "\\[ \\boxed{x^2+y^2} \\]",
+    "explanation": "### 第一步，转换已知条件\n\n\\[ \\boxed{f''_{11}+f''_{22}=1} \\]\n\n### 第二步，写出求导关系链\n\n所有 \\(f\\) 的偏导都在 \\(\\left(xy,\\frac12(x^2-y^2)\\right)\\) 处取值。\n\n\\[ \\frac{\\partial g}{\\partial x}=yf'_1+xf'_2 \\]\n\n\\[ \\frac{\\partial g}{\\partial y}=xf'_1-yf'_2 \\]\n\n### 第三步，继续求二阶偏导\n\n\\[ \\begin{aligned}\n\\frac{\\partial^2g}{\\partial x^2} &=y(yf''_{11}+xf''_{12})\\\\\n&\\quad+f'_2+x(yf''_{21}+xf''_{22})\\\\\n&=y^2f''_{11}+2xyf''_{12}+f'_2+x^2f''_{22}.\n\\end{aligned} \\]\n\n\\[ \\begin{aligned}\n\\frac{\\partial^2g}{\\partial y^2} &=x(xf''_{11}-yf''_{12})\\\\\n&\\quad-f'_2-y(xf''_{21}-yf''_{22})\\\\\n&=x^2f''_{11}-2xyf''_{12}-f'_2+y^2f''_{22}.\n\\end{aligned} \\]\n\n### 第四步，相加，代入已知条件\n\n\\[ \\begin{aligned}\n\\frac{\\partial^2g}{\\partial x^2}+\\frac{\\partial^2g}{\\partial y^2}\n&=(x^2+y^2)(f''_{11}+f''_{22})\\\\\n&=\\boxed{x^2+y^2}.\n\\end{aligned} \\]\n\n关键思想：正常求导，通过抵消、合并、提取公因式，凑出已知条件。",
+    "searchText": "已知偏导条件型 二阶偏导数之和 链式法则 第一元 第二元 f11 f22"
+  },
+  {
     "id": "math2-2024-q20-original",
+    "challenge": "paper",
+    "challengeTopic": "multivariable-chain-rule-derivative-conditions",
     "year": 2024,
     "number": "20",
     "examNumber": "20",
@@ -7482,7 +7499,23 @@
     "type": "solution",
     "stem": "已知函数 $f(u,v)$ 具有二阶连续偏导数，且函数 $g(x,y)=f(2x+y,3x-y)$ 满足\n$$\\frac{\\partial^2g}{\\partial x^2}+\\frac{\\partial^2g}{\\partial x\\partial y}-6\\frac{\\partial^2g}{\\partial y^2}=1.$$\n（1）求 $\\displaystyle\\frac{\\partial^2f}{\\partial u\\partial v}$；\n\n（2）若 $\\displaystyle\\frac{\\partial f}{\\partial u}(u,0)=ue^{-u}$、$f(0,v)=\\frac{v^2}{50}-1$，求 $f(u,v)$ 的表达式。",
     "answer": "（1）$\\displaystyle\\frac{\\partial^2f}{\\partial u\\partial v}=\\frac1{25}$；（2）$\\displaystyle f(u,v)=-(u+1)e^{-u}+\\frac{uv}{25}+\\frac{v^2}{50}$。",
-    "explanation": "这是复合函数二阶偏导与还原函数题，先逐次使用链式法则，再利用边界条件积分。\n\n第一步，设 $u=2x+y$、$v=3x-y$。由链式法则，\n$$\\frac{\\partial g}{\\partial x}=2\\frac{\\partial f}{\\partial u}+3\\frac{\\partial f}{\\partial v},\\qquad\n\\frac{\\partial g}{\\partial y}=\\frac{\\partial f}{\\partial u}-\\frac{\\partial f}{\\partial v}.$$\n所有 $f$ 的偏导都在 $(u,v)=(2x+y,3x-y)$ 处取值。继续求导，利用混合偏导相等，得\n$$\\begin{aligned}\n\\frac{\\partial^2g}{\\partial x^2}&=4\\frac{\\partial^2f}{\\partial u^2}+12\\frac{\\partial^2f}{\\partial u\\,\\partial v}+9\\frac{\\partial^2f}{\\partial v^2},\\\\\n\\frac{\\partial^2g}{\\partial x\\,\\partial y}&=2\\frac{\\partial^2f}{\\partial u^2}+\\frac{\\partial^2f}{\\partial u\\,\\partial v}-3\\frac{\\partial^2f}{\\partial v^2},\\\\\n\\frac{\\partial^2g}{\\partial y^2}&=\\frac{\\partial^2f}{\\partial u^2}-2\\frac{\\partial^2f}{\\partial u\\,\\partial v}+\\frac{\\partial^2f}{\\partial v^2}.\n\\end{aligned}$$\n代入题设，三个系数分别为 $4+2-6=0$、$12+1+12=25$、$9-3-6=0$，所以 $25\\dfrac{\\partial^2f}{\\partial u\\,\\partial v}=1$，得 $\\dfrac{\\partial^2f}{\\partial u\\,\\partial v}=\\dfrac1{25}$。\n\n第二步，对 $v$ 积分，得 $\\dfrac{\\partial f}{\\partial u}=\\dfrac v{25}+C(u)$。令 $v=0$，由题设 $C(u)=ue^{-u}$。再对 $u$ 积分，得\n$$f(u,v)=\\frac{uv}{25}-(u+1)e^{-u}+D(v).$$\n令 $u=0$，由 $f(0,v)=v^2/50-1$，得 $D(v)=v^2/50$，所以\n$$f(u,v)=-(u+1)e^{-u}+\\frac{uv}{25}+\\frac{v^2}{50}.$$\n\n复合函数二阶偏导必须对每一项再次用链式法则；对一个变量积分留下的常数可以依赖另一个变量。"
+    "explanation": "### （Ⅰ）反求原函数的混合偏导数\n\n**第一步，写出求导关系链。**\n\n这里 \\(u=2x+y\\)、\\(v=3x-y\\)，所有 \\(f\\) 的偏导都在 \\((u,v)=(2x+y,3x-y)\\) 处取值。\n\n\\[ \\frac{\\partial g}{\\partial x}=2f'_1+3f'_2 \\]\n\n\\[ \\frac{\\partial g}{\\partial y}=f'_1-f'_2 \\]\n\n**第二步，求出三个二阶偏导数。**\n\n题设给出二阶偏导数连续，所以 \\(f''_{12}=f''_{21}\\)。\n\n\\[ \\begin{aligned}\n\\frac{\\partial^2g}{\\partial x^2}\n&=2(2f''_{11}+3f''_{12})\\\\\n&\\quad+3(2f''_{21}+3f''_{22})\\\\\n&=4f''_{11}+12f''_{12}+9f''_{22}.\n\\end{aligned} \\]\n\n\\[ \\begin{aligned}\n\\frac{\\partial^2g}{\\partial x\\,\\partial y}\n&=2(f''_{11}-f''_{12})\\\\\n&\\quad+3(f''_{21}-f''_{22})\\\\\n&=2f''_{11}+f''_{12}-3f''_{22}.\n\\end{aligned} \\]\n\n\\[ \\begin{aligned}\n\\frac{\\partial^2g}{\\partial y^2}\n&=(f''_{11}-f''_{12})\\\\\n&\\quad-(f''_{21}-f''_{22})\\\\\n&=f''_{11}-2f''_{12}+f''_{22}.\n\\end{aligned} \\]\n\n**第三步，代入题目给出的等式。**\n\n\\[ \\begin{aligned}\n&(4+2-6)f''_{11}\\\\\n&+(12+1+12)f''_{12}\\\\\n&+(9-3-6)f''_{22}=1.\n\\end{aligned} \\]\n\n化简得\n\n\\[ 25f''_{12}=1. \\]\n\n所以\n\n\\[ \\boxed{\\frac{\\partial^2f}{\\partial u\\,\\partial v}=\\frac1{25}} \\]\n\n### （Ⅱ）根据偏导数与给定条件还原原函数\n\n由第一问，对 \\(v\\) 积分：\n\n\\[ \\frac{\\partial f}{\\partial u}=\\frac v{25}+C(u). \\]\n\n令 \\(v=0\\)，得到\n\n\\[ C(u)=ue^{-u}. \\]\n\n因此\n\n\\[ \\frac{\\partial f}{\\partial u}=\\frac v{25}+ue^{-u}. \\]\n\n继续对 \\(u\\) 积分：\n\n\\[ \\begin{aligned}\nf(u,v)&=\\frac{uv}{25}+\\int ue^{-u}\\,du+C(v)\\\\\n&=\\frac{uv}{25}-(u+1)e^{-u}+C(v).\n\\end{aligned} \\]\n\n令 \\(u=0\\)，得到\n\n\\[ -1+C(v)=\\frac{v^2}{50}-1. \\]\n\n所以\n\n\\[ \\boxed{f(u,v)=\\frac{uv}{25}-(u+1)e^{-u}+\\frac{v^2}{50}} \\]\n\n关键思想：已知偏导数反求原函数，需要积分；对 \\(u\\) 积分时，积分常数写成 \\(C(v)\\)，对 \\(v\\) 积分时，积分常数写成 \\(C(u)\\)。",
+    "searchText": "已知偏导条件型 混合偏导数 二阶偏导 链式求导 反求原函数 积分常数 f11 f12 f22"
+  },
+  {
+    "id": "math1-2024-challenge-composite-second-derivative-from-differential",
+    "challenge": "standalone",
+    "challengeTopic": "multivariable-chain-rule-derivative-conditions",
+    "year": 2024,
+    "number": "3",
+    "kind": "original",
+    "source": "2024 年数学一 · 已知全微分，求二阶导数",
+    "topic": "高等数学 / 多元函数微分 / 已知全微分，求复合函数在一点的二阶导数",
+    "type": "solution",
+    "stem": "设 \\(f(u,v)\\) 具有二阶连续偏导数，且\n\\[ \\left.df\\right|_{(1,1)}=3du+4dv. \\]\n令\n\\[ y=f(\\cos x,1+x^2), \\]\n求\n\\[ \\left.\\frac{d^2y}{dx^2}\\right|_{x=0}. \\]",
+    "answer": "\\[ \\boxed{5} \\]",
+    "explanation": "### 第一步，转换已知条件\n\n根据全微分公式\n\n\\[ df=\\frac{\\partial f}{\\partial u}du+\\frac{\\partial f}{\\partial v}dv, \\]\n\n比较系数得\n\n\\[ \\boxed{f'_1(1,1)=3,\\quad f'_2(1,1)=4} \\]\n\n### 第二步，写出求导关系链\n\n所有 \\(f\\) 的偏导都在 \\((\\cos x,1+x^2)\\) 处取值。\n\n\\[ \\frac{dy}{dx}=-\\sin x\\cdot f'_1+2xf'_2. \\]\n\n### 第三步，继续求导，注意乘积求导\n\n\\[ \\begin{aligned}\n\\frac{d^2y}{dx^2}={}&-\\cos x\\cdot f'_1\\\\\n&-\\sin x(-\\sin x\\cdot f''_{11}+2xf''_{12})\\\\\n&+2f'_2\\\\\n&+2x(-\\sin x\\cdot f''_{21}+2xf''_{22}).\n\\end{aligned} \\]\n\n### 第四步，代入 \\(x=0\\)\n\n此时\n\n\\[ u=\\cos0=1,\\qquad v=1+0^2=1. \\]\n\n由于 \\(\\sin0=0\\) 且 \\(2x\\) 在 \\(x=0\\) 时为零，所有含二阶偏导数的项都消失了。\n\n\\[ \\begin{aligned}\n\\left.\\frac{d^2y}{dx^2}\\right|_{x=0}\n&=-f'_1(1,1)+2f'_2(1,1)\\\\\n&=-3+2\\times4\\\\\n&=\\boxed{5}.\n\\end{aligned} \\]",
+    "searchText": "已知偏导条件型 全微分 比较 du dv 系数 多元复合函数 二阶导数 f1 f2 f11 f12"
   },
   {
     "id": "math2-zy2026-set2-q2-exercise2",
