@@ -3770,16 +3770,7 @@
         "text": "$f(x)=\\cos\\sqrt{|x|}$"
       }
     ],
-    "correctOption": "D",
-    "figures": [
-      {
-        "src": "practice-figures/user-2018-trig-differentiability.png",
-        "alt": "2018 年含绝对值的三角函数可导性原题",
-        "width": 1760,
-        "height": 400,
-        "caption": "题目原图"
-      }
-    ]
+    "correctOption": "D"
   },
   {
     "id": "math2-2018-q6-original",
@@ -3904,16 +3895,7 @@
     "type": "solution",
     "stem": "已知曲线 $L:y=\\dfrac49x^2$（$x\\ge0$），点 $O(0,0)$、$A(0,1)$。设 $P$ 是 $L$ 上的动点，$S$ 是直线 $OA$、直线 $AP$ 及曲线 $L$ 所围图形的面积。若 $P$ 运动到 $(3,4)$ 时沿 $x$ 轴正向的速度是 $4$，求此时 $S$ 关于时间 $t$ 的变化率。",
     "answer": "$\\displaystyle\\frac{dS}{dt}=10$。",
-    "explanation": "这是面积的相关变化率题，先把面积表示成动点横坐标的函数。\n\n第一步，设动点为 $P=(u,\\dfrac49u^2)$，$u>0$。直线 $AP$ 过 $(0,1)$，所以方程为 $y=1+(\\dfrac{4u}9-\\dfrac1u)x$。在 $0\\le x\\le u$ 上，这条直线位于抛物线上方，因此\n$$\\begin{aligned}\nS(u)&=\\int_0^u\\left[1+\\left(\\frac{4u}9-\\frac1u\\right)x-\\frac49x^2\\right]dx\\\\\n&=u+\\frac12\\left(\\frac{4u}9-\\frac1u\\right)u^2-\\frac4{27}u^3\n=\\frac u2+\\frac{2u^3}{27}.\n\\end{aligned}$$\n\n第二步，$u$ 随时间变化，按链式法则，\n$$\\frac{dS}{dt}=\\frac{dS}{du}\\frac{du}{dt}\n=\\left(\\frac12+\\frac{2u^2}9\\right)\\frac{du}{dt}.$$\n代入 $u=3$、$\\dfrac{du}{dt}=4$，得 $\\dfrac{dS}{dt}=\\dfrac52\\times4=10$。\n\n变化率题先让所求几何量成为一个位置变量的函数，再乘位置对时间的导数。",
-    "figures": [
-      {
-        "src": "practice-figures/user-related-rates-area-problem.png",
-        "alt": "面积相关变化率原题",
-        "width": 2010,
-        "height": 200,
-        "caption": "题目原图"
-      }
-    ]
+    "explanation": "这是面积的相关变化率题，先把面积表示成动点横坐标的函数。\n\n第一步，设动点为 $P=(u,\\dfrac49u^2)$，$u>0$。直线 $AP$ 过 $(0,1)$，所以方程为 $y=1+(\\dfrac{4u}9-\\dfrac1u)x$。在 $0\\le x\\le u$ 上，这条直线位于抛物线上方，因此\n$$\\begin{aligned}\nS(u)&=\\int_0^u\\left[1+\\left(\\frac{4u}9-\\frac1u\\right)x-\\frac49x^2\\right]dx\\\\\n&=u+\\frac12\\left(\\frac{4u}9-\\frac1u\\right)u^2-\\frac4{27}u^3\n=\\frac u2+\\frac{2u^3}{27}.\n\\end{aligned}$$\n\n第二步，$u$ 随时间变化，按链式法则，\n$$\\frac{dS}{dt}=\\frac{dS}{du}\\frac{du}{dt}\n=\\left(\\frac12+\\frac{2u^2}9\\right)\\frac{du}{dt}.$$\n代入 $u=3$、$\\dfrac{du}{dt}=4$，得 $\\dfrac{dS}{dt}=\\dfrac52\\times4=10$。\n\n变化率题先让所求几何量成为一个位置变量的函数，再乘位置对时间的导数。"
   },
   {
     "id": "math2-2018-q21-original",
@@ -4434,16 +4416,7 @@
     "type": "solution",
     "stem": "已知向量组\n$$\\mathrm I:\\quad\\alpha_1=\\begin{pmatrix}1\\\\1\\\\4\\end{pmatrix},\\quad\n\\alpha_2=\\begin{pmatrix}1\\\\0\\\\4\\end{pmatrix},\\quad\n\\alpha_3=\\begin{pmatrix}1\\\\2\\\\a^2+3\\end{pmatrix},$$\n与\n$$\\mathrm {II}:\\quad\\beta_1=\\begin{pmatrix}1\\\\1\\\\a+3\\end{pmatrix},\\quad\n\\beta_2=\\begin{pmatrix}0\\\\2\\\\1-a\\end{pmatrix},\\quad\n\\beta_3=\\begin{pmatrix}1\\\\3\\\\a^2+3\\end{pmatrix}.$$\n若向量组I与II等价，求 $a$ 的取值，并将 $\\beta_3$ 用 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性表示。",
     "answer": "$a\\ne-1$，可以统一表示为 $\\beta_3=\\alpha_1-\\alpha_2+\\alpha_3$。",
-    "explanation": "这是含参数向量组等价与线性表示题，先按两组行列式是否为0分类，再设系数求表示。\n\n第一步，把两组向量分别按列组成 $M,N$，计算\n$$|M|=1-a^2,\\qquad |N|=2(a^2-1).$$\n当 $a\\ne\\pm1$ 时，两个矩阵都可逆，任意三维向量都可由各自的三个列向量表示，所以两组能相互表示，等价。\n\n第二步，检查 $a=1$。此时\n$$\\beta_1=\\alpha_1,\\quad \\beta_2=2\\alpha_1-2\\alpha_2,\\quad\n\\beta_3=3\\alpha_1-2\\alpha_2,\\quad \\alpha_3=2\\alpha_1-\\alpha_2.$$\n反向有 $\\alpha_1=\\beta_1$、$\\alpha_2=\\beta_1-\\dfrac12\\beta_2$，故两组仍能相互表示，等价。当 $a=-1$ 时，所有 $\\alpha_i$ 的第三分量都等于第一分量的4倍，它们的任意线性组合也如此；但 $\\beta_2=(0,2,2)^{\\mathsf T}$ 不满足，所以不能表示，不等价。综上 $a\\ne-1$。\n\n第三步，设 $\\beta_3=c_1\\alpha_1+c_2\\alpha_2+c_3\\alpha_3$，比较分量，得\n$$\\begin{cases}c_1+c_2+c_3=1,\\\\c_1+2c_3=3,\\\\4c_1+4c_2+(a^2+3)c_3=a^2+3.\\end{cases}$$\n第三式减第一式的4倍，得 $(a^2-1)c_3=a^2-1$。$a\\ne\\pm1$ 时 $c_3=1$，继而 $c_1=1$、$c_2=-1$；$a=1$ 时也可以取同一组系数。因此可统一写成\n$$\\beta_3=\\alpha_1-\\alpha_2+\\alpha_3.$$\n\n向量组等价要求能相互线性表示，行列式为0的参数值要单独代入；所求系数可正常设未知数求出。",
-    "figures": [
-      {
-        "src": "practice-figures/2019-q22-user-source.png",
-        "alt": "两向量组等价与线性表示原题",
-        "width": 1482,
-        "height": 824,
-        "caption": "题目原图"
-      }
-    ]
+    "explanation": "这是含参数向量组等价与线性表示题，先按两组行列式是否为0分类，再设系数求表示。\n\n第一步，把两组向量分别按列组成 $M,N$，计算\n$$|M|=1-a^2,\\qquad |N|=2(a^2-1).$$\n当 $a\\ne\\pm1$ 时，两个矩阵都可逆，任意三维向量都可由各自的三个列向量表示，所以两组能相互表示，等价。\n\n第二步，检查 $a=1$。此时\n$$\\beta_1=\\alpha_1,\\quad \\beta_2=2\\alpha_1-2\\alpha_2,\\quad\n\\beta_3=3\\alpha_1-2\\alpha_2,\\quad \\alpha_3=2\\alpha_1-\\alpha_2.$$\n反向有 $\\alpha_1=\\beta_1$、$\\alpha_2=\\beta_1-\\dfrac12\\beta_2$，故两组仍能相互表示，等价。当 $a=-1$ 时，所有 $\\alpha_i$ 的第三分量都等于第一分量的4倍，它们的任意线性组合也如此；但 $\\beta_2=(0,2,2)^{\\mathsf T}$ 不满足，所以不能表示，不等价。综上 $a\\ne-1$。\n\n第三步，设 $\\beta_3=c_1\\alpha_1+c_2\\alpha_2+c_3\\alpha_3$，比较分量，得\n$$\\begin{cases}c_1+c_2+c_3=1,\\\\c_1+2c_3=3,\\\\4c_1+4c_2+(a^2+3)c_3=a^2+3.\\end{cases}$$\n第三式减第一式的4倍，得 $(a^2-1)c_3=a^2-1$。$a\\ne\\pm1$ 时 $c_3=1$，继而 $c_1=1$、$c_2=-1$；$a=1$ 时也可以取同一组系数。因此可统一写成\n$$\\beta_3=\\alpha_1-\\alpha_2+\\alpha_3.$$\n\n向量组等价要求能相互线性表示，行列式为0的参数值要单独代入；所求系数可正常设未知数求出。"
   },
   {
     "id": "math2-2019-q22-exercise1",
@@ -7344,16 +7317,7 @@
     "type": "fill",
     "stem": "设向量\n$$\\alpha_1=(a,1,-1,1)^{\\mathsf T},\\quad\\alpha_2=(1,1,b,a)^{\\mathsf T},\\quad\\alpha_3=(1,a,-1,1)^{\\mathsf T}.$$\n若三个向量线性相关，且其中任意两个均线性无关，则 $ab=\\underline{\\qquad}$。",
     "answer": "$-4$，其中 $a=-2$、$b=2$。",
-    "explanation": "这是向量组相关与线性表示题，先选两个已知无关的向量表示第三个。\n\n第一步，若 $a=1$，则 $\\alpha_1=\\alpha_3$，违反任意两个无关，故 $a\\ne1$。因为 $\\alpha_1,\\alpha_3$ 无关而三个向量相关，可设 $\\alpha_2=p\\alpha_1+q\\alpha_3$。比较四个分量，得\n$$ap+q=1,\\quad p+aq=1,\\quad -p-q=b,\\quad p+q=a.$$\n\n第二步，第二式减第四式，得 $(a-1)q=1-a$，所以 $q=-1$，第四式给出 $p=a+1$。代入第一式，得\n$$a(a+1)-1=1,\\qquad (a-1)(a+2)=0.$$\n排除 $a=1$，所以 $a=-2$；又 $b=-p-q=-a=2$，故 $ab=-4$。\n\n第三步，此时 $\\alpha_2=-\\alpha_1-\\alpha_3$，两个系数都非零，且 $\\alpha_1,\\alpha_3$ 无关，所以任意两个确实无关，符合全部条件。\n\n三个向量相关、任意两个无关时，用其中两个表示第三个，比较分量求参数，最后检查全部条件。",
-    "figures": [
-      {
-        "src": "practice-figures/2024-q16-user-source.png",
-        "alt": "四维向量组线性相关原题",
-        "width": 1748,
-        "height": 426,
-        "caption": "题目原图"
-      }
-    ]
+    "explanation": "这是向量组相关与线性表示题，先选两个已知无关的向量表示第三个。\n\n第一步，若 $a=1$，则 $\\alpha_1=\\alpha_3$，违反任意两个无关，故 $a\\ne1$。因为 $\\alpha_1,\\alpha_3$ 无关而三个向量相关，可设 $\\alpha_2=p\\alpha_1+q\\alpha_3$。比较四个分量，得\n$$ap+q=1,\\quad p+aq=1,\\quad -p-q=b,\\quad p+q=a.$$\n\n第二步，第二式减第四式，得 $(a-1)q=1-a$，所以 $q=-1$，第四式给出 $p=a+1$。代入第一式，得\n$$a(a+1)-1=1,\\qquad (a-1)(a+2)=0.$$\n排除 $a=1$，所以 $a=-2$；又 $b=-p-q=-a=2$，故 $ab=-4$。\n\n第三步，此时 $\\alpha_2=-\\alpha_1-\\alpha_3$，两个系数都非零，且 $\\alpha_1,\\alpha_3$ 无关，所以任意两个确实无关，符合全部条件。\n\n三个向量相关、任意两个无关时，用其中两个表示第三个，比较分量求参数，最后检查全部条件。"
   },
   {
     "id": "math2-2024-q16-exercise1",
@@ -9382,15 +9346,7 @@
       }
     ],
     "correctOption": "B",
-    "sourceUrl": "https://cxyonly.fans/math/questions/4137",
-    "explanationImages": [
-      {
-        "src": "practice-figures/user-continuity-derivative-conditions.png",
-        "alt": "连续与可导条件判断原题与作答",
-        "width": 2066,
-        "height": 1000
-      }
-    ]
+    "sourceUrl": "https://cxyonly.fans/math/questions/4137"
   },
   {
     "id": "math2-2025-q16-weak01",
@@ -12506,16 +12462,7 @@
     "stem": "设 $f(x)=\\frac{1}{1+x^2}$，则 $f^{(3)}(0)=\\underline{\\qquad}$",
     "answer": "$0$",
     "explanation": "由于奇函数在原点的函数值为零，因此得到两个必背结论（假设相应阶导数存在）：\n\n若 \\(f(x)\\) 为奇函数，则\n\\[ \\boxed{f(0)=f''(0)=f^{(4)}(0)=\\cdots=0} \\]\n若 \\(f(x)\\) 为偶函数，则\n\\[ \\boxed{f'(0)=f'''(0)=f^{(5)}(0)=\\cdots=0} \\]\n记忆口诀：奇函数偶阶为零，偶函数奇阶为零，均指在 \\(x=0\\) 处。",
-    "searchText": "奇偶性 奇函数 偶函数 原点 三阶导数",
-    "figures": [
-      {
-        "src": "practice-figures/user-parity-higher-derivative.png",
-        "alt": "2017 年奇偶性判定原题",
-        "width": 1308,
-        "height": 382,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "奇偶性 奇函数 偶函数 原点 三阶导数"
   },
   {
     "id": "math2-2010-challenge-log-higher-derivative",
@@ -12530,16 +12477,7 @@
     "stem": "设 $f(x)=\\ln(1-2x)$，则\n\n$$f^{(n)}(0)=\\underline{\\qquad}.$$",
     "answer": "$-2^n(n-1)!$",
     "explanation": "### **方法一：直接套高阶导数公式**\n\n首先记住：\n\n\\[ (\\ln x)^{(n)} =\\frac{(-1)^{n-1}(n-1)!}{x^n} \\]\n\n对于 \\(f(x)=\\ln(1-2x)\\)，由于内函数的导数为 \\(-2\\)，每求一次导数都要乘一个 \\(-2\\)，因此\n\n\\[ \\begin{aligned} f^{(n)}(x) &=\\frac{(-1)^{n-1}(n-1)!}{(1-2x)^n} \\cdot(-2)^n\\\\ &=\\frac{(-1)^{2n-1}2^n(n-1)!}{(1-2x)^n}\\\\ &=-\\frac{2^n(n-1)!}{(1-2x)^n} \\end{aligned} \\]\n\n由于 \\(2n-1\\) 一定是奇数，所以负号始终存在。\n\n\n\n令 \\(x=0\\)，得到\n\n\\[ \\boxed{f^{(n)}(0)=-2^n(n-1)!} \\]\n\n### **方法二：直接求导找规律**\n\n如果考试时不确定负号，就先求前三阶导数：\n\n\\[ f'(x)=-\\frac{2}{1-2x} \\]\n\n\\[ f''(x)=-\\frac{4}{(1-2x)^2} \\]\n\n\\[ f'''(x)=-\\frac{16}{(1-2x)^3} \\]\n\n可以发现，每一阶导数都是负号。\n\n### **同类公式统一记忆**\n\n| 原函数 | \\(n\\) 阶导数在原点的值 |\n| --- | --- |\n| \\(\\ln(1+x)\\) | \\((-1)^{n-1}(n-1)!\\) |\n| \\(\\ln(1-x)\\) | \\(-(n-1)!\\) |\n| \\(\\ln(1+ax)\\) | \\((-1)^{n-1}a^n(n-1)!\\) |\n| \\(\\ln(1-ax)\\) | \\(-a^n(n-1)!\\) |\n\n当 \\(a>0\\) 时，记住：加号型正负交替，减号型始终为负。 这个是易错点，套高阶导公式的易错点",
-    "searchText": "对数 链式法则 高阶导数公式 易错点 负号",
-    "figures": [
-      {
-        "src": "practice-figures/user-log-higher-derivative.png",
-        "alt": "2010 年对数高阶导数原题",
-        "width": 1862,
-        "height": 438,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "对数 链式法则 高阶导数公式 易错点 负号"
   },
   {
     "id": "math2-2015-challenge-log-taylor-coefficient",
@@ -12554,15 +12492,7 @@
     "stem": "设 \\(f(x)=\\ln(1+x+x^2)\\)，则 \\(f^{(100)}(0)=\\underline{\\qquad}\\)",
     "answer": "\\(99!\\)",
     "explanation": "注意到 \\(f(x)=\\ln\\frac{1-x^3}{1-x}=\\ln(1-x^3)-\\ln(1-x)\\)。利用 \\(\\ln(1-u)=-\\sum_{n=1}^{\\infty}\\frac{u^n}{n}\\)，得 \\(f(x)=-\\sum_{n=1}^{\\infty}\\frac{x^{3n}}{n}+\\sum_{n=1}^{\\infty}\\frac{x^n}{n}\\)。\\(x^{100}\\) 只出现在第二个求和当 \\(n=100\\) 时，系数为 \\(\\frac{1}{100}\\)。故 \\(\\frac{f^{(100)}(0)}{100!}=\\frac{1}{100}\\)，所以 \\(f^{(100)}(0)=\\frac{100!}{100}=99!\\)。",
-    "searchText": "泰勒展开 比较系数 对数 复合函数 原点 一百阶导数",
-    "explanationImages": [
-      {
-        "src": "practice-figures/user-log-taylor-competition.png",
-        "alt": "浙江竞赛原题与泰勒展开解析",
-        "width": 1922,
-        "height": 612
-      }
-    ]
+    "searchText": "泰勒展开 比较系数 对数 复合函数 原点 一百阶导数"
   },
   {
     "id": "math2-2015-challenge-exponential-product",
@@ -12644,16 +12574,7 @@
     "correctOption": "B",
     "answer": "**B**。",
     "explanation": "### 这题 C 为什么对？\n\n若\n\n\\[\n\\alpha_1,\\alpha_2,\\alpha_3\n\\]\n\n线性无关，设\n\n\\[\nk_1\\binom{\\alpha_1}{\\alpha_4}\n+k_2\\binom{\\alpha_2}{\\alpha_4}\n+k_3\\binom{\\alpha_3}{\\alpha_4}\n=0\n\\]\n\n则得到\n\n\\[\n\\begin{cases}\nk_1\\alpha_1+k_2\\alpha_2+k_3\\alpha_3=0,\\\\\n(k_1+k_2+k_3)\\alpha_4=0.\n\\end{cases}\n\\]\n\n因为 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 线性无关，第一式直接推出\n\n\\[\nk_1=k_2=k_3=0\n\\]\n\n所以这三个拼起来的向量也线性无关。\n\n注意这里其实**光靠第一块就够了**，第二块只是附带条件。\n\n### 一句总结\n\n“竖起来拼”就是把向量分块组成一个更高维向量，做线性组合时上下分别运算；这类题的通用做法就是**设线性组合为 0，再把上块、下块分别拆开判断**。\n\n### 其余选项\n\nA 对。设三个新向量的线性组合为零，比较 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 的系数，得到 \\(k_1+k_2+k_3=0\\)、\\(k_1-k_2=0\\)、\\(-k_3=0\\)，故三个系数均为零。\n\nB 错。取 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 为标准基向量，取 \\(\\alpha_4=-\\alpha_1\\)，此时 \\(\\alpha_1+\\alpha_4=0\\)，新向量组线性相关。\n\nD 对。若 \\(\\alpha_1,\\alpha_2,\\alpha_3\\) 线性无关，三个三维向量张成整个 \\(\\mathbb R^3\\)，于是 \\(\\alpha_4\\) 一定可以被它们线性表示，与题设矛盾。",
-    "searchText": "分块向量 上块 下块 竖起来拼 向量拼接 线性无关 选项C",
-    "figures": [
-      {
-        "src": "practice-figures/vector-block-independence-user-source.png",
-        "alt": "拼接向量线性无关原题与选项",
-        "width": 2026,
-        "height": 800,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "分块向量 上块 下块 竖起来拼 向量拼接 线性无关 选项C"
   },
   {
     "id": "math3-2026-challenge-limit-order-619",
@@ -12687,15 +12608,7 @@
     "correctOption": "D",
     "answer": "**D**。",
     "explanation": "### 极限推函数值：严格不等号不变\n\n\\[\n\\lim_{x\\to x_0}f(x)>\\lim_{x\\to x_0}g(x)\n\\quad\\Longrightarrow\\quad\nf(x)>g(x)\\quad\\text{（在充分小的去心邻域内）}\n\\]\n\n### 函数值推极限：严格不等号变松\n\n\\[\nf(x)>g(x)\\quad\\text{（在充分小的去心邻域内）}\n\\quad\\Longrightarrow\\quad\n\\lim_{x\\to x_0}f(x)\\ge\\lim_{x\\to x_0}g(x)\n\\]\n\n前提：两个极限均存在。\n\n### 逐项判断\n\n**A 错。** 取 \\(f(x)=-(x-x_0)^2,\\ g(x)=0\\)。两个极限都为 \\(0\\)，但去心邻域内 \\(f(x)<g(x)\\)。\n\n**B 错。** 取 \\(f(x)=(x-x_0)^2,\\ g(x)=0\\)。去心邻域内 \\(f(x)>g(x)\\)，两个极限都为 \\(0\\)。\n\n**C 错。** 题目缺少「两个极限均存在」这一条件。取 \\(f(x)=2+\\sin\\frac{1}{x-x_0},\\ g(x)=0\\)，去心邻域内始终有 \\(f(x)>g(x)\\)，但 \\(f(x)\\) 在 \\(x\\to x_0\\) 时没有极限。\n\n**D 对。** 令 \\(h(x)=f(x)-g(x)\\)，则 \\(\\lim_{x\\to x_0}h(x)>0\\)。由极限的保号性，在充分小的去心邻域内 \\(h(x)>0\\)，即 \\(f(x)>g(x)\\)。",
-    "searchText": "极限推函数值 函数值推极限 保号性 保序性 去心邻域 严格不等号 660 619",
-    "explanationImages": [
-      {
-        "src": "practice-figures/660-2026-math3-q619-source.png",
-        "alt": "极限保序性第 619 题原题与作答",
-        "width": 2130,
-        "height": 682
-      }
-    ]
+    "searchText": "极限推函数值 函数值推极限 保号性 保序性 去心邻域 严格不等号 660 619"
   },
   {
     "id": "math3-2024-challenge-integral-infinitesimal-order",
@@ -12710,16 +12623,7 @@
     "stem": "当 \\(x\\to0\\) 时，\\(\\displaystyle\\int_0^x\\frac{(1+t^2)\\sin t^2}{1+\\cos^2t}\\,dt\\) 与 \\(x^k\\) 是同阶无穷小，则 \\(k=\\underline{\\qquad}\\)。",
     "answer": "\\(3\\)。",
     "explanation": "### 保留主项\n\n当 \\(x\\to0\\) 时，保留合并后次数最小的非零项，舍去高次项。\n\n当 \\(x\\to\\infty\\) 时，保留合并后次数最大的非零项，舍去低次项。\n\n这两条是对已经合并好的幂次项做比较。先看清同次数的项是否抵消，再确定主项。\n\n### 本题的变上限积分\n\n这里的 \\(\\sin t^2\\) 指 \\(\\sin(t^2)\\)。当 \\(t\\to0\\) 时，\n\n\\[\n(1+t^2)\\sin(t^2)=t^2+O(t^4),\\qquad 1+\\cos^2t=2+O(t^2),\n\\]\n\n所以被积函数为\n\n\\[\n\\frac{(1+t^2)\\sin(t^2)}{1+\\cos^2 t}=\\frac{t^2}{2}+O(t^4).\n\\]\n\n再积分，幂次由二次升到三次：\n\n\\[\n\\int_0^x\\frac{(1+t^2)\\sin(t^2)}{1+\\cos^2t}\\,dt\n=\\frac{x^3}{6}+O(|x|^5)\\sim\\frac{x^3}{6}.\n\\]\n\n它与 \\(x^3\\) 的比值趋于非零常数 \\(\\frac16\\)，所以 \\(k=3\\)。",
-    "searchText": "主项 次数最小 次数最大 合并同类项 同阶无穷小 变上限积分",
-    "figures": [
-      {
-        "src": "practice-figures/2024-math3-integral-infinitesimal-source.png",
-        "alt": "2024 年积分的同阶无穷小原题",
-        "width": 1298,
-        "height": 364,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "主项 次数最小 次数最大 合并同类项 同阶无穷小 变上限积分"
   },
   {
     "id": "math2-challenge-radical-infinitesimal-mvt",
@@ -12734,16 +12638,7 @@
     "stem": "当 \\(x\\to0\\) 时，\\(\\alpha(x)=kx^2\\) 与\n\n\\[ \\beta(x)=\\sqrt{1+x\\arcsin x}-\\sqrt{\\cos x} \\]\n\n是等价无穷小，则 \\(k=\\underline{\\qquad}\\)。",
     "answer": "\\(\\dfrac34\\)。",
     "explanation": "### 第一步，拉格朗日中值定理用错了。\n\n你写的是\n\n\\[ \\frac12x^{-\\frac12} (1+x\\arcsin x-\\cos x) \\]\n\n正确的应该是\n\n\\[ \\beta(x)=\\frac{1}{2\\sqrt{\\xi}} (1+x\\arcsin x-\\cos x) \\]\n\n其中 \\(\\xi\\) 介于 \\(\\cos x\\) 和 \\(1+x\\arcsin x\\) 之间。\n\n当 \\(x\\to0\\) 时，两者均趋于 1，所以\n\n\\[ \\xi\\to1,\\qquad \\frac{1}{2\\sqrt{\\xi}}\\to\\frac12 \\]\n\n这里不能直接把 \\(\\xi\\) 写成 \\(x\\)。\n\n#### \\(\\xi\\) 的范围怎么找\n\n先写成 \\(F(u)-F(v)\\)，取 \\(F(s)=\\sqrt{s}\\)、\\(u=1+x\\arcsin x\\)、\\(v=\\cos x\\)。在 \\(u,v>0\\) 且 \\(u\\ne v\\) 时，拉格朗日中值定理给出\n\n\\[\nF(u)-F(v)=F'(\\xi)(u-v),\\qquad\n\\min(u,v)<\\xi<\\max(u,v).\n\\]\n\n**找区间时，盯住送进外层函数 \\(F\\) 的两个值。** 本题在 \\(0<|x|<1\\) 时，\\(x\\arcsin x>0\\) 且 \\(0<\\cos x<1\\)，因此\n\n\\[\n0<\\cos x<1<1+x\\arcsin x,\\qquad\n\\cos x<\\xi<1+x\\arcsin x.\n\\]\n\n左右端点都趋于 \\(1\\)，由夹逼定理得 \\(\\xi\\to1\\)。只需确定区间和极限，\\(\\xi\\) 的具体值可以留着。\n\n### 第二步，泰勒展开后消项错误。\n\n\\[\n\\begin{aligned}\n&1+x\\arcsin x-\\cos x\\\\\n&=1+x\\left(x+\\frac{x^3}{6}\\right)-\\left(1-\\frac{x^2}{2}+\\frac{x^4}{24}\\right)+o(x^4)\\\\\n&=1+x^2+\\frac{x^4}{6}-1+\\frac{x^2}{2}-\\frac{x^4}{24}+o(x^4)\\\\\n&=\\underbrace{\\frac32x^2}_{\\text{保留}}+\\underbrace{\\frac18x^4+o(x^4)}_{\\text{舍去}}.\n\\end{aligned}\n\\]\n\n你把两个二次项抵消了，但实际上它们都是正数，应该相加。另外，\\(\\cos x\\) 的四次项分母是 24，不是 4。\n\n### 第三步，得到\n\n\\[ \\beta(x)\\sim\\frac12\\cdot\\frac32x^2=\\frac34x^2 \\]\n\n所以\n\n\\[ \\boxed{k=\\frac34} \\]",
-    "searchText": "拉格朗日 中值定理 中间点 取值范围 夹逼 根式差 等价无穷小 泰勒 消项",
-    "figures": [
-      {
-        "src": "practice-figures/radical-infinitesimal-mvt-source.png",
-        "alt": "根式之差的等价无穷小原题",
-        "width": 1506,
-        "height": 344,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "拉格朗日 中值定理 中间点 取值范围 夹逼 根式差 等价无穷小 泰勒 消项"
   },
   {
     "id": "math2-1987-challenge-unbounded-oscillation",
@@ -12777,15 +12672,7 @@
     "correctOption": "C",
     "answer": "**C**。",
     "explanation": "### 无界与无穷大\n\n取 \\(x_n=2n\\pi+\\frac{\\pi}{2}\\)，则 \\(\\sin x_n=1\\)，所以 \\(f(x_n)=x_n\\to+\\infty\\)。于是 \\(f\\) 在 \\((-\\infty,+\\infty)\\) 内无界，B 错，C 对。\n\n再取 \\(y_n=2n\\pi\\)，则 \\(f(y_n)=0\\)。因此 \\(x\\to+\\infty\\) 时 \\(|f(x)|\\) 不趋于无穷大，也不存在有限极限，A、D 错。\n\n| 类型 | 结果 |\n| --- | --- |\n| 无穷小 × 有界量 | 无穷小 |\n| 无穷大 × 有界量 | 不一定 |\n| 无穷大 × 无穷大 | 无穷大 |\n| 无穷大 × 无穷小 | 不一定 |\n\n本题属于「无穷大 × 振荡的有界量」。\n\n记忆口诀：无界是可以无限大，无穷大是必须无限大。",
-    "searchText": "无界 无穷大 振荡 有界量 乘积",
-    "explanationImages": [
-      {
-        "src": "practice-figures/user-unbounded-oscillation-problem.png",
-        "alt": "1987 年无界与无穷大原题与作答",
-        "width": 2212,
-        "height": 502
-      }
-    ]
+    "searchText": "无界 无穷大 振荡 有界量 乘积"
   },
   {
     "id": "math1-2020-q2-derivative-definition",
@@ -12819,15 +12706,7 @@
     "correctOption": "C",
     "answer": "**C**。",
     "explanation": "**关键点**　题干给出 \\(\\lim_{x\\to0}f(x)=0\\)。C、D 的「在零点可导」又给出连续性，因此这两项可以先确定 \\(f(0)=0\\)。\n\n**A、B 错。** 取 \\(f(0)=1\\)，且 \\(x\\ne0\\) 时 \\(f(x)=0\\)。两个比值的极限都为零，但函数在零点不连续，因而不可导。\n\n**C 对。** 先用「可导 \\(\\Rightarrow\\) 连续」得到 \\(f(0)=0\\)，再凑导数定义。\n\\[\n\\lim_{x\\to0}\\frac{f(x)}{\\sqrt{|x|}}\n=\\lim_{x\\to0}\\left(\\frac{f(x)-f(0)}{x}\\cdot\\frac{x}{\\sqrt{|x|}}\\right)\n=f'(0)\\cdot0=0.\n\\]\n\n**D 错。** 取 \\(f(x)=x\\)。它在零点可导，而 \\(f(x)/x^2=1/x\\) 的双侧极限不存在。",
-    "searchText": "2020 数学一 第2题 导数定义 可导 连续 函数值 极限 根号 比值阶数",
-    "explanationImages": [
-      {
-        "src": "practice-figures/user-2020-derivative-definition.png",
-        "alt": "2020 年导数定义原题与作答",
-        "width": 2170,
-        "height": 764
-      }
-    ]
+    "searchText": "2020 数学一 第2题 导数定义 可导 连续 函数值 极限 根号 比值阶数"
   },
   {
     "id": "math1-2024-q4-derivative-definition",
@@ -12861,15 +12740,7 @@
     "correctOption": "B",
     "answer": "**B**。",
     "explanation": "**关键点**　先判断 \\(f(0)\\) 能否确定，再区分四个量 \\(\\lim_{x\\to0}f(x)\\)、\\(\\lim_{x\\to0}f(x)/x\\)、\\(f'(0)\\) 和 \\(\\lim_{x\\to0}f'(x)\\)。\n\n**A、C 错。** 取 \\(f(0)=1\\)，且 \\(x\\ne0\\) 时 \\(f(x)=mx\\)。这时 \\(\\lim_{x\\to0}f(x)/x=m\\)，也有 \\(\\lim_{x\\to0}f'(x)=m\\)，但 \\(f\\) 在零点不连续，因而 \\(f'(0)\\) 不存在。\n\n**B 对。** 由零点可导得到连续，再由题干的极限条件得到 \\(f(0)=0\\)。因此\n\\[\n\\lim_{x\\to0}\\frac{f(x)}x\n=\\lim_{x\\to0}\\frac{f(x)-f(0)}x\n=f'(0)=m.\n\\]\n\n**D 错。** 取 \\(f(0)=0\\)，且 \\(x\\ne0\\) 时 \\(f(x)=mx+x^2\\sin(1/x)\\)。由差商得 \\(f'(0)=m\\)。当 \\(x\\ne0\\) 时，\\(f'(x)=m+2x\\sin(1/x)-\\cos(1/x)\\)，所以 \\(\\lim_{x\\to0}f'(x)\\) 不存在。",
-    "searchText": "2024 数学一 第4题 导数定义 零点可导 导函数极限 原函数连续 导函数连续",
-    "explanationImages": [
-      {
-        "src": "practice-figures/user-2024-derivative-definition.png",
-        "alt": "2024 年导数定义原题与作答",
-        "width": 2212,
-        "height": 714
-      }
-    ]
+    "searchText": "2024 数学一 第4题 导数定义 零点可导 导函数极限 原函数连续 导函数连续"
   },
   {
     "id": "math2-challenge-derivative-definition-criteria",
@@ -12955,13 +12826,6 @@
     "stem": "求函数 \\(f(x,y)=x^2+2y^2-x^2y^2\\) 在区域 \\(D=\\{(x,y)\\mid x^2+y^2\\leq4,\\ y\\geq0\\}\\) 上的最大值和最小值。",
     "figures": [
       {
-        "src": "practice-figures/user-semicircle-extrema-problem.png",
-        "alt": "上半圆闭区域最大值与最小值原题",
-        "width": 2364,
-        "height": 246,
-        "caption": "题目原图"
-      },
-      {
         "src": "practice-figures/upper-semicircle-closed-region.png",
         "alt": "上半圆区域，边界①为半圆弧，边界②为从横坐标负二到二的水平线段",
         "caption": "区域内部、半圆弧和底部线段",
@@ -12986,16 +12850,7 @@
     "stem": "求函数 \\(z=x^3-3x^2-3y^2\\) 在闭区域 \\(D:x^2+y^2\\leq16\\) 上的最大值。",
     "answer": "在 \\((4,0)\\) 处取得最大值 \\(\\boxed{16}\\)。",
     "explanation": "### 第一步：求区域内部的驻点\n\n已知\n\n\\[ z=x^3-3x^2-3y^2 \\]\n\n令一阶偏导数为 0：\n\n\\[ \\begin{cases} \\dfrac{\\partial z}{\\partial x}=3x^2-6x=0\\\\[6pt] \\dfrac{\\partial z}{\\partial y}=-6y=0 \\end{cases} \\]\n\n即\n\n\\[ \\begin{cases} 3x(x-2)=0\\\\ y=0 \\end{cases} \\]\n\n解得两个内部驻点：\n\n\\[ (0,0),\\quad(2,0). \\]\n\n分别代入原函数：\n\n\\[ z(0,0)=0 \\]\n\n\\[ z(2,0)=2^3-3\\times2^2=8-12=-4. \\]\n\n### 第二步：求区域边界上的条件极值\n\n边界条件为\n\n\\[ x^2+y^2-16=0. \\]\n\n构造拉格朗日函数：\n\n\\[ F(x,y,\\lambda)=x^3-3x^2-3y^2+\\lambda(x^2+y^2-16). \\]\n\n分别对 \\(x,y,\\lambda\\) 求偏导数，并令其等于 0：\n\n\\[ \\begin{cases}\n\\dfrac{\\partial F}{\\partial x}=3x^2-6x+2\\lambda x=0\\\\[6pt]\n\\dfrac{\\partial F}{\\partial y}=-6y+2\\lambda y=0\\\\[6pt]\n\\dfrac{\\partial F}{\\partial\\lambda}=x^2+y^2-16=0\n\\end{cases} \\]\n\n提取公因式：\n\n\\[ \\begin{cases} x(3x-6+2\\lambda)=0\\\\ 2y(\\lambda-3)=0\\\\ x^2+y^2=16 \\end{cases} \\]\n\n由第二个方程可知：\n\n\\[ y=0\\quad\\text{或}\\quad\\lambda=3. \\]\n\n下面分情况讨论。\n\n**（1）当 \\(y=0\\) 时**\n\n代入第三个方程：\n\n\\[ x^2=16 \\]\n\n解得\n\n\\[ x=\\pm4. \\]\n\n得到两个边界候选点：\n\n\\[ (4,0),\\quad(-4,0). \\]\n\n代入原函数：\n\n\\[ \\begin{aligned} z(4,0)&=4^3-3\\times4^2\\\\ &=64-48\\\\ &=16. \\end{aligned} \\]\n\n\\[ \\begin{aligned} z(-4,0)&=(-4)^3-3\\times(-4)^2\\\\ &=-64-48\\\\ &=-112. \\end{aligned} \\]\n\n**（2）当 \\(\\lambda=3\\) 时**\n\n代入第一个方程：\n\n\\[ x(3x-6+6)=0 \\]\n\n即\n\n\\[ 3x^2=0 \\]\n\n解得\n\n\\[ x=0. \\]\n\n代入第三个方程：\n\n\\[ y^2=16\\Rightarrow y=\\pm4. \\]\n\n得到两个边界候选点：\n\n\\[ (0,4),\\quad(0,-4). \\]\n\n代入原函数：\n\n\\[ z(0,4)=0-0-3\\times4^2=-48 \\]\n\n\\[ z(0,-4)=0-0-3\\times(-4)^2=-48. \\]\n\n### 第三步：比较所有函数值\n\n| 类型 | 候选点 | 函数值 |\n| --- | --- | --- |\n| 内部 | \\((0,0)\\) | \\(0\\) |\n| 内部 | \\((2,0)\\) | \\(-4\\) |\n| 边界 | \\((4,0)\\) | \\(16\\) |\n| 边界 | \\((-4,0)\\) | \\(-112\\) |\n| 边界 | \\((0,4)\\) | \\(-48\\) |\n| 边界 | \\((0,-4)\\) | \\(-48\\) |\n\n因为\n\n\\[ 16>0>-4>-48>-112 \\]\n\n所以函数在 \\((4,0)\\) 处取得最大值：\n\n\\[ \\boxed{z_{\\max}=16} \\]\n\n考场固定思路：内部令偏导数为零，边界构造拉格朗日函数，解方程组，最后统一比较函数值。",
-    "searchText": "880 第四章 基础 解答第7题 二元函数 有界闭区域 圆盘 最大值 内部驻点 拉格朗日乘数法 边界条件极值",
-    "figures": [
-      {
-        "src": "practice-figures/user-disk-extrema-problem.png",
-        "alt": "圆盘最大值拉格朗日乘数法原题",
-        "width": 1724,
-        "height": 222,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "880 第四章 基础 解答第7题 二元函数 有界闭区域 圆盘 最大值 内部驻点 拉格朗日乘数法 边界条件极值"
   },
   {
     "id": "math2-challenge-definite-integral-midpoint-parity-cubic",
@@ -13040,16 +12895,7 @@
     "stem": "由曲线 \\(y=\\ln x\\) 与两直线 \\(y=e+1-x,\\ y=0\\) 围成的有界平面图形的面积 \\(S=\\underline{\\qquad}\\)。",
     "answer": "\\[ \\boxed{S=\\frac32} \\]",
     "explanation": "**注意：式子怎么列、积分限有没有跟 \\(dx\\) 或 \\(dy\\) 对应。**\n\n### 第一步，求三个交点，分别标出横、纵坐标\n\n\\(y=\\ln x\\) 与 \\(y=0\\) 交于 \\((1,0)\\)，\\(y=e+1-x\\) 与 \\(y=0\\) 交于 \\((e+1,0)\\)。在 \\(x=e\\) 时，两条曲线的函数值都是 \\(1\\)，所以它们交于 \\((e,1)\\)。由于 \\(\\ln x\\) 递增、\\(e+1-x\\) 递减，该交点唯一。\n\n### 用 \\(dx\\) 时，竖着切，上减下\n\n竖着切时，下边界始终是 \\(y=0\\)，上边界在 \\(x=e\\) 处换线。第一段用 \\(\\ln x\\)，第二段用 \\(e+1-x\\)。**三处积分限取交点的横坐标 \\(1,e,e+1\\)。**\n\n\\[ \\begin{aligned}\nS\n&=\\int_1^e(\\ln x-0)\\,dx+\\int_e^{e+1}(e+1-x-0)\\,dx\\\\\n&=\\left[x\\ln x-x\\right]_1^e+\\frac12\\\\\n&=1+\\frac12=\\boxed{\\frac32}.\n\\end{aligned} \\]\n\n### 用 \\(dy\\) 时，横着切，右减左\n\n横着切时，把两条边界都写成 \\(x\\) 关于 \\(y\\) 的函数。左边是 \\(x=e^y\\)，右边是 \\(x=e+1-y\\)。图形从 \\(y=0\\) 扫到最高点的 \\(y=1\\)，中间左右边界都没有换。**这次积分限取纵坐标 \\(0,1\\)。**\n\n\\[ \\begin{aligned}\nS\n&=\\int_0^1\\bigl((e+1-y)-e^y\\bigr)\\,dy\\\\\n&=\\left[(e+1)y-\\frac{y^2}{2}-e^y\\right]_0^1\n=\\boxed{\\frac32}.\n\\end{aligned} \\]\n\n同一个交点 \\((e,1)\\)，用 \\(dx\\) 时取 \\(e\\) 作为分段点，用 \\(dy\\) 时取 \\(1\\) 作为上限。",
-    "searchText": "平面面积 面积列式 积分限 横坐标 纵坐标 竖切 横切 上减下 右减左 对数 e+1-x",
-    "figures": [
-      {
-        "src": "practice-figures/user-area-log-line-problem.png",
-        "alt": "用户提供的原题：对数曲线与两直线所围面积",
-        "width": 1558,
-        "height": 156,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "平面面积 面积列式 积分限 横坐标 纵坐标 竖切 横切 上减下 右减左 对数 e+1-x"
   },
   {
     "id": "math2-challenge-area-reciprocal-curve-derivative",
@@ -13064,16 +12910,7 @@
     "stem": "由曲线 \\(y=x+\\dfrac1x\\)，直线 \\(x=2\\) 及 \\(y=2\\) 所围图形的面积 \\(S=\\underline{\\qquad}\\)。",
     "answer": "\\[ \\boxed{S=\\ln 2-\\frac12} \\]",
     "explanation": "**注意：数学不会画图先求导。**\n\n### 第一步，不会画图，先求导\n\n设 \\(f(x)=x+\\dfrac1x\\)，定义域为 \\(x\\ne0\\)。直线 \\(x=2\\) 在正半轴这一侧。先求曲线与 \\(y=2\\) 的交点：\n\\[ x+\\frac1x=2\\ \\Longrightarrow\\ (x-1)^2=0\\ \\Longrightarrow\\ x=1. \\]\n因此交点是 \\((1,2)\\)。\n\n\\[ f'(x)=1-\\frac1{x^2}=\\frac{(x-1)(x+1)}{x^2}. \\]\n\n在正半轴上，\\(0<x<1\\) 时导数为负，\\(x>1\\) 时导数为正。曲线在 \\(x=1\\) 处达到这一支的最小值 \\(2\\)，然后向右上升到 \\(\\bigl(2,\\tfrac52\\bigr)\\)。连同直线交点 \\((2,2)\\)，标出这三个点就能画出围成的区域。**\\(1<x\\le2\\) 时，曲线在 \\(y=2\\) 上方。**\n\n### 第二步，选 \\(dx\\)，写对积分限和被积函数\n\n左端取曲线与水平线交点的横坐标 \\(1\\)，右端取竖线的横坐标 \\(2\\)。每条竖切片都是「曲线的 \\(y\\) 值减去水平线的 \\(y\\) 值」：\n\\[ \\begin{aligned}\nS\n&=\\int_1^2\\left[\\left(x+\\frac1x\\right)-2\\right]\\,dx\\\\\n&=\\left[\\frac{x^2}{2}+\\ln x-2x\\right]_1^2\\\\\n&=\\boxed{\\ln 2-\\frac12}.\n\\end{aligned} \\]\n\n题面里的 \\(y=2\\) 提供的是**下边界的函数值**，\\(x=2\\) 才提供这个 \\(dx\\) 积分的**右端积分限**。",
-    "searchText": "平面面积 不会画图先求导 x+1/x 单调性 上减下 交点横坐标 直线x=2 y=2",
-    "figures": [
-      {
-        "src": "practice-figures/user-area-reciprocal-problem.png",
-        "alt": "用户提供的原题：曲线 x 加 1/x 与两直线所围面积",
-        "width": 1424,
-        "height": 146,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "平面面积 不会画图先求导 x+1/x 单调性 上减下 交点横坐标 直线x=2 y=2"
   },
   {
     "id": "math2-challenge-indefinite-integral-complete-square-split-numerator",
@@ -13088,16 +12925,7 @@
     "stem": "求不定积分\n\\[ \\int\\frac{x+5}{\\sqrt{x^2-6x+13}}\\,dx. \\]",
     "answer": "\\[ \\boxed{\\sqrt{x^2-6x+13}+8\\ln\\left(x-3+\\sqrt{x^2-6x+13}\\right)+C} \\]",
     "explanation": "### 第一步，配方，找到分子该怎么拆\n\n\\[ x^2-6x+13=(x-3)^2+4. \\]\n根号下的式子求导是 \\(2(x-3)\\)，所以把分子拆成 **\\(x+5=(x-3)+8\\)**。\n\n### 第二步，两部分分别积分\n\n\\[ \\int\\frac{x+5}{\\sqrt{(x-3)^2+4}}\\,dx\n=\\int\\frac{x-3}{\\sqrt{(x-3)^2+4}}\\,dx\n+8\\int\\frac{dx}{\\sqrt{(x-3)^2+4}}. \\]\n\n第一项直接凑微分，因为\n\\[ d\\sqrt{(x-3)^2+4}=\\frac{x-3}{\\sqrt{(x-3)^2+4}}\\,dx. \\]\n第二项令 \\(u=x-3\\)，则 \\(du=dx\\)，有\n\\[ \\int\\frac{dx}{\\sqrt{(x-3)^2+4}}\n=\\int\\frac{du}{\\sqrt{u^2+4}}\n=\\ln\\left|u+\\sqrt{u^2+4}\\right|+C. \\]\n\n### 第三步，代回 \\(x\\)\n\n由于 \\(\\sqrt{(x-3)^2+4}>\\lvert x-3\\rvert\\)，对数的真数始终为正，可以去掉绝对值。最后得到\n\\[ \\boxed{\\sqrt{x^2-6x+13}+8\\ln\\left(x-3+\\sqrt{x^2-6x+13}\\right)+C}. \\]",
-    "searchText": "不定积分 根式 二次式配方 凑微分 拆分子 x+5 x-3 平方根 对数 基本积分公式",
-    "figures": [
-      {
-        "src": "practice-figures/user-quadratic-radical-problem.png",
-        "alt": "用户提供的原题：二次根式不定积分",
-        "width": 1282,
-        "height": 270,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "不定积分 根式 二次式配方 凑微分 拆分子 x+5 x-3 平方根 对数 基本积分公式"
   },
   {
     "id": "math2-challenge-definite-integral-jump-antiderivative",
@@ -13112,16 +12940,7 @@
     "stem": "\\[ \\int_{-1}^{1}\\left(\\frac{1}{1+2^{1/x}}\\right)'\\,dx=\\underline{\\qquad}. \\]",
     "answer": "\\[ \\boxed{\\frac23} \\]",
     "explanation": "### 第一步，检查题面函数的定义域\n\n设 \\(F(x)=\\dfrac{1}{1+2^{1/x}}\\)。分母 \\(1+2^{1/x}\\) 始终为正，**真正限制定义域的是指数里的 \\(1/x\\)**，所以 \\(x\\ne0\\)。积分区间 \\([-1,1]\\) 跨过 \\(0\\)，要分别看两侧。\n\n### 第二步，先看 \\(1/x\\) 的方向，再判断整个 \\(F(x)\\) 的极限\n\n\\[\n\\begin{aligned}\nx\\to0^-&:\\quad \\frac1x\\to-\\infty,\\quad 2^{1/x}\\to0,\\quad F(x)\\to1,\\\\\nx\\to0^+&:\\quad \\frac1x\\to+\\infty,\\quad 2^{1/x}\\to+\\infty,\\quad F(x)\\to0.\n\\end{aligned}\n\\]\n\n**左段的终点是 \\(F(0^-)=1\\)，右段的起点是 \\(F(0^+)=0\\)。** 这两个数不一样，计算时都要保留。\n\n### 第三步，分别用牛顿—莱布尼茨公式\n\n\\(F(-1)=\\dfrac{2}{3}\\)，\\(F(1)=\\dfrac{1}{3}\\)。两段积分都收敛：\n\n\\[ \\begin{aligned}\n\\int_{-1}^{1}F'(x)\\,dx\n&=\\lim_{t\\to0^-}\\int_{-1}^{t}F'(x)\\,dx\n  +\\lim_{s\\to0^+}\\int_s^{1}F'(x)\\,dx\\\\\n&=\\bigl[F(0^-)-F(-1)\\bigr]+\\bigl[F(1)-F(0^+)\\bigr]\\\\\n&=\\left(1-\\frac23\\right)+\\left(\\frac13-0\\right)\\\\\n&=\\boxed{\\frac23}.\n\\end{aligned} \\]\n\n若只算 \\(F(1)-F(-1)\\)，会漏掉中间的 \\(F(0^-)-F(0^+)=1\\)。这里出问题的是题面给的 \\(F\\) 在 \\(0\\) 处有跳跃。实际上，\\(F'(x)\\) 在 \\(0\\) 两侧都趋于 \\(0\\)，把被积函数在这一点补成 \\(0\\) 也得到同一个积分值。",
-    "searchText": "张宇1000题 第九章 第24题 定积分 分段积分 牛顿莱布尼茨 定义域 1/x 指数 左右极限 原函数跳跃 断点",
-    "figures": [
-      {
-        "src": "practice-figures/user-definite-integral-jump-problem.png",
-        "alt": "张宇 1k 指数中的 1/x 与分段积分原题",
-        "width": 1030,
-        "height": 260,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "张宇1000题 第九章 第24题 定积分 分段积分 牛顿莱布尼茨 定义域 1/x 指数 左右极限 原函数跳跃 断点"
   },
   {
     "id": "math2-challenge-multivariable-direct-chain-rule-slot-notation",
@@ -13136,15 +12955,7 @@
     "stem": "设 \\(z=f\\!\\left(xy,\\dfrac{x}{y}\\right)+g\\!\\left(\\dfrac{y}{x}\\right)\\)，其中 \\(f,g\\) 均可微，则 \\(\\dfrac{\\partial z}{\\partial x}=\\underline{\\qquad}\\)。",
     "answer": "\\[\ny\\,f'_1\\!\\left(xy,\\frac{x}{y}\\right)+\\frac1y\\,f'_2\\!\\left(xy,\\frac{x}{y}\\right)-\\frac{y}{x^2}g'\\!\\left(\\frac{y}{x}\\right).\n\\]",
     "explanation": "**做这道题时，先写 \\(f'_1、f'_2\\)。** \\(f\\) 的括号里，第一项是 \\(xy\\)，第二项是 \\(\\frac{x}{y}\\)。两个偏导都在 \\(\\left(xy,\\frac{x}{y}\\right)\\) 处取值。\n\n对 \\(x\\) 求偏导时，把 \\(y\\) 当常数。从左到右求这三个式子的导数：\n\\[\n(xy)_x=y,\\qquad \\left(\\frac{x}{y}\\right)_x=\\frac1y,\\qquad \\left(\\frac{y}{x}\\right)_x=-\\frac{y}{x^2}.\n\\]\n把它们分别乘到 \\(f'_1、f'_2、g'\\) 上再相加，就得到答案。",
-    "searchText": "多元复合函数 直接求偏导 链式求导 f1 f2 第一元偏导 第二元偏导 参数位置 固定 y",
-    "explanationImages": [
-      {
-        "src": "practice-figures/user-chain-rule-first-second-partials.png",
-        "alt": "多元复合函数第一元、第二元偏导原题和答案",
-        "width": 1190,
-        "height": 486
-      }
-    ]
+    "searchText": "多元复合函数 直接求偏导 链式求导 f1 f2 第一元偏导 第二元偏导 参数位置 固定 y"
   },
   {
     "id": "math2-challenge-multivariable-coordinate-change-rearrange",
@@ -13159,16 +12970,7 @@
     "stem": "设 \\(w=xy-z\\)，\\(z=z(x,y)\\) 有二阶连续的偏导数，且满足\n\\[ \\frac{\\partial^2z}{\\partial x^2}+2\\frac{\\partial^2z}{\\partial x\\,\\partial y}+\\frac{\\partial^2z}{\\partial y^2}=0, \\]\n作变换 \\(u=x+y,\\ v=x-y\\)。\n\n（Ⅰ）求 \\(\\dfrac{\\partial^2w}{\\partial u^2}\\)。\n\n（Ⅱ）若 \\(\\dfrac{\\partial w}{\\partial u}(0,v)=ve^{-v}\\)，\\(w(0,v)=\\dfrac{v^2}{4}\\)，求 \\(z(x,y)\\) 的表达式。",
     "answer": "（Ⅰ）\\(\\displaystyle w_{uu}=\\frac12\\)。\n\n（Ⅱ）\\(\\displaystyle z(x,y)=-\\frac{(x-y)^2}{2}-(x+y)(x-y)e^{-(x-y)}\\)。",
     "explanation": "### （Ⅰ）先移项，再对旧变量求偏导\n\n**题设给的是 \\(z\\) 的偏导，要求的是 \\(w\\) 的偏导。** 先移项，再把新变量代入 \\(w\\) 的括号：\n\\[ z(x,y)=xy-w(x+y,x-y). \\]\n这里 \\(w\\) 的第一元是 \\(u\\)，第二元是 \\(v\\)，所以 \\(w''_{11}=w_{uu}\\)。下面 \\(w\\) 的各个偏导均在 \\((x+y,x-y)\\) 处取值。\n\n先对 \\(x,y\\) 求一阶偏导：\n\\[ z_x=y-w_u-w_v,\\qquad z_y=x-w_u+w_v. \\]\n\n再求二阶偏导。由二阶偏导连续可交换混合偏导的顺序：\n\\[ \\begin{aligned}\nz_{xx}&=-w_{uu}-2w_{uv}-w_{vv},\\\\\nz_{xy}&=1-w_{uu}+w_{vv},\\\\\nz_{yy}&=-w_{uu}+2w_{uv}-w_{vv}.\n\\end{aligned} \\]\n\n按题设的系数合并，\\(w_{uv}\\) 和 \\(w_{vv}\\) 的项都抵消：\n\\[ z_{xx}+2z_{xy}+z_{yy}=2-4w_{uu}=0. \\]\n因此\n\\[ \\boxed{w_{uu}=w''_{11}=\\frac12}. \\]\n\n### （Ⅱ）对 \\(u\\) 积分两次，再换回 \\(x,y\\)\n\n对 \\(u\\) 积分，\\(v\\) 固定，积分常数可以是 \\(v\\) 的函数：\n\\[ w_u(u,v)=\\frac u2+C(v). \\]\n由 \\(w_u(0,v)=ve^{-v}\\)，得 \\(C(v)=ve^{-v}\\)。再对 \\(u\\) 积分：\n\\[ w(u,v)=\\frac{u^2}{4}+uv e^{-v}+D(v). \\]\n由 \\(w(0,v)=\\dfrac{v^2}{4}\\)，得 \\(D(v)=\\dfrac{v^2}{4}\\)。\n\n题目最后要的是 \\(z(x,y)\\)。将 \\(u=x+y,\\ v=x-y\\) 代入 \\(z=xy-w\\)：\n\\[ \\begin{aligned}\nz(x,y)\n&=xy-\\frac{(x+y)^2}{4}-(x+y)(x-y)e^{-(x-y)}-\\frac{(x-y)^2}{4}\\\\\n&=\\boxed{-\\frac{(x-y)^2}{2}-(x+y)(x-y)e^{-(x-y)}}.\n\\end{aligned} \\]",
-    "searchText": "880 变量替换 偏导数转换 移项构造复合关系 z=xy-w w11 二阶偏导 积分还原",
-    "figures": [
-      {
-        "src": "practice-figures/user-coordinate-change-880-problem.png",
-        "alt": "880 变量替换与二阶偏导转换两问原题",
-        "width": 2120,
-        "height": 366,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "880 变量替换 偏导数转换 移项构造复合关系 z=xy-w w11 二阶偏导 积分还原"
   },
   {
     "id": "math2-challenge-multivariable-coordinate-change-eliminate-pure-partials",
@@ -13217,15 +13019,7 @@
     "correctOption": "D",
     "answer": "**D。** \\(\\displaystyle f(x,y)=\\frac{y-x}{xy-2y^2}\\)。",
     "explanation": "### 你的错点在哪一步？\n\n你前面的换元和化简都对。你说「按原来的对应关系」，在**反解旧变量、代回原式**这一步完全对。最后要做的是给函数的两个自变量改名，这时要看它们在括号里的位置。\n\n### 第一步，反解旧变量，再代回原式\n\n令\n\\[\na=\\frac1y,\\qquad b=\\frac1x.\n\\]\n按这两个等式反解，得到旧的 \\(x=\\frac1b,\\ y=\\frac1a\\)。代进原来的右边：\n\\[\n\\begin{aligned}\nf(a,b)&=\\frac{\\dfrac1{ab}-\\dfrac1{b^2}}{\\dfrac1b-\\dfrac2a}\\\\[8pt]\n&=\\frac{1-\\dfrac ab}{a-2b}\\\\[8pt]\n&=\\frac{b-a}{ab-2b^2}.\n\\end{aligned}\n\\]\n\n### 第二步，看括号里的位置，把名字改回去\n\n到这里就停一下。手里的式子已经是 \\(f(a,b)\\) 的表达式，**\\(a\\) 在第一项，\\(b\\) 在第二项**。题目要写 \\(f(x,y)\\)，就把第一项叫 \\(x\\)，第二项叫 \\(y\\)。因此\n\\[\na\\longrightarrow x,\\qquad b\\longrightarrow y,\\qquad b-a\\longrightarrow y-x.\n\\]\n所以\n\\[\n\\boxed{f(x,y)=\\frac{y-x}{xy-2y^2}}.\n\\]\n\n你在截图里选的 B，分母和 D 一样，分子写成了 \\(x-y\\)。下次先把分子里的 \\(b\\)、\\(a\\) 各自对应到第二项、第一项，再照它们原来的减法顺序写。\n\n**反解看等式，改名看位置。** 比如 \\(f(a,b)=a-b\\)，写成 \\(f(x,y)\\) 就是 \\(x-y\\)。",
-    "searchText": "反求二元函数表达式 倒数换元 逆代 反解 原变量 参数位置 顺序 分子符号 按位置改名",
-    "explanationImages": [
-      {
-        "src": "practice-figures/user-reciprocal-substitution-argument-order.png",
-        "alt": "二元函数换元与参数位置原题与作答",
-        "width": 2032,
-        "height": 422
-      }
-    ]
+    "searchText": "反求二元函数表达式 倒数换元 逆代 反解 原变量 参数位置 顺序 分子符号 按位置改名"
   },
   {
     "id": "math2-challenge-substitution-recover-first-partial",
@@ -13240,16 +13034,7 @@
     "stem": "设 \\(f\\!\\left(x+y,\\dfrac xy\\right)=x^2-xy+y^2\\)，求 \\(f'_x(x,y)\\)。",
     "answer": "在上述换元有效的范围内，\\(\\displaystyle\\boxed{f'_x(x,y)=\\frac{2x(y^2-y+1)}{(1+y)^2}}\\)。",
     "explanation": "### 为什么先求 \\(f_u\\)？\n\n题目写 \\(f'_x(x,y)\\)，问的是 **\\(f\\) 对第一个自变量的偏导**。现在把 \\(f\\) 的两个自变量暂时叫 \\(u,v\\)，第一项叫 \\(u\\)，所以中间一直求 \\(f_u\\)。原等式外面的 \\(x\\) 同时影响 \\(u\\) 和 \\(v\\)，对它求导时，要把这两条路分开。\n\n### 第一步，写清楚两个中间变量\n\n\\[\n\\begin{cases}u=x+y\\\\v=\\dfrac xy\\end{cases}\n\\qquad f(u,v)=x^2-xy+y^2.\n\\]\n\n### 第二步，两边分别求导，列两条式子\n\n对外面的 \\(x\\) 求偏导时，固定 \\(y\\)：\n\\[\nf_u u_x+f_v v_x\n=f_u+\\frac1y f_v=2x-y.\n\\]\n\n对外面的 \\(y\\) 求偏导时，固定 \\(x\\)：\n\\[\nf_u u_y+f_v v_y\n=f_u-\\frac{x}{y^2}f_v=2y-x.\n\\]\n\n**你这里要盯住三件事。** 两条路分别写 \\(f_u,f_v\\)。等号右边也要跟着求导。第一条式子里还有两个未知偏导，再列第二条才能接着消元。\n\n### 第三步，联立消掉 \\(f_v\\)\n\n第一式乘 \\(x\\)，第二式乘 \\(y\\)：\n\\[\n\\begin{aligned}\nxf_u+\\frac xy f_v&=2x^2-xy,\\\\\nyf_u-\\frac xy f_v&=2y^2-xy.\n\\end{aligned}\n\\]\n相加得到\n\\[\n(x+y)f_u=2x^2-2xy+2y^2,\n\\qquad\nf_u\\!\\left(x+y,\\frac xy\\right)=\\frac{2(x^2-xy+y^2)}{x+y}.\n\\]\n\n### 第四步，先把右边换成 \\(u,v\\)，再按位置改名\n\n**上一步求出了 \\(f_u\\)，但右边还在用原来的 \\(x,y\\)。** 先从换元关系反解：\n\\[\nx=\\frac{uv}{1+v},\\qquad y=\\frac{u}{1+v}.\n\\]\n代入后得到\n\\[\n\\begin{aligned}\nf_u(u,v)&=\\frac2u\\cdot\\frac{u^2v^2-u^2v+u^2}{(1+v)^2}\\\\\n&=\\frac{2u(v^2-v+1)}{(1+v)^2}.\n\\end{aligned}\n\\]\n现在两边都只含 \\(u,v\\) 了。把第一项 \\(u\\) 叫 \\(x\\)，第二项 \\(v\\) 叫 \\(y\\)，就写成\n\\[\n\\boxed{f'_x(x,y)=\\frac{2x(y^2-y+1)}{(1+y)^2}}.\n\\]\n全程求的都是第一元偏导。上面除以 \\(y\\) 和 \\(x+y\\) 的计算要求原等式中 \\(y\\ne0,\\ x+y\\ne0\\)。\n\n### 以后看到什么题面，就用你的方法？\n\n看到 \\(f\\) 的括号里有两个由 \\(x,y\\) 写成的式子，等号右边是已知函数，题目又问 **原函数 \\(f\\) 的偏导**，就可以先想「链式求导＋联立消元」：\n\\[\nf\\bigl(u(x,y),v(x,y)\\bigr)=g(x,y)\n\\quad\\Longrightarrow\\quad\n\\begin{cases}\nf_u u_x+f_v v_x=g_x,\\\\\nf_u u_y+f_v v_y=g_y.\n\\end{cases}\n\\]\n\n你列的这三个例子，都可以这样起手。\n\n| 题面 | 怎么起手 |\n| --- | --- |\n| \\(f(x+y,x/y)=x^2-xy+y^2\\) | 分别对 \\(x,y\\) 求偏导 |\n| \\(f(xy,x-y)=x^2+y^2\\) | 分别对 \\(x,y\\) 求偏导 |\n| \\(f(e^x,x+y)=\\sin x+y\\) | 分别对 \\(x,y\\) 求偏导 |\n\n**顺序就四步：看两条求导路径 → 等式两边分别求导 → 联立消元 → 还原变量。** 两个方程独立时能解出两个偏导。遇到特殊点，如果两式不独立，就先看它们能不能单独确定题目问的那个偏导。",
-    "searchText": "1k 26版 十三章 基础 第8题 求原函数第一元偏导 链式求导 联立消元 两边求导 u v 还原变量 f_x",
-    "figures": [
-      {
-        "src": "practice-figures/user-substitution-recover-first-partial.png",
-        "alt": "复合关系反求原函数第一元偏导原题",
-        "width": 1468,
-        "height": 574,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "1k 26版 十三章 基础 第8题 求原函数第一元偏导 链式求导 联立消元 两边求导 u v 还原变量 f_x"
   },
   {
     "id": "math2-challenge-multivariable-closed-region-extrema-triangle",
@@ -13263,13 +13048,6 @@
     "type": "solution",
     "stem": "设 \\(D=\\{(x,y)\\mid x+y\\leq3,\\ x\\geq0,\\ y\\geq0\\}\\)，求函数 \\(f(x,y)=2x^3+2y^3-6x-6y+5\\) 在区域 \\(D\\) 上的最大值与最小值。",
     "figures": [
-      {
-        "src": "practice-figures/user-triangle-extrema-problem.png",
-        "alt": "三角形闭区域最大值与最小值原题",
-        "width": 1986,
-        "height": 288,
-        "caption": "题目原图"
-      },
       {
         "src": "practice-figures/triangle-closed-region-extrema.png",
         "alt": "三角形闭区域。蓝边为 x+y=3，红边为 x=0 与 y=0，标出三条边的驻点及三个顶点",
@@ -13374,16 +13152,7 @@
     "correctOption": "B",
     "answer": "**B。** 只有（1）（2）成立。",
     "explanation": "**（1）（2）成立。** 在两条坐标轴上，\\(f(x,0)\\equiv1\\)，\\(f(0,y)\\equiv1\\)。所以 \\(f'_x(x,0)\\equiv0\\)，\\(f'_y(0,y)\\equiv0\\)。这既给出原点的两个偏导数，也说明这两个沿轴得到的一元函数在原点连续。\n\n**（3）不成立。** 例如固定任意 \\(y_0\\ne0\\)，在 \\((0,y_0)\\) 处沿 \\(x\\) 方向的差商是\n\\[\n\\frac{f(h,y_0)-f(0,y_0)}h=y_0-\\frac1h.\n\\]\n它没有有限极限，因此原点附近的这些点上 \\(f'_x\\) 不存在。同理，在任意 \\((x_0,0)\\) 且 \\(x_0\\ne0\\) 处，\\(f'_y\\) 不存在。\n\n**（4）不成立。** 沿 \\(y=x\\) 取 \\(x\\ne0\\)，有 \\(f(x,x)=x^2\\to0\\)，而 \\(f(0,0)=1\\)。函数在原点不连续，因而不可微。",
-    "searchText": "660 242 偏导数 沿坐标轴连续 二元偏导函数连续 可微",
-    "figures": [
-      {
-        "src": "practice-figures/user-partial-differentiability-660-q242.png",
-        "alt": "偏导数连续性与可微性第 242 题原题",
-        "width": 1762,
-        "height": 1018,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "660 242 偏导数 沿坐标轴连续 二元偏导函数连续 可微"
   },
   {
     "id": "math2-challenge-curvature-circle-parabola",
@@ -13432,16 +13201,7 @@
     "correctOption": "C",
     "answer": "**C，\\(n=2\\)。**",
     "explanation": "**第一步，去掉绝对值，写成分段函数。**\n\n\\[\nf(x)=3x^3+x^2|x|=\n\\begin{cases}\n4x^3,&x\\geq0\\\\\n2x^3,&x<0\n\\end{cases}\n\\]\n\n**第二步，逐阶求导，比较零点处的左右导数。**\n\n| 求导阶数 | 左侧表达式 | 右侧表达式 | 零点处是否可导 |\n| --- | --- | --- | --- |\n| 一阶 | \\(6x^2\\) | \\(12x^2\\) | \\(0=0\\)，存在 |\n| 二阶 | \\(12x\\) | \\(24x\\) | \\(0=0\\)，存在 |\n| 三阶 | \\(12\\) | \\(24\\) | **\\(12\\ne24\\)，不存在** |\n\n前两阶的左右导数相等，第三阶的左右导数不相等，因此最高可导阶数为\n\n\\[ \\boxed{n=2} \\]",
-    "searchText": "绝对值 最高可导阶数 高阶导数 去绝对值 分段 左右导数 三阶导数不存在",
-    "figures": [
-      {
-        "src": "practice-figures/user-absolute-value-highest-derivative.png",
-        "alt": "含绝对值函数最高可导阶数原题",
-        "width": 1382,
-        "height": 336,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "绝对值 最高可导阶数 高阶导数 去绝对值 分段 左右导数 三阶导数不存在"
   },
   {
     "id": "math2-2026-challenge-product-differentiability",
@@ -13474,15 +13234,7 @@
     ],
     "correctOption": "A",
     "answer": "**A**。",
-    "explanation": "### 二级结论\n\n设 \\(F(x)=g(x)\\varphi(x)\\)。已知 \\(g(x)\\) 在 \\(x=a\\) 处可导，\\(\\varphi(x)\\) 在 \\(x=a\\) 处连续但不可导，则\n\n\\[ \\boxed{F(x)\\text{ 在 }a\\text{ 处可导}\\Longleftrightarrow g(a)=0} \\]\n\n| 可导函数的函数值 | 乘积的可导性 |\n| --- | --- |\n| \\(g(a)=0\\) | 可导 |\n| \\(g(a)\\ne0\\) | 不可导 |\n\n若 \\(g(a)=0\\)，则 \\(F(a)=0\\)，差商为 \\(\\dfrac{g(x)-g(a)}{x-a}\\varphi(x)\\)，趋于 \\(g'(a)\\varphi(a)\\)。若 \\(g(a)\\ne0\\)，由 \\(g\\) 连续可知它在 \\(a\\) 附近非零。假设 \\(F\\) 可导，商 \\(\\varphi=F/g\\) 也在 \\(a\\) 处可导，与题设矛盾。因此选 A。",
-    "explanationImages": [
-      {
-        "src": "practice-figures/user-product-differentiability.png",
-        "alt": "可导函数乘连续不可导函数的原题与作答",
-        "width": 2024,
-        "height": 524
-      }
-    ]
+    "explanation": "### 二级结论\n\n设 \\(F(x)=g(x)\\varphi(x)\\)。已知 \\(g(x)\\) 在 \\(x=a\\) 处可导，\\(\\varphi(x)\\) 在 \\(x=a\\) 处连续但不可导，则\n\n\\[ \\boxed{F(x)\\text{ 在 }a\\text{ 处可导}\\Longleftrightarrow g(a)=0} \\]\n\n| 可导函数的函数值 | 乘积的可导性 |\n| --- | --- |\n| \\(g(a)=0\\) | 可导 |\n| \\(g(a)\\ne0\\) | 不可导 |\n\n若 \\(g(a)=0\\)，则 \\(F(a)=0\\)，差商为 \\(\\dfrac{g(x)-g(a)}{x-a}\\varphi(x)\\)，趋于 \\(g'(a)\\varphi(a)\\)。若 \\(g(a)\\ne0\\)，由 \\(g\\) 连续可知它在 \\(a\\) 附近非零。假设 \\(F\\) 可导，商 \\(\\varphi=F/g\\) 也在 \\(a\\) 处可导，与题设矛盾。因此选 A。"
   },
   {
     "id": "math2-challenge-trig-fractional-power-differentiability",
@@ -13515,15 +13267,7 @@
     ],
     "correctOption": "B",
     "answer": "**B**。",
-    "explanation": "### ① 可导\n\n\\(f(0)=1\\)。先减 \\(1\\)，再算差商。\n\n\\[ \\frac{\\cos(x^{2/3})-1}{x}\\sim\\frac{-\\frac12x^{4/3}}{x}=-\\frac12x^{1/3}\\to0 \\]\n\n所以 \\(f'(0)=0\\)。\n\n### ② 不可导\n\n\\(f(0)=0\\)。差商满足\n\n\\[ \\frac{\\sin(x^{2/3})}{x}\\sim\\frac{x^{2/3}}x=\\frac1{x^{1/3}} \\]\n\n左右分别趋于负无穷和正无穷。\n\n### ③ 可导\n\n\\(f(0)=0\\)。由 \\(1-\\cos x\\sim\\tfrac12x^2\\)，得到\n\n\\[ \\frac{(1-\\cos x)^{2/3}}x\\sim\\frac{(\\frac12x^2)^{2/3}}x=\\frac{x^{1/3}}{2^{2/3}}\\to0 \\]\n\n所以 \\(f'(0)=0\\)。\n\n### ④ 不可导\n\n\\(f(0)=0\\)。差商满足\n\n\\[ \\frac{(\\sin(x^2))^{1/3}}x\\sim\\frac{x^{2/3}}x=\\frac1{x^{1/3}} \\]\n\n左右分别趋于负无穷和正无穷，双侧极限不存在。\n\n①③可导，选 B。",
-    "explanationImages": [
-      {
-        "src": "practice-figures/user-trig-fractional-power-differentiability.png",
-        "alt": "四个三角与分数幂函数的原题与作答",
-        "width": 2008,
-        "height": 682
-      }
-    ]
+    "explanation": "### ① 可导\n\n\\(f(0)=1\\)。先减 \\(1\\)，再算差商。\n\n\\[ \\frac{\\cos(x^{2/3})-1}{x}\\sim\\frac{-\\frac12x^{4/3}}{x}=-\\frac12x^{1/3}\\to0 \\]\n\n所以 \\(f'(0)=0\\)。\n\n### ② 不可导\n\n\\(f(0)=0\\)。差商满足\n\n\\[ \\frac{\\sin(x^{2/3})}{x}\\sim\\frac{x^{2/3}}x=\\frac1{x^{1/3}} \\]\n\n左右分别趋于负无穷和正无穷。\n\n### ③ 可导\n\n\\(f(0)=0\\)。由 \\(1-\\cos x\\sim\\tfrac12x^2\\)，得到\n\n\\[ \\frac{(1-\\cos x)^{2/3}}x\\sim\\frac{(\\frac12x^2)^{2/3}}x=\\frac{x^{1/3}}{2^{2/3}}\\to0 \\]\n\n所以 \\(f'(0)=0\\)。\n\n### ④ 不可导\n\n\\(f(0)=0\\)。差商满足\n\n\\[ \\frac{(\\sin(x^2))^{1/3}}x\\sim\\frac{x^{2/3}}x=\\frac1{x^{1/3}} \\]\n\n左右分别趋于负无穷和正无穷，双侧极限不存在。\n\n①③可导，选 B。"
   },
   {
     "id": "math2-1994-challenge-piecewise-one-sided-derivative",
@@ -13556,15 +13300,7 @@
     ],
     "correctOption": "B",
     "answer": "**B**。",
-    "explanation": "**先看连续性。** \\(f(1)=\\frac23\\)，左极限等于 \\(\\frac23\\)，右极限等于 \\(1\\)。右侧差商也必须减 \\(f(1)=\\frac23\\)。\n\n\\[\nf'_-(1)=\\lim_{x\\to1^-}\\frac{\\frac23x^3-\\frac23}{x-1}\n=\\lim_{x\\to1^-}\\frac23(x^2+x+1)=2.\n\\]\n\n\\[\n\\lim_{x\\to1^+}\\frac{x^2-\\frac23}{x-1}\n=\\lim_{x\\to1^+}\\left(x+1+\\frac{1}{3(x-1)}\\right)=+\\infty.\n\\]\n\n右导数不存在，因此选 B。直接把 \\(x=1\\) 代入右段表达式的导数会漏掉函数值的跳跃。",
-    "explanationImages": [
-      {
-        "src": "practice-figures/user-1994-one-sided-derivative.png",
-        "alt": "1994 年分段函数左右导数原题",
-        "width": 2176,
-        "height": 490
-      }
-    ]
+    "explanation": "**先看连续性。** \\(f(1)=\\frac23\\)，左极限等于 \\(\\frac23\\)，右极限等于 \\(1\\)。右侧差商也必须减 \\(f(1)=\\frac23\\)。\n\n\\[\nf'_-(1)=\\lim_{x\\to1^-}\\frac{\\frac23x^3-\\frac23}{x-1}\n=\\lim_{x\\to1^-}\\frac23(x^2+x+1)=2.\n\\]\n\n\\[\n\\lim_{x\\to1^+}\\frac{x^2-\\frac23}{x-1}\n=\\lim_{x\\to1^+}\\left(x+1+\\frac{1}{3(x-1)}\\right)=+\\infty.\n\\]\n\n右导数不存在，因此选 B。直接把 \\(x=1\\) 代入右段表达式的导数会漏掉函数值的跳跃。"
   },
   {
     "id": "math3-2012-q10-piecewise-composite-derivative",
@@ -13579,16 +13315,7 @@
     "stem": "设\n\n\\[\nf(x)=\\begin{cases}\n\\ln\\sqrt{x}, & x\\ge 1,\\\\\n2x-1, & x<1,\n\\end{cases}\n\\qquad y=f(f(x)),\n\\]\n\n则 \\(\\left.\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{x=\\mathrm{e}}=\\underline{\\qquad}\\)。",
     "answer": "\\(\\dfrac1e\\)。",
     "explanation": "> **关键点**　内层看 \\(x=e>1\\)，用第一段。外层看 \\(f(e)=\\tfrac12<1\\)，用第二段。\n\n你的复合函数求导公式完全正确，错在内外两层函数都使用了第一段，没有重新判断外层函数的取值范围。\n\n第一步，先写出分段函数的导数：\n\n\\[ f'(x)= \\begin{cases} \\dfrac{1}{2x},&x>1\\\\[4pt] 2,&x<1 \\end{cases} \\]\n\n第二步，按照你的复合函数求导公式：\n\n\\[ y'=f'(f(x))\\cdot f'(x) \\]\n\n当 \\(x=e\\) 时，由于 \\(e>1\\)，**内层使用第一段**：\n\n\\[ f(e)=\\ln\\sqrt e=\\frac12 \\]\n\n\\[ f'(e)=\\frac1{2e} \\]\n\n但是对于外层函数，\n\n\\[ f'(f(e))=f'\\left(\\frac12\\right) \\]\n\n因为 \\(\\dfrac12<1\\)，所以**应该使用第二段**：\n\n\\[ f'\\left(\\frac12\\right)=2 \\]\n\n第三步，代入求导公式：\n\n\\[ \\begin{aligned} y'\\big|_{x=e} &=f'(f(e))\\cdot f'(e)\\\\ &=2\\cdot\\frac1{2e}\\\\ &=\\boxed{\\frac1e} \\end{aligned} \\]\n\n记住：分段函数的复合求导，**内层根据 \\(x\\) 判断用哪一段，外层根据 \\(f(x)\\) 判断用哪一段，两层必须分别判断。**",
-    "searchText": "2012 数学三 第10题 分段函数 复合函数求导 链式法则 内层 外层 两层分别判段",
-    "figures": [
-      {
-        "src": "practice-figures/user-piecewise-composite-derivative.png",
-        "alt": "2012 年分段函数复合求导原题",
-        "width": 1616,
-        "height": 686,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "2012 数学三 第10题 分段函数 复合函数求导 链式法则 内层 外层 两层分别判段"
   },
   {
     "id": "math1-1996-challenge-piecewise-inverse",
@@ -13603,16 +13330,7 @@
     "stem": "设函数\n\n\\[\nf(x)=\n\\begin{cases}\n1-2x^2, & x<-1,\\\\\nx^3, & -1\\le x\\le2,\\\\\n12x-16, & x>2.\n\\end{cases}\n\\]\n\n（1）写出 \\(f(x)\\) 的反函数 \\(g(x)\\) 的表达式。\n\n（2）\\(g(x)\\) 是否有间断点、不可导点？若有，指出这些点。",
     "answer": "\\[\ng(x)=\n\\begin{cases}\n-\\sqrt{\\dfrac{1-x}{2}}, & x<-1,\\\\\n\\sqrt[3]{x}, & -1\\le x\\le8,\\\\\n\\dfrac{x+16}{12}, & x>8.\n\\end{cases}\n\\]\n\n\\(g\\) 无间断点，不可导点为 \\(x=-1,0\\)。",
     "explanation": "求反函数就两个操作：先交换 \\(x,y\\)，再解出 \\(y\\)。如果是分段函数，还需要重新确定每一段的取值范围。\n\n### 第一步，求第一段的反函数。\n\n原函数为 \\(y=1-2x^2,\\ x<-1\\)。交换 \\(x,y\\)：\n\n\\[ x=1-2y^2 \\]\n\n解出 \\(y\\)：\n\n\\[ y=\\pm\\sqrt{\\frac{1-x}{2}} \\]\n\n因为原来的 \\(x<-1\\)，交换后就是 \\(y<-1\\)，所以必须取负号：\n\n\\[ y=-\\sqrt{\\frac{1-x}{2}} \\]\n\n再确定反函数的定义域。原函数在 \\(x<-1\\) 时，\\(y<-1\\)，所以反函数的定义域为 \\(x<-1\\)。\n\n### 第二步，求第二段的反函数。\n\n原函数为 \\(y=x^3,\\ -1\\le x\\le2\\)。交换 \\(x,y\\)，解得：\n\n\\[ x=y^3\\quad\\Rightarrow\\quad y=\\sqrt[3]{x} \\]\n\n原函数的值域为 \\([-1,8]\\)，所以反函数的定义域为 \\([-1,8]\\)。\n\n### 第三步，求第三段的反函数。\n\n原函数为 \\(y=12x-16,\\ x>2\\)。交换 \\(x,y\\)，解得：\n\n\\[ x=12y-16\\quad\\Rightarrow\\quad y=\\frac{x+16}{12} \\]\n\n原函数的值域为 \\((8,+\\infty)\\)，所以反函数的定义域为 \\(x>8\\)。\n\n### 最终答案\n\n\\[\ng(x)=\n\\begin{cases}\n-\\sqrt{\\dfrac{1-x}{2}}, & x<-1,\\\\\n\\sqrt[3]{x}, & -1\\le x\\le8,\\\\\n\\dfrac{x+16}{12}, & x>8.\n\\end{cases}\n\\]\n\n记住下面这个关系：\n\n| 原函数 | 反函数 |\n| --- | --- |\n| 定义域 | 值域 |\n| 值域 | 定义域 |\n\n### 第二问，判断间断点和不可导点\n\n分段点 \\(x=-1\\) 处，两侧极限与函数值同为 \\(-1\\)。分段点 \\(x=8\\) 处，两侧极限与函数值同为 \\(2\\)。各段内部也连续，因此 \\(g(x)\\) 无间断点。\n\n在 \\(x=-1\\) 处，左导数为 \\(\\frac14\\)，右导数为 \\(\\frac13\\)，因此不可导。在 \\(x=0\\) 处，差商 \\(\\frac{\\sqrt[3]{x}}{x}=\\frac1{x^{2/3}}\\to+\\infty\\)，因此不可导。在 \\(x=8\\) 处，左右导数均为 \\(\\frac1{12}\\)，因此可导。其余各点在分段内部可导，所以不可导点为 \\(x=-1,0\\)。\n\n### 间断点分类\n\n已知是间断点时，先看左右有限极限是否均存在。\n\n| 左右极限 | 分类 | 具体类型 |\n| --- | --- | --- |\n| 两个有限极限均存在且相等 | 第一类间断点 | 可去间断点 |\n| 两个有限极限均存在但不相等 | 第一类间断点 | 跳跃间断点 |\n| 至少一侧有限极限不存在，有一侧趋于无穷 | 第二类间断点 | 无穷间断点 |\n| 至少一侧有限极限不存在，由振荡导致 | 第二类间断点 | 振荡间断点 |",
-    "searchText": "交换自变量 反函数 分段 定义域 值域 可去 跳跃 振荡 无穷间断点 分段点 不可导点",
-    "figures": [
-      {
-        "src": "practice-figures/user-piecewise-inverse-problem.png",
-        "alt": "1996 年分段反函数原题",
-        "width": 2074,
-        "height": 400,
-        "caption": "题目原图"
-      }
-    ]
+    "searchText": "交换自变量 反函数 分段 定义域 值域 可去 跳跃 振荡 无穷间断点 分段点 不可导点"
   },
   {
     "id": "math2-challenge-mvt-intermediate-point-4",

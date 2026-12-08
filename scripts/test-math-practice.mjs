@@ -114,9 +114,6 @@ for (const group of challengeGroups) {
 }
 const areaChallenge = challengeGroups.find(group => group.id === 'plane-area-dx-dy-boundaries')
 assert.match(areaChallenge.guide, /practice-figures\/user-area-dx-dy-comparison\.png/)
-assert.ok(areaChallenge.questions.every(question => question.figures?.some(image => image.caption === '题目原图')))
-assert.ok(challengeGroups.find(group => group.id === 'indefinite-integral-quadratic-radical').questions[0].figures
-  ?.some(image => image.src === 'practice-figures/user-quadratic-radical-problem.png'))
 assert.deepEqual(challengeGroups.find(group => group.id === 'higher-derivatives').questions.map(q => q.id), [
   'math2-challenge-daguanyuan-1591',
   'math2-challenge-daguanyuan-1592',
