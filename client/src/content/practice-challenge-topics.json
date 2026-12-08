@@ -95,6 +95,18 @@
     "guide": "遇到分母是二次多项式的平方根、分子是一次式，先配方，再把分子拆成「配方后的一次因子」和「常数」。含一次因子的部分凑根式的微分，常数部分套公式：\n\\[ \\int\\frac{du}{\\sqrt{u^2+a^2}}=\\ln\\left|u+\\sqrt{u^2+a^2}\\right|+C,\\qquad a>0. \\]\n本题把 \\(x+5\\) 写成 \\((x-3)+8\\)，其中 \\(x-3\\) 正好是根号下二次式导数的一半。"
   },
   {
+    "id": "indefinite-integral-rational-splitting",
+    "title": "不定积分：有理式拆分与逐次降幂",
+    "guideTitle": "用分母里的括号凑分子",
+    "guide": "看到分母里有 \\(1+x^2\\)，分子只有 \\(1\\)，就把 \\(1\\) 改写成 \\((1+x^2)-x^2\\)。拆开后，第一项约掉整个 \\(1+x^2\\)，第二项用分子上的 \\(x^2\\) 抵掉分母的一部分。剩下的分式还能用同样的办法再拆一次。"
+  },
+  {
+    "id": "double-integral-riemann-sum-limits",
+    "title": "二重积分与累加极限的转换",
+    "guideTitle": "读累加上下限，凑面积微元",
+    "guide": "### 一、解题方法\n\n**第一步，确定积分范围。** 令 \\(x=i/n,\\ y=j/n\\) 时，把累加符号的上下限分别代入取样点。只把随 \\(n\\) 消失的量取极限。**如果内层的上下限出现外层的 \\(i\\) 或 \\(j\\)，就把 \\(i/n\\) 换成 \\(x\\)，把 \\(j/n\\) 换成 \\(y\\)。它们是外层变量，不能再用 \\(n\\) 代替。** 例如 \\(j\\le i\\) 给的是 \\(y\\le x\\)。\n\n**第二步，确定面积微元。** 看 \\(i\\) 和 \\(j\\) 每增加 \\(1\\) 时，取样点的横、纵坐标各增加多少，这就是 \\(\\Delta x,\\Delta y\\)。两者相乘得到每一小格的面积 \\(\\Delta A=\\Delta x\\,\\Delta y\\)，写成积分时对应 \\(dx\\,dy\\)。\n\n| 取样点 \\((x,y)\\) | \\(\\Delta x\\) | \\(\\Delta y\\) | 面积微元 \\(\\Delta x\\,\\Delta y\\) |\n| --- | --- | --- | --- |\n| \\(\\left(\\dfrac in,\\dfrac jn\\right)\\) | \\(\\dfrac1n\\) | \\(\\dfrac1n\\) | \\(\\dfrac1{n^2}\\) |\n| \\(\\left(\\dfrac i{2n},\\dfrac j{2n}\\right)\\) | \\(\\dfrac1{2n}\\) | \\(\\dfrac1{2n}\\) | \\(\\dfrac1{4n^2}\\) |\n| \\(\\left(\\dfrac{2i}n,\\dfrac jn\\right)\\) | \\(\\dfrac2n\\) | \\(\\dfrac1n\\) | \\(\\dfrac2{n^2}\\) |\n| \\(\\left(\\dfrac in,\\dfrac{\\pi j}{2n}\\right)\\) | \\(\\dfrac1n\\) | \\(\\dfrac{\\pi}{2n}\\) | \\(\\dfrac{\\pi}{2n^2}\\) |\n\n例如：\n\\[ x=\\frac in,\\ y=\\frac jn \\ \\Longrightarrow\\ \\Delta x\\,\\Delta y=\\frac1{n^2};\\qquad\nx=\\frac i{2n},\\ y=\\frac j{2n}\\ \\Longrightarrow\\ \\Delta x\\,\\Delta y=\\frac1{4n^2}. \\]\n\n**第三步，凑出面积微元，将累加式转换成二重积分。** 累加权重如果与 \\(\\Delta x\\,\\Delta y\\) 不同，先提出相差的系数。比如 \\(x=i/(2n),\\ y=j/(2n)\\) 时，若原式给的是 \\(1/n^2\\)，就写成 \\(4\\Delta x\\,\\Delta y\\)，系数 \\(4\\) 要带进结果。三个例题中取 \\(f\\) 连续。\n\n### 三种情况对比\n\n| 累加形式 | 积分范围 | 积分形式 |\n| --- | --- | --- |\n| \\(\\displaystyle\\sum_{i=1}^n\\sum_{j=1}^n\\) | \\(0\\le x\\le1,\\ 0\\le y\\le1\\) | \\(\\displaystyle\\int_0^1 dx\\int_0^1dy\\) |\n| \\(\\displaystyle\\sum_{i=1}^n\\sum_{j=1}^i\\) | \\(0\\le x\\le1,\\ 0\\le y\\le x\\) | \\(\\displaystyle\\int_0^1 dx\\int_0^xdy\\) |\n| \\(\\displaystyle\\sum_{j=1}^n\\sum_{i=j}^n\\) | \\(0\\le y\\le1,\\ y\\le x\\le1\\) | \\(\\displaystyle\\int_0^1 dy\\int_y^1dx\\) |\n\n例题二与例题三的积分区域完全相同，都是 \\(0\\le y\\le x\\le1\\)，只改变了积分次序。**最终记忆：累加上下限代入求范围，\\(i,j\\) 前面的系数相乘凑面积微元，最后把累加式写成二重积分。**"
+  },
+  {
     "id": "multivariable-extrema-degenerate",
     "title": "二元函数极值 · 二阶判别法失效"
   },
