@@ -189,5 +189,50 @@
     "id": "quadratic-forms",
     "chapter": "二次型",
     "title": "二次型"
+  },
+  {
+    "id": "implicit-partial-combination",
+    "chapter": "多元函数微分",
+    "title": "二元隐函数求偏导及其组合"
+  },
+  {
+    "id": "double-integral-polar-symmetry",
+    "chapter": "二重积分",
+    "title": "二重积分的极坐标换元与对称性"
+  },
+  {
+    "id": "multivariable-extrema-hessian",
+    "chapter": "多元函数微分",
+    "title": "二元函数极值 · 驻点与二阶判别法"
+  },
+  {
+    "id": "improper-revolution-disk",
+    "chapter": "一元函数积分",
+    "title": "无界区域绕轴旋转体积 · 按边界分段"
+  },
+  {
+    "id": "ode-missing-y-bernoulli",
+    "chapter": "微分方程",
+    "title": "缺少原函数的二阶微分方程 · 降阶与伯努利换元"
+  },
+  {
+    "id": "matrix-powers-rank-factorization",
+    "chapter": "矩阵",
+    "title": "矩阵的满秩分解与高次幂"
+  },
+  {
+    "id": "continuity-then-difference-quotient",
+    "chapter": "一元函数微分",
+    "title": "由极限与连续性确定函数值，再用导数定义证可导"
+  },
+  {
+    "id": "continuous-endpoints-rolle",
+    "chapter": "一元函数微分",
+    "title": "由单侧极限确定端点值，再用罗尔定理"
+  },
+  {
+    "id": "derivative-limit-mvt",
+    "chapter": "一元函数微分",
+    "title": "用拉格朗日中值定理从导函数极限证明可导"
   }
 ]

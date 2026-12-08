@@ -37,7 +37,7 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 592)
+assert.equal(examsCatalog.questions.length, 606)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 20)
 assert.equal(bookCatalog.papers.length, 12)
@@ -54,9 +54,23 @@ assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math2-2024-q11-original', 'math2-2024-q16-exercise1', 'math2-2024-q16-original', 'math2-2024-q20-original', 'math2-2025-q16-exercise11',
   'math2-2025-q7-weak10',
   'math2-2026-challenge-partials-660-q242', 'math2-2026-challenge-product-differentiability',
+  'math2-2026-q03-review',
+  'math2-2026-q07-review',
+  'math2-2026-q13-review',
+  'math2-2026-q17-review',
+  'math2-2026-q18-review',
+  'math2-2026-q19-review',
+  'math2-2026-q20-review',
+  'math2-2026-q21-review',
+  'math2-2026-q22-review',
   'math2-challenge-absolute-value-highest-derivative',
   'math2-challenge-area-log-line-dx-dy',
   'math2-challenge-area-reciprocal-curve-derivative',
+  'math2-challenge-continuity-derivative-limit-mvt',
+  'math2-challenge-continuity-difference-quotient-cosine',
+  'math2-challenge-continuity-difference-quotient-taylor',
+  'math2-challenge-continuity-difference-quotient-taylor-variant',
+  'math2-challenge-continuity-endpoints-rolle',
   'math2-challenge-curvature-circle-parabola',
   'math2-challenge-daguanyuan-1591', 'math2-challenge-daguanyuan-1592',
   'math2-challenge-definite-integral-jump-antiderivative',
@@ -102,16 +116,19 @@ assert.deepEqual(challengeGroups.map(group => [group.id, group.questions.length]
   ['unbounded-vs-infinite', 1], ['piecewise-inverse-continuity', 1], ['derivative-definition', 4],
   ['absolute-value-product-differentiability', 4], ['infinitesimal-order-differentiability', 2],
   ['piecewise-one-sided-derivatives', 1], ['piecewise-composite-derivative', 1],
-  ['higher-derivatives', 6], ['curvature-circle', 2], ['related-rates', 1],
+  ['higher-derivatives', 6], ['curvature-circle', 3], ['related-rates', 1],
   ['definite-integral-midpoint-parity', 2], ['definite-integral-domain-and-breakpoints', 1],
   ['plane-area-dx-dy-boundaries', 2], ['indefinite-integral-quadratic-radical', 1],
-  ['indefinite-integral-rational-splitting', 1], ['variable-limit-integral-derivative-continuity', 6],
-  ['double-integral-riemann-sum-limits', 3],
+  ['indefinite-integral-rational-splitting', 1], ['variable-limit-integral-derivative-continuity', 7],
+  ['double-integral-riemann-sum-limits', 4],
   ['multivariable-extrema-degenerate', 4], ['multivariable-closed-region-extrema', 3],
   ['multivariable-partials-differentiability', 1], ['multivariable-direct-chain-rule', 1],
   ['multivariable-chain-rule-derivative-conditions', 3], ['multivariable-coordinate-change-partials', 2],
   ['multivariable-substitution-argument-order', 2],
   ['vector-dependence', 4], ['linear-systems', 1], ['quadratic-forms', 4],
+  ['implicit-partial-combination', 1], ['double-integral-polar-symmetry', 1], ['multivariable-extrema-hessian', 1],
+  ['improper-revolution-disk', 1], ['ode-missing-y-bernoulli', 1], ['matrix-powers-rank-factorization', 1],
+  ['continuity-then-difference-quotient', 3], ['continuous-endpoints-rolle', 1], ['derivative-limit-mvt', 1],
 ])
 for (const group of challengeGroups) {
   for (const [, src] of (group.guide ?? '').matchAll(/\]\((practice-figures\/[^)]+)\)/g)) {
@@ -130,12 +147,13 @@ const challengeChapters = groupChallengeChapters(challengeGroups)
 assert.deepEqual(challengeChapters.map(chapter => [chapter.label, chapter.title]), [
   ['高等数学', '函数、极限与连续'], ['高等数学', '一元函数微分'], ['高等数学', '一元函数积分'],
   ['高等数学', '多元函数微分'], ['高等数学', '二重积分'],
-  ['线性代数', '向量组'], ['线性代数', '线性方程组'], ['线性代数', '二次型'],
+  ['高等数学', '微分方程'], ['线性代数', '矩阵'], ['线性代数', '向量组'],
+  ['线性代数', '线性方程组'], ['线性代数', '二次型'],
 ])
 assert.deepEqual(challengeChapters.flatMap(chapter => chapter.sections.map(section => section.id)).sort(),
   challengeGroups.map(section => section.id).sort())
 assert.ok(challengeChapters.find(chapter => chapter.title === '一元函数积分').sections
-  .some(section => section.id === 'variable-limit-integral-derivative-continuity' && section.questions.length === 6))
+  .some(section => section.id === 'variable-limit-integral-derivative-continuity' && section.questions.length === 7))
 assert.deepEqual(challengeGroups.find(group => group.id === 'higher-derivatives').questions.map(q => q.id), [
   'math2-challenge-daguanyuan-1591',
   'math2-challenge-daguanyuan-1592',

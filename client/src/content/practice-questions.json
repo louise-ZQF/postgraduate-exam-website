@@ -13575,5 +13575,262 @@
     "answer": "$-\\sqrt{2}<t<\\sqrt{2}$。",
     "explanation": "### 一、顺序主子式法\n\n先写出实对称矩阵。交叉项 $tx_2x_3$ 的系数由矩阵中两个对称位置分担，所以填入 $t/2$。\n$$\nA=\\begin{pmatrix}2&1&0\\\\1&1&\\dfrac t2\\\\0&\\dfrac t2&1\\end{pmatrix}.\n$$\n\n实对称矩阵正定的充要条件是所有顺序主子式均为正。前两阶为 $D_1=2>0$ 和 $D_2=2\\cdot1-1\\cdot1=1>0$，只需再检查第三阶。\n$$\nD_3=\\det A=2\\left(1-\\frac{t^2}{4}\\right)-1=1-\\frac{t^2}{2}.\n$$\n由 $D_3>0$ 得到 $-\\sqrt{2}<t<\\sqrt{2}$。两个端点处 $D_3=0$，因此取开区间。\n\n### 二、特征值法\n\n实对称矩阵 $A$ 正定当且仅当全部特征值都为正。特征多项式为\n$$\np(\\lambda)=\\det(\\lambda I-A)\n=\\lambda^3-4\\lambda^2+\\left(4-\\frac{t^2}{4}\\right)\\lambda+\\frac{t^2}{2}-1.\n$$\n\n若 $A$ 正定，三个特征值的乘积 $\\det A=1-t^2/2$ 为正，所以 $t^2<2$。反过来，若 $t^2<2$，一次项系数 $4-t^2/4$ 为正，常数项 $t^2/2-1$ 为负。对任意 $\\lambda\\le 0$，前三项均非正，常数项严格为负，所以 $p(\\lambda)<0$。$A$ 的特征值均为实数，因而三个特征值均为正，仍得到 $-\\sqrt{2}<t<\\sqrt{2}$。\n\n这题用顺序主子式更快，前两阶与参数无关。特征值法要继续核对符号，确认所有特征值都为正。\n\n题源为 1997 年数学三。",
     "searchText": "1997 年数学三 顺序主子式 判正定 正定反求参数 特征值法"
+  },
+  {
+    "id": "math2-2026-q03-review",
+    "challenge": "standalone",
+    "challengeTopic": "implicit-partial-combination",
+    "year": 2026,
+    "number": "3",
+    "examNumber": "3",
+    "kind": "original",
+    "source": "2026 年数学二真题 · 第 3 题",
+    "topic": "高等数学 / 多元函数微分 / 隐函数求两个偏导数，通分算差",
+    "type": "choice",
+    "stem": "设函数 \\(z=z(x,y)\\) 由方程 \\(x-az=e^{y+az}\\)（\\(a\\) 是非零常数）确定，则（　）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "\\(z_x-z_y=\\frac1a\\)"
+      },
+      {
+        "key": "B",
+        "text": "\\(z_x+z_y=\\frac1a\\)"
+      },
+      {
+        "key": "C",
+        "text": "\\(z_x-z_y=-\\frac1a\\)"
+      },
+      {
+        "key": "D",
+        "text": "\\(z_x+z_y=-\\frac1a\\)"
+      }
+    ],
+    "correctOption": "A",
+    "answer": "**A**。",
+    "explanation": "### 错因\n\n卷面分别对 \\(x,y\\) 求偏导的思路正确。选的是 C，最后做 \\(z_x-z_y\\) 时符号算反了。\n\n### 看见“同一个隐式方程，问两个偏导的和或差”\n\n设 \\(E=e^{y+az}\\)，两边分别对 \\(x,y\\) 求偏导。\n\\[\n1-az_x=Ea z_x,\\qquad -az_y=E(1+a z_y).\n\\]\n二式相减，先把右侧的 \\(-E\\) 保留下来。\n\\[\n1-a(z_x-z_y)=E[a(z_x-z_y)-1].\n\\]\n因此 \\(a(1+E)(z_x-z_y)=1+E\\)。由于 \\(E>0\\) 且 \\(a\\ne0\\)，得到 \\(z_x-z_y=1/a\\)，选 A。也可先分别解出两个偏导，再写清楚 \\(1-(-E)=1+E\\)。",
+    "searchText": "隐函数求两个偏导数，通分算差"
+  },
+  {
+    "id": "math2-2026-q07-review",
+    "challenge": "standalone",
+    "challengeTopic": "double-integral-riemann-sum-limits",
+    "year": 2026,
+    "number": "7",
+    "examNumber": "7",
+    "kind": "original",
+    "source": "2026 年数学二真题 · 第 7 题",
+    "topic": "高等数学 / 二重积分 / 累加上下限、对角线对称与面积微元",
+    "type": "choice",
+    "stem": "设函数 \\(f(x,y)\\) 在 \\(D=\\{(x,y)\\mid 0\\le x\\le1,\\ 0\\le y\\le1\\}\\) 上连续，且 \\(f(x,y)=f(y,x)\\)。则 \\(\\displaystyle\\iint_D f(x,y)\\,dx\\,dy=\\)（　）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "\\(2\\displaystyle\\lim_{n\\to\\infty}\\sum_{i=1}^n\\sum_{j=n+1-i}^n f\\!\\left(\\frac{i}{n},\\frac{j}{n}\\right)\\frac1{n^2}\\)"
+      },
+      {
+        "key": "B",
+        "text": "\\(\\frac12\\displaystyle\\lim_{n\\to\\infty}\\sum_{i=1}^n\\sum_{j=1}^n f\\!\\left(\\frac{i}{n},\\frac{j}{n}\\right)\\frac1{n^2}\\)"
+      },
+      {
+        "key": "C",
+        "text": "\\(2\\displaystyle\\lim_{n\\to\\infty}\\sum_{i=1}^{2n}\\sum_{j=1}^{2n-1-i} f\\!\\left(\\frac{i}{2n},\\frac{j}{2n}\\right)\\frac1{n^2}\\)"
+      },
+      {
+        "key": "D",
+        "text": "\\(\\frac12\\displaystyle\\lim_{n\\to\\infty}\\sum_{i=1}^{2n}\\sum_{j=1}^{i} f\\!\\left(\\frac{i}{2n},\\frac{j}{2n}\\right)\\frac1{n^2}\\)"
+      }
+    ],
+    "correctOption": "D",
+    "answer": "**D**。",
+    "explanation": "### 错因\n\n卷面选了 C。要同时检查两个地方：**求和取的是哪块区域，每一小格的面积是多少。**\n\n### 第一步，把内层上限换成边界\n\n题目给的是交换 \\(x,y\\) 后函数值相等，所以上下两块是沿 **\\(y=x\\)** 镜像。取下半块 \\(D_1=\\{0\\le y\\le x\\le1\\}\\)，整个积分是该块的两倍。D 中固定 \\(i\\) 后，\\(1\\le j\\le i\\)，因此 \\(1/(2n)\\le j/(2n)\\le i/(2n)\\)。右端就是当前列的 \\(x\\)，外层 \\(i\\le2n\\) 只用来确定 \\(x\\le1\\)。\n\n### 第二步，由取样坐标计算小格面积\n\n\\(x=i/(2n)\\)、\\(y=j/(2n)\\) 各走一步都是 \\(1/(2n)\\)，所以 \\(\\Delta x\\Delta y=1/(4n^2)\\)。再乘以对称的 2，得到 \\(1/(2n^2)\\)，对应 D 的 \\(\\tfrac12\\cdot\\tfrac1{n^2}\\)。\n\nA 和 C 的索引给出 \\(x+y\\ge1\\) 或 \\(x+y\\le1\\) 的三角形，交换 \\(x,y\\) 时各自映回同一块。B 用整个正方形却又乘了 \\(\\tfrac12\\)。",
+    "searchText": "累加上下限、对角线对称与面积微元"
+  },
+  {
+    "id": "math2-2026-q13-review",
+    "challenge": "standalone",
+    "challengeTopic": "curvature-circle",
+    "year": 2026,
+    "number": "13",
+    "examNumber": "13",
+    "kind": "original",
+    "source": "2026 年数学二真题 · 第 13 题",
+    "topic": "高等数学 / 一元函数微分 / 隐式曲线的曲率半径",
+    "type": "fill",
+    "stem": "设曲线 \\(x^2+2\\sqrt3\\,xy+y^2=1\\)，求它在点 \\((0,1)\\) 处的曲率半径。",
+    "answer": "\\(\\boxed{4}\\)",
+    "explanation": "### 错因\n\n卷面已经求对 \\(y'=-\\sqrt3\\)，也写出了二次求导的等式。二阶导数尚未代入算完，填入的半径是 \\(\\tfrac12\\)。\n\n### 第一步，隐式求导\n\n在 \\((0,1)\\) 处，原方程左侧对 \\(y\\) 的偏导为 \\(2\\)，可在该点附近把 \\(y\\) 看作 \\(x\\) 的函数。\n\\[\n2x+2\\sqrt3(y+xy')+2yy'=0.\n\\]\n代入 \\((0,1)\\) 得 \\(y'=-\\sqrt3\\)。把上一式继续求导。\n\\[\n2+4\\sqrt3\\,y'+2(y')^2+(2\\sqrt3 x+2y)y''=0.\n\\]\n代入得到 \\(2-12+6+2y''=0\\)，即 \\(y''=2\\)。\n\n### 第二步，把两个导数一起代入半径公式\n\n\\[\nR=\\frac{[1+(y')^2]^{3/2}}{|y''|}=\\frac{(1+3)^{3/2}}2=4.\n\\]\n快速检查：斜率非零时，分子 \\([1+(y')^2]^{3/2}\\) 也必须计算。",
+    "searchText": "隐式曲线的曲率半径"
+  },
+  {
+    "id": "math2-2026-q17-review",
+    "challenge": "standalone",
+    "challengeTopic": "double-integral-polar-symmetry",
+    "year": 2026,
+    "number": "17",
+    "examNumber": "17",
+    "kind": "original",
+    "source": "2026 年数学二真题 · 第 17 题",
+    "topic": "高等数学 / 二重积分 / 极坐标、对称性与定积分端点代入",
+    "type": "solution",
+    "stem": "计算 \\(\\displaystyle I=\\int_{-1}^{1}dx\\int_{|x|}^{\\sqrt{2-x^2}}y\\sin\\sqrt{x^2+y^2}\\,dy\\)。",
+    "answer": "\\(\\boxed{4\\sin\\sqrt2-2\\sqrt2}\\)",
+    "explanation": "### 错因\n\n由 \\(y=|x|\\) 和圆弧写出的区域、对称倍数和径向积分都正确。卷面在最后把角度积分算成 \\(1-\\sqrt2/2\\)。**用 \\([-\\cos\\theta]_{\\pi/4}^{\\pi/2}\\) 逐个代上下限。**\n\n### 正确过程\n\n区域满足 \\(y\\ge |x|\\)、\\(x^2+y^2\\le2\\)。关于 \\(y\\) 轴对称，被积函数对 \\(x\\) 也是偶函数。取右半块，\\(0\\le r\\le\\sqrt2\\)、\\(\\pi/4\\le\\theta\\le\\pi/2\\)。由 \\(y=r\\sin\\theta\\) 和 \\(dx\\,dy=r\\,dr\\,d\\theta\\)，\n\\[\nI=2\\left(\\int_{\\pi/4}^{\\pi/2}\\sin\\theta\\,d\\theta\\right)\n\\left(\\int_0^{\\sqrt2}r^2\\sin r\\,dr\\right).\n\\]\n角度部分为 \\(-\\cos(\\pi/2)+\\cos(\\pi/4)=\\sqrt2/2\\)。径向部分两次分部积分，\n\\[\n\\int_0^{\\sqrt2}r^2\\sin r\\,dr\n=[-r^2\\cos r+2r\\sin r+2\\cos r]_0^{\\sqrt2}\n=2\\sqrt2\\sin\\sqrt2-2.\n\\]\n两个端点值各写一行后相乘，得 \\(4\\sin\\sqrt2-2\\sqrt2\\)。",
+    "searchText": "极坐标、对称性与定积分端点代入"
+  },
+  {
+    "id": "math2-2026-q18-review",
+    "challenge": "standalone",
+    "challengeTopic": "variable-limit-integral-derivative-continuity",
+    "year": 2026,
+    "number": "18",
+    "examNumber": "18",
+    "kind": "original",
+    "source": "2026 年数学二真题 · 第 18 题",
+    "topic": "高等数学 / 一元函数积分 / 含参数变限积分换元与导函数在零点的连续性",
+    "type": "solution",
+    "stem": "已知函数 \\(g(x)\\) 连续，\\(f(x)=\\displaystyle\\int_0^{x^2}g(xt)\\,dt\\)。求 \\(f'(x)\\) 的表达式，并判断 \\(f'(x)\\) 在 \\(x=0\\) 处的连续性。",
+    "answer": "\\(f'(0)=0\\)。当 \\(x\\ne0\\) 时，\\(\\displaystyle f'(x)=-\\frac{1}{x^2}\\int_0^{x^3}g(u)\\,du+3xg(x^3)\\)。\\(f'\\) 在 \\(x=0\\) 处连续。",
+    "explanation": "### 错因\n\n卷面选对了换元 \\(u=xt\\)，上限也正确换成 \\(x^3\\)，但把 \\(dt\\) 写成了 \\(-du/x^2\\)，随后把只在 \\(x\\ne0\\) 时成立的求导式直接用于 \\(x=0\\)。\n\n### 第一步，换元时先说清谁固定\n\n一整次积分里 \\(x\\) 是参数、\\(t\\) 才是积分变量。对 \\(t\\) 取微分，\\(du=x\\,dt\\)，故 \\(dt=du/x\\)。当 \\(x<0\\) 时，新积分从 \\(0\\) 到负数 \\(x^3\\)，方向已经体现在上下限里。\n\\[\nf(x)=\\frac1x\\int_0^{x^3}g(u)\\,du \\qquad (x\\ne0).\n\\]\n乘积求导和变上限积分求导给出\n\\[\nf'(x)=-\\frac1{x^2}\\int_0^{x^3}g(u)\\,du+3xg(x^3).\n\\]\n\n### 第二步，用导数定义算零点\n\n\\(f(0)=\\int_0^0g(0)\\,dt=0\\)。由积分中值定理，\n\\[\n\\frac1{x^2}\\int_0^{x^3}g(u)\\,du=xg(\\xi_x),\n\\qquad \\xi_x\\text{ 介于 }0\\text{ 与 }x^3\\text{ 之间}.\n\\]\n这个等式对负 \\(x\\) 也成立，可先颠倒上下限再取中值。因为 \\(\\xi_x\\to0\\)，\\(g(\\xi_x)\\to g(0)\\)，故\n\\[\nf'(0)=\\lim_{x\\to0}\\frac{f(x)-f(0)}x\n=\\lim_{x\\to0}xg(\\xi_x)=0.\n\\]\n\n### 第三步，单独算导函数的极限\n\n\\[\n\\lim_{x\\to0}f'(x)=\n\\lim_{x\\to0}[-xg(\\xi_x)+3xg(x^3)]=0.\n\\]\n最后比较 \\(\\lim_{x\\to0}f'(x)=f'(0)\\)，才得到连续。**\\(f'(0)\\) 和 \\(\\lim_{x\\to0}f'(x)\\) 各自写、各自算。**",
+    "searchText": "含参数变限积分换元与导函数在零点的连续性"
+  },
+  {
+    "id": "math2-2026-q19-review",
+    "challenge": "standalone",
+    "challengeTopic": "multivariable-extrema-hessian",
+    "year": 2026,
+    "number": "19",
+    "examNumber": "19",
+    "kind": "original",
+    "source": "2026 年数学二真题 · 第 19 题",
+    "topic": "高等数学 / 多元函数微分 / 偏导数、驻点与二阶判别式",
+    "type": "solution",
+    "stem": "求函数 \\(f(x,y)=(2x^2-y^2)e^x\\) 的极值。",
+    "answer": "\\((-2,0)\\) 为极大值点，极大值为 \\(\\boxed{8e^{-2}}\\)。\\((0,0)\\) 处无极值，函数无极小值。",
+    "explanation": "### 错因\n\n卷面在对 \\(y\\) 求偏导时，给 \\(e^x\\) 也写了一个求导项，导致驻点算错。**对 \\(y\\) 求偏导时固定 \\(x\\)，所以 \\(\\partial e^x/\\partial y=0\\)。**\n\n### 第一步，求驻点\n\n\\[\nf_x=(2x^2+4x-y^2)e^x,\\qquad f_y=-2ye^x.\n\\]\n由 \\(e^x>0\\) 和 \\(f_y=0\\) 得 \\(y=0\\)，再由 \\(f_x=0\\) 得 \\(x(x+2)=0\\)。驻点为 \\((0,0)\\)、\\((-2,0)\\)。\n\n### 第二步，使用二阶判别法\n\n\\[\nA=f_{xx}=(2x^2+8x+4-y^2)e^x,\\qquad\nB=f_{xy}=-2ye^x,\\qquad C=f_{yy}=-2e^x.\n\\]\n\n| 驻点 | \\(A\\) | \\(B\\) | \\(C\\) | \\(AC-B^2\\) | 结论 |\n| --- | --- | --- | --- | --- | --- |\n| \\((0,0)\\) | \\(4\\) | \\(0\\) | \\(-2\\) | \\(-8<0\\) | 无极值 |\n| \\((-2,0)\\) | \\(-4e^{-2}\\) | \\(0\\) | \\(-2e^{-2}\\) | \\(8e^{-4}>0\\) | \\(A<0\\)，有极大值 |\n\n最后代回原函数，\\(f(-2,0)=8e^{-2}\\)。可微函数在定义域内部的极值点必须是驻点，两个驻点都已检查，所以无极小值。",
+    "searchText": "偏导数、驻点与二阶判别式"
+  },
+  {
+    "id": "math2-2026-q20-review",
+    "challenge": "standalone",
+    "challengeTopic": "improper-revolution-disk",
+    "year": 2026,
+    "number": "20",
+    "examNumber": "20",
+    "kind": "original",
+    "source": "2026 年数学二真题 · 第 20 题",
+    "topic": "高等数学 / 一元函数积分 / 拐点确定分界，分段圆盘法与反常积分",
+    "type": "solution",
+    "stem": "已知 \\(M(x_0,y_0)\\) 是曲线 \\(y=\\frac1{1+x^2}\\)（\\(x\\ge0\\)）的拐点，\\(O\\) 为坐标原点。记 \\(D\\) 是第一象限中由线段 \\(OM\\)、曲线段及 \\(x\\) 轴正半轴为边界的无界区域，求 \\(D\\) 绕 \\(x\\) 轴旋转所成旋转体的体积。",
+    "answer": "\\(\\boxed{\\frac{\\pi^2}{6}-\\frac{\\sqrt3\\pi}{16}}\\)",
+    "explanation": "### 错因\n\n卷面求对了拐点，列体积时从 \\(0\\) 到 \\(+\\infty\\) 一直用了曲线作半径，漏掉了左侧实际由 **线段 \\(OM\\)** 作上边界的那一段。最后降幂后的原函数也要检查，积分得到的是 \\(\\sin 2t/4\\)。\n\n### 第一步，找出换边界的位置\n\n\\[\ny''=\\frac{6x^2-2}{(1+x^2)^3}.\n\\]\n二阶导数在 \\(a=1/\\sqrt3\\) 两侧变号，故 \\(M=(a,3/4)\\)，线段 \\(OM\\) 的方程为 \\(y=(3\\sqrt3/4)x\\)，其中 \\(0\\le x\\le a\\)。\n\n### 第二步，沿 \\(x\\) 轴从左到右看每个圆盘的半径\n\n在 \\(0\\le x\\le a\\) 时，上边界是 \\(OM\\)；在 \\(a\\le x<+\\infty\\) 时，上边界是曲线。两段下边界均为 \\(y=0\\)。\n\\[\nV=\\pi\\int_0^a\\left(\\frac{3\\sqrt3}{4}x\\right)^2\\,dx+\n\\pi\\int_a^{+\\infty}\\frac{dx}{(1+x^2)^2}.\n\\]\n第一段是 \\(\\pi\\sqrt3/16\\)。第二段令 \\(x=\\tan t\\)，**下限改为 \\(\\arctan a=\\pi/6\\)**。\n\\[\n\\begin{aligned}\n\\pi\\int_{\\pi/6}^{\\pi/2}\\cos^2t\\,dt\n&=\\pi\\left[\\frac t2+\\frac{\\sin 2t}{4}\\right]_{\\pi/6}^{\\pi/2}\\\\\n&=\\frac{\\pi^2}{6}-\\frac{\\pi\\sqrt3}{8}.\n\\end{aligned}\n\\]\n因此两段相加得 \\(\\displaystyle V=\\frac{\\pi^2}{6}-\\frac{\\pi\\sqrt3}{16}\\)。",
+    "searchText": "拐点确定分界，分段圆盘法与反常积分"
+  },
+  {
+    "id": "math2-2026-q21-review",
+    "challenge": "standalone",
+    "challengeTopic": "ode-missing-y-bernoulli",
+    "year": 2026,
+    "number": "21",
+    "examNumber": "21",
+    "kind": "original",
+    "source": "2026 年数学二真题 · 第 21 题",
+    "topic": "高等数学 / 微分方程 / 不显含 y 的二阶方程降阶与初值",
+    "type": "solution",
+    "stem": "求微分方程 \\(x^2y''-2xy'-(y')^2=0\\)（\\(x>2\\)）满足 \\(y(3)=\\tfrac12,\\ y'(3)=-9\\) 的解。",
+    "answer": "\\(\\boxed{y=11-\\frac{x^2}{2}-2x-4\\ln(x-2)}\\quad(x>2)\\)",
+    "explanation": "### 错因\n\n卷面已经正确令 \\(p=y'\\) 降阶。卡在接下来把含 \\(p^2\\) 的式子套进一阶线性方程的通解。观察 \\(p'-2p/x\\) 乘上 \\(1/x^2\\) 后可以凑成商的导数。\n\n### 第一步，降阶后凑一个整体导数\n\n\\[\nx^2p'-2xp=p^2,\\qquad\n\\left(\\frac p{x^2}\\right)'=\\frac{p'}{x^2}-\\frac{2p}{x^3}\n=\\frac{p^2}{x^4}.\n\\]\n令 \\(u=p/x^2\\)，化为 \\(u'=u^2\\)。这就是本题中选 \\(p/x^2\\) 的依据。\n\n### 第二步，先用 \\(y'(3)\\) 定一阶方程的常数\n\n\\(u(3)=-1\\)，可在初值附近除以 \\(u^2\\)。\n\\[\n\\left(-\\frac1u\\right)'=1,\\qquad -\\frac1u=x-2.\n\\]\n由此得到的 \\(u=-1/(x-2)\\) 在整个 \\(x>2\\) 上有定义。零解 \\(u=0\\) 与初值不符。\n\n### 第三步，恢复 \\(y'\\)，积分后再用 \\(y(3)\\)\n\n\\[\ny'=p=x^2u=-\\frac{x^2}{x-2}=-x-2-\\frac4{x-2}.\n\\]\n积分得 \\(y=-x^2/2-2x-4\\ln(x-2)+C\\)。由 \\(y(3)=\\tfrac12\\) 得 \\(C=11\\)。",
+    "searchText": "不显含 y 的二阶方程降阶与初值"
+  },
+  {
+    "id": "math2-2026-q22-review",
+    "challenge": "standalone",
+    "challengeTopic": "matrix-powers-rank-factorization",
+    "year": 2026,
+    "number": "22",
+    "examNumber": "22",
+    "kind": "original",
+    "source": "2026 年数学二真题 · 第 22 题",
+    "topic": "线性代数 / 矩阵 / 按列解矩阵方程，降维计算矩阵高次幂",
+    "type": "solution",
+    "stem": "已知向量组\n\\[\n\\alpha_1=\\begin{pmatrix}1\\\\0\\\\-1\\\\-1\\end{pmatrix},\\quad\n\\alpha_2=\\begin{pmatrix}1\\\\-1\\\\0\\\\-2\\end{pmatrix},\\quad\n\\alpha_3=\\begin{pmatrix}0\\\\-1\\\\1\\\\-1\\end{pmatrix},\\quad\n\\alpha_4=\\begin{pmatrix}0\\\\1\\\\-1\\\\1\\end{pmatrix}.\n\\]\n记 \\(A=(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4)\\)，\\(G=(\\alpha_1,\\alpha_2)\\)。\n\n（Ⅰ）证明 \\(\\alpha_1,\\alpha_2\\) 是该向量组的极大线性无关组。\n\n（Ⅱ）求矩阵 \\(H\\) 使得 \\(A=GH\\)，并求 \\(A^{10}\\)。",
+    "answer": "\\(\\displaystyle H=\\begin{pmatrix}1&0&-1&1\\\\0&1&1&-1\\end{pmatrix},\\quad\nA^{10}=\\begin{pmatrix}1&-8&-9&9\\\\0&-1&-1&1\\\\-1&9&10&-10\\\\-1&7&8&-8\\end{pmatrix}\\)。",
+    "explanation": "### 错因\n\n卷面能看出 \\(\\alpha_1,\\alpha_2\\) 线性无关，但把原向量组的秩写成了 4。已经想到用 \\(A=GH\\) 展开 \\(A^2\\)，卡在读出 \\(H\\) 和处理后续幂次。\n\n### 第一步，证明极大线性无关\n\n若 \\(c_1\\alpha_1+c_2\\alpha_2=0\\)，比较前两行得 \\(c_1+c_2=0\\)、\\(-c_2=0\\)，故二者线性无关。直接核对\n\\[\n\\alpha_3=-\\alpha_1+\\alpha_2,\\qquad\n\\alpha_4=\\alpha_1-\\alpha_2.\n\\]\n其余两个向量均由它们线性表示，所以原向量组的秩是 2。\n\n### 第二步，按列求 \\(H\\)\n\n先写尺寸，\\(A\\) 是 \\(4\\times4\\)，\\(G\\) 是 \\(4\\times2\\)，所以 \\(H\\) 是 \\(2\\times4\\)。第 \\(j\\) 列 \\(h_j\\) 满足 \\(Gh_j=\\alpha_j\\)，就是第 \\(j\\) 个向量相对于 \\(\\alpha_1,\\alpha_2\\) 的系数列。因此\n\\[\nH=\\begin{pmatrix}1&0&-1&1\\\\0&1&1&-1\\end{pmatrix}.\n\\]\n若用消元，把 \\([G\\mid A]\\) 同时行化简。左边化为上方 \\(I_2\\)、下方两行零以后，右边上方两行就是 \\(H\\)。\n\n### 第三步，保留次序，把幂转到 \\(2\\times2\\) 矩阵上\n\n由结合律，\\((GH)^2=G(HG)H\\)，进而 \\(A^{10}=G(HG)^9H\\)。计算得\n\\[\nHG=\\begin{pmatrix}1&-1\\\\0&1\\end{pmatrix}=I_2+N,\\qquad N^2=0.\n\\]\n所以 \\((HG)^9=I_2+9N\\)，于是\n\\[\nA^{10}=G\\begin{pmatrix}1&-9\\\\0&1\\end{pmatrix}H\n=\\begin{pmatrix}1&-8&-9&9\\\\0&-1&-1&1\\\\-1&9&10&-10\\\\-1&7&8&-8\\end{pmatrix}.\n\\]",
+    "searchText": "按列解矩阵方程，降维计算矩阵高次幂"
+  },
+  {
+    "id": "math2-challenge-continuity-difference-quotient-taylor",
+    "challenge": "standalone",
+    "challengeTopic": "continuity-then-difference-quotient",
+    "year": 2026,
+    "number": "1",
+    "kind": "exercise",
+    "source": "连续性与可导性复盘 · 用泰勒展开凑出差商，再证明可导",
+    "topic": "高等数学 / 一元函数微分 / 用泰勒展开凑出差商，再证明可导",
+    "type": "solution",
+    "stem": "设 \\(f(x)\\) 在 \\(0\\) 处连续，且\n\\[\n\\lim_{x\\to0}\\frac{xf(x)-e^{2\\sin x}+1}{\\ln(1+x)+\\ln(1-x)}=-3.\n\\]\n证明 \\(f\\) 在 \\(0\\) 处可导，并求 \\(f'(0)\\)。",
+    "answer": "\\(f(0)=2\\)，\\(f\\) 在 \\(0\\) 处可导，且 \\(f'(0)=5\\)。",
+    "explanation": "### 卡点：怎样从差商极限得到函数值，哪一步证明了可导\n\n直接令分子趋于零只得到 \\(0\\cdot f(0)-1+1=0\\)。要先把已知极限整理到能看见 \\(f(x)-2\\) 的形式。\n\n### 第一步，用泰勒展开凑差商\n\n\\(\\ln(1+x)+\\ln(1-x)=\\ln(1-x^2)\\sim-x^2\\)，而 \\(e^{2\\sin x}=1+2x+2x^2+o(x^2)\\)。已知商与 \\(\\ln(1-x^2)/x^2\\) 的乘积趋于 \\(3\\)，故\n\\[\n\\frac{\\overbrace{xf(x)-e^{2\\sin x}+1}^{\\text{原分子}}}{x^2}\n=\\frac{f(x)-2}{x}-2+o(1)\\longrightarrow 3.\n\\]\n因此 \\(\\lim_{x\\to0}[f(x)-2]/x=5\\)。\n\n### 第二步，乘回 \\(x\\)，再用连续性\n\n\\[\nf(x)-2=x\\cdot\\frac{f(x)-2}{x}\\longrightarrow 0.\n\\]\n所以 \\(\\lim_{x\\to0}f(x)=2\\)。利用题设 \\(f\\) 在 \\(0\\) 处连续，得到 \\(f(0)=2\\)。\n\n### 第三步，写完整导数定义\n\n\\[\n\\lim_{x\\to0}\\frac{f(x)-f(0)}x\n=\\lim_{x\\to0}\\frac{f(x)-2}x=5.\n\\]\n**导数定义里的极限存在且有限，这一行就证明了可导。**",
+    "searchText": "用泰勒展开凑出差商，再证明可导"
+  },
+  {
+    "id": "math2-challenge-continuity-difference-quotient-taylor-variant",
+    "challenge": "standalone",
+    "challengeTopic": "continuity-then-difference-quotient",
+    "year": 2026,
+    "number": "2",
+    "kind": "exercise",
+    "source": "连续性与可导性复盘 · 指数与余弦极限证明可导",
+    "topic": "高等数学 / 一元函数微分 / 指数与余弦极限证明可导",
+    "type": "solution",
+    "stem": "设 \\(f(x)\\) 在 \\(0\\) 处连续，且\n\\[\n\\lim_{x\\to0}\\frac{xf(x)-e^{3x}+1}{1-\\cos x}=4.\n\\]\n证明 \\(f\\) 在 \\(0\\) 处可导，并求 \\(f'(0)\\)。",
+    "answer": "\\(f(0)=3\\)，\\(f\\) 在 \\(0\\) 处可导，且 \\(f'(0)=\\tfrac{13}{2}\\)。",
+    "explanation": "由 \\((1-\\cos x)/x^2\\to 1/2\\)，原分子除以 \\(x^2\\) 的极限为 \\(4\\times 1/2=2\\)。展开 \\(e^{3x}=1+3x+\\tfrac92 x^2+o(x^2)\\)，得到\n\\[\n\\frac{xf(x)-e^{3x}+1}{x^2}=\\frac{f(x)-3}{x}-\\frac92+o(1).\n\\]\n因此 \\([f(x)-3]/x\\to 2+\\tfrac92=\\tfrac{13}2\\)。乘回 \\(x\\) 得 \\(f(x)\\to3\\)，再用连续性得到 \\(f(0)=3\\)。把 \\(3=f(0)\\) 放回差商，有限双侧极限就是导数定义，故 \\(f'(0)=\\tfrac{13}2\\)。",
+    "searchText": "指数与余弦极限证明可导"
+  },
+  {
+    "id": "math2-challenge-continuity-difference-quotient-cosine",
+    "challenge": "standalone",
+    "challengeTopic": "continuity-then-difference-quotient",
+    "year": 2026,
+    "number": "3",
+    "kind": "exercise",
+    "source": "连续性与可导性复盘 · 差商带有余弦项，补成导数定义",
+    "topic": "高等数学 / 一元函数微分 / 差商带有余弦项，补成导数定义",
+    "type": "solution",
+    "stem": "设 \\(f(x)\\) 在 \\(0\\) 处连续，且 \\(\\displaystyle\\lim_{x\\to0}\\frac{f(x)-\\cos x}{x}=3\\)。证明 \\(f\\) 在 \\(0\\) 处可导，并求 \\(f'(0)\\)。",
+    "answer": "\\(f(0)=1\\)，\\(f'(0)=3\\)。",
+    "explanation": "先把差商乘回 \\(x\\)，所以 \\(f(x)-\\cos x=x\\,[f(x)-\\cos x]/x\\to0\\)。由 \\(\\cos x\\to1\\) 及 \\(f\\) 连续，得到 \\(f(0)=1\\)。\n\n然后在差商里加减 \\(\\cos x\\)。\n\\[\n\\frac{f(x)-f(0)}x=\\frac{f(x)-\\cos x}x+\\frac{\\cos x-1}x.\n\\]\n第一项趋于 3，第二项由 \\(\\cos x-1\\sim-x^2/2\\) 知趋于零。导数定义的极限为有限值 3。",
+    "searchText": "差商带有余弦项，补成导数定义"
+  },
+  {
+    "id": "math2-challenge-continuity-endpoints-rolle",
+    "challenge": "standalone",
+    "challengeTopic": "continuous-endpoints-rolle",
+    "year": 2026,
+    "number": "1",
+    "kind": "exercise",
+    "source": "连续性与可导性复盘 · 由两个单侧极限求端点值以使用罗尔定理",
+    "topic": "高等数学 / 一元函数微分 / 由两个单侧极限求端点值以使用罗尔定理",
+    "type": "solution",
+    "stem": "设 \\(f(x)\\) 在 \\([0,1]\\) 上连续，在 \\((0,1)\\) 内可导，且\n\\[\n\\lim_{x\\to0^+}\\frac{f(x)}{x}=2,\\qquad\n\\lim_{x\\to1^-}\\frac{f(x)}{x-1}=3.\n\\]\n证明至少存在一点 \\(\\xi\\in(0,1)\\) 使 \\(f'(\\xi)=0\\)。",
+    "answer": "\\(f(0)=f(1)=0\\)，由罗尔定理得所求结论。",
+    "explanation": "第一笔检查罗尔定理的三条条件：闭区间连续、开区间可导均已知，剩下两端函数值相等。分别乘回 \\(x\\) 和 \\(x-1\\)。\n\\[\n\\lim_{x\\to0^+}f(x)=0\\cdot2=0,\\qquad\n\\lim_{x\\to1^-}f(x)=0\\cdot3=0.\n\\]\n由端点连续性确定 \\(f(0)=f(1)=0\\)。现在罗尔定理三条条件齐全，存在 \\(\\xi\\in(0,1)\\) 使 \\(f'(\\xi)=0\\)。",
+    "searchText": "由两个单侧极限求端点值以使用罗尔定理"
+  },
+  {
+    "id": "math2-challenge-continuity-derivative-limit-mvt",
+    "challenge": "standalone",
+    "challengeTopic": "derivative-limit-mvt",
+    "year": 2026,
+    "number": "1",
+    "kind": "exercise",
+    "source": "连续性与可导性复盘 · 用连续性和导函数极限证明零点可导",
+    "topic": "高等数学 / 一元函数微分 / 用连续性和导函数极限证明零点可导",
+    "type": "solution",
+    "stem": "设 \\(f(x)\\) 在 \\(0\\) 处连续，在 \\(0\\) 的去心邻域内可导，且 \\(\\displaystyle\\lim_{x\\to0}f'(x)=3\\)。证明 \\(f\\) 在 \\(0\\) 处可导，并求 \\(f'(0)\\)。",
+    "answer": "\\(f\\) 在 \\(0\\) 处可导，\\(f'(0)=3\\)。",
+    "explanation": "先写导数定义的差商。对任一充分靠近 \\(0\\) 的 \\(x\\ne0\\)，\\(f\\) 在连接 \\(0,x\\) 的闭区间上连续，开区间内可导。拉格朗日中值定理给出\n\\[\n\\frac{f(x)-f(0)}{x}=f'(\\xi_x),\\qquad 0<|\\xi_x|<|x|.\n\\]\n因此 \\(x\\to0\\) 时 \\(\\xi_x\\to0\\)，由给出的导函数极限，右边趋于 3。于是导数定义里的差商极限存在，且 \\(f'(0)=3\\)。\n\n此处 \\(0\\) 点只需连续，因为它是中值定理区间的端点。用完中值定理后才得到了 \\(f'(0)\\)。",
+    "searchText": "用连续性和导函数极限证明零点可导"
   }
 ]
