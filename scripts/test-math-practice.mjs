@@ -16,7 +16,7 @@ const practiceModuleUrl = moduleUrl('client/src/math/practice.ts')
 const { normalizeProgress, mergeProgress, isPending, isUnattempted, matchesPracticeStatus, hasNote, readPracticeProgress, savePracticeProgress, togglePracticeFavorite, practiceMasteryPatch, clearPracticeMasteryPatch, MISSED_POINT_FAVORITE, MISSED_POINT_MASTERY, PRACTICE_STORAGE_KEY, practiceAutoHideKey, readPracticeAutoHides, savePracticeAutoHides, cleanExpiredRemovals, REMOVED_RETENTION_MS } = await import(practiceModuleUrl)
 const practiceQuestions = ['practice-questions.json', 'll880-questions.json'].flatMap(file => JSON.parse(readFileSync(resolve(root, 'client/src/content', file), 'utf8')))
 const { demoQuestion } = await loadModule('client/src/math/practiceDemo.ts')
-const { createPracticeCatalog, groupMistakesByChapter, groupPracticeChallenges } = await loadModule('client/src/math/practiceCatalog.ts')
+const { createPracticeCatalog, groupChallengeChapters, groupMistakesByChapter, groupPracticeChallenges } = await loadModule('client/src/math/practiceCatalog.ts')
 const { proofWorkbookSections, workbookPaperSections, workbookQuestion } = await loadModule('client/src/math/workbook.ts')
 const { protectMarkdownMath, escapeMathHtml, formatNoteBold, normalizeNoteMath, repairFragmentedMath } = await loadModule('client/src/math/markdownMath.ts')
 const { colorNoteInsertion, formatNoteColor, noteColorAt, noteColorLineBreak, removeEmptyNoteColors } = await loadModule('client/src/math/noteColor.ts', {
@@ -37,7 +37,7 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 586)
+assert.equal(examsCatalog.questions.length, 592)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 20)
 assert.equal(bookCatalog.papers.length, 12)
@@ -69,6 +69,10 @@ assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math2-challenge-double-riemann-sum-upper-index',
   'math2-challenge-indefinite-integral-complete-square-split-numerator',
   'math2-challenge-indefinite-integral-rational-peel-even-powers',
+  'math2-challenge-limit-substitution-cosine',
+  'math2-challenge-limit-substitution-cubic',
+  'math2-challenge-limit-substitution-linear',
+  'math2-challenge-limit-substitution-sine',
   'math2-challenge-multivariable-closed-region-extrema', 'math2-challenge-multivariable-closed-region-extrema-lagrange',
   'math2-challenge-multivariable-closed-region-extrema-triangle',
   'math2-challenge-multivariable-coordinate-change-eliminate-pure-partials',
@@ -83,6 +87,8 @@ assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math2-challenge-radical-infinitesimal-mvt',
   'math2-challenge-reciprocal-substitution-argument-order', 'math2-challenge-substitution-recover-first-partial',
   'math2-challenge-trig-fractional-power-differentiability',
+  'math2-challenge-variable-integral-continuity-fixed-endpoints',
+  'math2-challenge-variable-integral-continuity-moving-endpoint',
   'math2-challenge-vector-block-independence',
   'math2-ll6-2027-set3-q22-original',
   'math3-2003-challenge-composite-sum-second-partials',
@@ -99,7 +105,8 @@ assert.deepEqual(challengeGroups.map(group => [group.id, group.questions.length]
   ['higher-derivatives', 6], ['curvature-circle', 2], ['related-rates', 1],
   ['definite-integral-midpoint-parity', 2], ['definite-integral-domain-and-breakpoints', 1],
   ['plane-area-dx-dy-boundaries', 2], ['indefinite-integral-quadratic-radical', 1],
-  ['indefinite-integral-rational-splitting', 1], ['double-integral-riemann-sum-limits', 3],
+  ['indefinite-integral-rational-splitting', 1], ['variable-limit-integral-derivative-continuity', 6],
+  ['double-integral-riemann-sum-limits', 3],
   ['multivariable-extrema-degenerate', 4], ['multivariable-closed-region-extrema', 3],
   ['multivariable-partials-differentiability', 1], ['multivariable-direct-chain-rule', 1],
   ['multivariable-chain-rule-derivative-conditions', 3], ['multivariable-coordinate-change-partials', 2],
@@ -119,6 +126,16 @@ for (const group of challengeGroups) {
 }
 const areaChallenge = challengeGroups.find(group => group.id === 'plane-area-dx-dy-boundaries')
 assert.match(areaChallenge.guide, /practice-figures\/user-area-dx-dy-comparison\.png/)
+const challengeChapters = groupChallengeChapters(challengeGroups)
+assert.deepEqual(challengeChapters.map(chapter => [chapter.label, chapter.title]), [
+  ['高等数学', '函数、极限与连续'], ['高等数学', '一元函数微分'], ['高等数学', '一元函数积分'],
+  ['高等数学', '多元函数微分'], ['高等数学', '二重积分'],
+  ['线性代数', '向量组'], ['线性代数', '线性方程组'], ['线性代数', '二次型'],
+])
+assert.deepEqual(challengeChapters.flatMap(chapter => chapter.sections.map(section => section.id)).sort(),
+  challengeGroups.map(section => section.id).sort())
+assert.ok(challengeChapters.find(chapter => chapter.title === '一元函数积分').sections
+  .some(section => section.id === 'variable-limit-integral-derivative-continuity' && section.questions.length === 6))
 assert.deepEqual(challengeGroups.find(group => group.id === 'higher-derivatives').questions.map(q => q.id), [
   'math2-challenge-daguanyuan-1591',
   'math2-challenge-daguanyuan-1592',

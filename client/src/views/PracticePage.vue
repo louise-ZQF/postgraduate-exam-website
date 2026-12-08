@@ -13,7 +13,7 @@ import { backupNoteImages, noteBackupLimit, restoreNoteImages } from '@/math/not
 import { workbookPaperSections, workbookQuestion, type WorkbookSection } from '@/math/workbook'
 import { usePracticeAutoHide } from '@/composables/usePracticeAutoHide'
 import { usePracticePosition } from '@/composables/usePracticePosition'
-import { createPracticeCatalog, groupMistakesByChapter, groupPracticeChallenges, paperKey, practicePaperSeries } from '@/math/practiceCatalog'
+import { createPracticeCatalog, groupChallengeChapters, groupMistakesByChapter, groupPracticeChallenges, paperKey, practicePaperSeries } from '@/math/practiceCatalog'
 import ll880Chapters from '@/content/ll880-classification.json'
 import challengeTopics from '@/content/practice-challenge-topics.json'
 import { demoQuestion } from '@/math/practiceDemo'
@@ -181,6 +181,7 @@ const { interaction: trackQuestionInteraction, schedule: scheduleLocationSave, f
 const retainedCount = computed(() => questions.filter(q => !progress.value[q.id]?.deletedAt).length)
 const visibleQuestions = computed(() => questions.filter(q => !progress.value[q.id]?.removed && !progress.value[q.id]?.deletedAt))
 const challengeSections = computed(() => groupPracticeChallenges(visibleQuestions.value.filter(q => q.challenge), challengeTopics))
+const challengeChapters = computed(() => groupChallengeChapters(challengeSections.value))
 const activeChallengeSection = computed(() => {
   if (mode.value !== 'challenge') return undefined
   const linked = linkedQuestion.value
@@ -836,11 +837,16 @@ onBeforeUnmount(() => {
         <PracticeToolbar v-show="isBook || filtersOpen" id="practice-filters" v-model:status="statusFilter" v-model:keyword="keyword" :count="queue.length" :marked="markedInQueue" :hidden="viewingMistakes || goodQuestionView ? 0 : hiddenInScope" :removed="mode === 'removed'" :notes="mode === 'notes'" :mistake-book="viewingMistakes" :good-questions="goodQuestionView" @reveal="showHiddenMastered" />
         <div v-if="queue.length || activeChallengeSection" class="question-list" :class="{ 'challenge-question-list': mode === 'challenge' }">
           <nav v-if="mode === 'challenge'" class="challenge-directory" aria-labelledby="challenge-directory-title">
-            <h2 id="challenge-directory-title">知识点目录</h2>
-            <div class="challenge-directory-links">
-              <a v-for="section in challengeSections" :key="section.id" :href="router.resolve(challengeTopicLocation(section.id)).href" :aria-current="activeChallengeTopic === section.id ? 'location' : undefined" @click="selectChallengeTopic($event, section.id)">
-                <span>{{ section.title }}</span><small>{{ section.questions.length }} 题</small>
-              </a>
+            <h2 id="challenge-directory-title">章节目录</h2>
+            <div class="challenge-directory-chapters">
+              <section v-for="chapter in challengeChapters" :key="chapter.id" class="challenge-directory-chapter" :aria-labelledby="`challenge-directory-${chapter.id}`">
+                <h3 :id="`challenge-directory-${chapter.id}`">{{ chapter.label ? `${chapter.label} · ` : '' }}{{ chapter.title }}</h3>
+                <div class="challenge-directory-links">
+                  <a v-for="section in chapter.sections" :key="section.id" :href="router.resolve(challengeTopicLocation(section.id)).href" :aria-current="activeChallengeTopic === section.id ? 'location' : undefined" @click="selectChallengeTopic($event, section.id)">
+                    <span>{{ section.title }}</span><small>{{ section.questions.length }} 题</small>
+                  </a>
+                </div>
+              </section>
             </div>
           </nav>
           <div v-if="viewingFavorites && !goodQuestionView" class="year-questions review-questions"><PracticeQuestionCard v-for="(question, index) in queue" :key="`${round}-${question.id}`" :question="question" :index="index + 1" :progress="activeProgress[question.id]" :note-drafts="noteDrafts" :breakpoint="breakpointIds.has(question.id)" @toggle-breakpoint="toggleBreakpoint" :auto-hide-pending="Boolean(autoHideDeadlines[question.id])" :storage-failed="storageFailed" :collapse-request="collapseRequest" @collapse-all="collapseAllQuestions" :manageable="!demoMode" @remove="removeQuestion" @restore="restoreQuestion" @note-blur="refreshNotesQueue" @mark="mark" @favorite="changeFavorite" @attempt="recordAttempt" @note="saveNote" @preview="openImage" /></div>

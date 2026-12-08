@@ -37,11 +37,12 @@ export function createPracticeCatalog(source: PracticeQuestion[], collection: Pr
   return { questions, papers, searchText, challenges: questions.filter(q => q.challenge) }
 }
 
-type PracticeChallengeTopic = { id: string; title: string; guide?: string; guideTitle?: string }
+type PracticeChallengeTopic = { id: string; title: string; chapter?: string; guide?: string; guideTitle?: string }
+type PracticeChallengeSection = PracticeChallengeTopic & { questions: PracticeQuestion[] }
 
 export function groupPracticeChallenges(questions: PracticeQuestion[], topics: PracticeChallengeTopic[]) {
-  const groups = new Map(topics.map(topic => [topic.id, { ...topic, questions: [] as PracticeQuestion[] }]))
-  const other = { id: 'other', title: '其他题型', questions: [] as PracticeQuestion[] }
+  const groups = new Map<string, PracticeChallengeSection>(topics.map(topic => [topic.id, { ...topic, questions: [] }]))
+  const other: PracticeChallengeSection = { id: 'other', title: '其他题型', questions: [] }
   for (const question of questions) {
     const group = groups.get(question.challengeTopic ?? '') ?? other
     group.questions.push(question)
@@ -77,6 +78,22 @@ const examChaptersByTopic = new Map(examChapters.flatMap(([label, title, ...alia
   const chapter = { id: `exam-${order + 1}`, title, label, order }
   return [title, ...aliases].map(alias => [alias, chapter] as const)
 }))
+
+export function groupChallengeChapters(sections: readonly PracticeChallengeSection[]) {
+  const groups = new Map<string, Chapter & { sections: PracticeChallengeSection[] }>()
+  const other = { id: 'other', title: '其他专题', label: '', order: examChapters.length }
+  for (const section of sections) {
+    const chapter = examChaptersByTopic.get(section.chapter ?? '') ?? other
+    let group = groups.get(chapter.id)
+    if (!group) {
+      group = { ...chapter, sections: [] }
+      groups.set(chapter.id, group)
+    }
+    group.sections.push(section)
+  }
+  return [...groups.values()].sort((a, b) => a.order - b.order)
+}
+
 function examMistakeChapter(question: PracticeQuestion): Chapter {
   const [head, label] = question.topic.split(/\s+\/\s+/).map(part => part.trim())
   const hasSubject = head === '高等数学' || head === '线性代数'
