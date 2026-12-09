@@ -39,10 +39,16 @@ const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
 assert.equal(examsCatalog.questions.length, 606)
 assert.equal(bookCatalog.questions.length, 929)
-assert.equal(examsCatalog.papers.length, 20)
+assert.equal(examsCatalog.papers.length, 21)
 assert.equal(bookCatalog.papers.length, 12)
 assert.equal(new Set([...examsCatalog.questions, ...bookCatalog.questions].map(q => q.id)).size, practiceQuestions.length)
-assert.equal(examsCatalog.papers.reduce((sum, paper) => sum + paper.questions.length, 0), 530)
+assert.equal(examsCatalog.papers.reduce((sum, paper) => sum + paper.questions.length, 0), 539)
+const review2026 = examsCatalog.papers.find(paper => paper.id === '2026')
+assert.equal(review2026.series, 'real', '2026 年错题应归入真题目录')
+assert.equal(review2026.title, '2026 年数学二 · 错题')
+assert.deepEqual(review2026.questions.map(q => Number(q.examNumber)), [3, 7, 13, 17, 18, 19, 20, 21, 22])
+assert.ok(review2026.questions.every(q => q.kind === 'original' && examsCatalog.challenges.includes(q)),
+  '真题和难点攻克共用同一题和进度')
 assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math1-1996-challenge-piecewise-inverse', 'math1-2017-challenge-derivative-parity',
   'math1-2020-q2-derivative-definition', 'math1-2022-q21-quadratic-form',
