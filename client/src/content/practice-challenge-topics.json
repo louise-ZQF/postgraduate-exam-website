@@ -241,5 +241,12 @@
     "title": "由函数差构造双变限积分求定积分",
     "guideTitle": "看到两个函数值相减，就把它们的自变量写成上下限",
     "guide": "当题目给出 \\(f(g(x))-f(h(x))\\)，又要求某个定积分时，先找已知积分和所求积分是否能由同一组上下限表示。若 \\(f\\) 连续，且 \\(g,h\\) 可导，令\n\\[\nF(x)=\\int_{h(x)}^{g(x)}f(t)\\,dt,\\qquad\nF'(x)=f(g(x))g'(x)-f(h(x))h'(x).\n\\]\n当 \\(g'(x)=h'(x)\\) 时，就能提出公共因子，把题设给的函数差直接代入。下限求导项前有减号，上下限各自的导数都要写。\n\n**顺序**　构造变限积分 → 求导 → 积分 → 用已知积分确定常数 → 代入对应的参数求值。"
+  },
+  {
+    "id": "double-integral-jacobian-change-of-variables",
+    "chapter": "二重积分",
+    "title": "二重积分换元 · 雅可比行列式",
+    "guideTitle": "先看偏导方向，再决定是否取倒数",
+    "guide": "雅可比行列式用来换算二重积分的面积微元，就像一元积分换元时要换算 \\(dx\\)。二重积分要换的是 \\(dx\\,dy\\)。\n\n### 一、完整公式\n\n若在所用区域上换元可逆、正反变换均连续可微，且令\n\\[\nu=u(x,y),\\qquad v=v(x,y),\\qquad\nJ=\\frac{\\partial(u,v)}{\\partial(x,y)}\n=\\begin{vmatrix}\n\\dfrac{\\partial u}{\\partial x}&\\dfrac{\\partial u}{\\partial y}\\\\[8pt]\n\\dfrac{\\partial v}{\\partial x}&\\dfrac{\\partial v}{\\partial y}\n\\end{vmatrix}\\ne0,\n\\]\n则\n\\[\n\\boxed{dx\\,dy=\\frac1{|J|}\\,du\\,dv}.\n\\]\n\n这里算的是**新变量对旧变量**的偏导，所以先取绝对值，再取倒数。这一因子最后要用 \\(u,v\\) 表示。若已反解出 \\(x=x(u,v),\\,y=y(u,v)\\)，直接算**旧变量对新变量**的雅可比行列式，面积因子就是 \\(\\left|\\dfrac{\\partial(x,y)}{\\partial(u,v)}\\right|\\)。"
   }
 ]

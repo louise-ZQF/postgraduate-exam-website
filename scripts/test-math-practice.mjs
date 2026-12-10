@@ -37,7 +37,7 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 606)
+assert.equal(examsCatalog.questions.length, 607)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 21)
 assert.equal(bookCatalog.papers.length, 12)
@@ -85,6 +85,7 @@ assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math2-challenge-definite-integral-midpoint-parity-quintic',
   'math2-challenge-derivative-definition-criteria',
   'math2-challenge-diagonal-congruence-permutation',
+  'math2-challenge-double-integral-jacobian-linear-rectangle',
   'math2-challenge-double-riemann-sum-lower-index',
   'math2-challenge-double-riemann-sum-rectangle',
   'math2-challenge-double-riemann-sum-upper-index',
@@ -136,7 +137,7 @@ assert.deepEqual(challengeGroups.map(group => [group.id, group.questions.length]
   ['implicit-partial-combination', 1], ['double-integral-polar-symmetry', 1], ['multivariable-extrema-hessian', 1],
   ['improper-revolution-disk', 1], ['ode-missing-y-bernoulli', 1], ['matrix-powers-rank-factorization', 1],
   ['continuity-then-difference-quotient', 3], ['continuous-endpoints-rolle', 1], ['derivative-limit-mvt', 1],
-  ['definite-integral-construct-moving-bounds', 2],
+  ['definite-integral-construct-moving-bounds', 2], ['double-integral-jacobian-change-of-variables', 1],
 ])
 const movingBounds = challengeGroups.find(group => group.id === 'definite-integral-construct-moving-bounds')
 const paper2023 = examsCatalog.papers.find(paper => paper.id === '2023')

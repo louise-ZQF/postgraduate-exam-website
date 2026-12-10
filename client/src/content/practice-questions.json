@@ -13843,5 +13843,20 @@
     "answer": "\\(f\\) 在 \\(0\\) 处可导，\\(f'(0)=3\\)。",
     "explanation": "先写导数定义的差商。对任一充分靠近 \\(0\\) 的 \\(x\\ne0\\)，\\(f\\) 在连接 \\(0,x\\) 的闭区间上连续，开区间内可导。拉格朗日中值定理给出\n\\[\n\\frac{f(x)-f(0)}{x}=f'(\\xi_x),\\qquad 0<|\\xi_x|<|x|.\n\\]\n因此 \\(x\\to0\\) 时 \\(\\xi_x\\to0\\)，由给出的导函数极限，右边趋于 3。于是导数定义里的差商极限存在，且 \\(f'(0)=3\\)。\n\n此处 \\(0\\) 点只需连续，因为它是中值定理区间的端点。用完中值定理后才得到了 \\(f'(0)\\)。",
     "searchText": "用连续性和导函数极限证明零点可导"
+  },
+  {
+    "id": "math2-challenge-double-integral-jacobian-linear-rectangle",
+    "challenge": "standalone",
+    "challengeTopic": "double-integral-jacobian-change-of-variables",
+    "year": 2026,
+    "number": "1",
+    "kind": "exercise",
+    "source": "二重积分换元例题 · 斜矩形化为标准矩形",
+    "topic": "高等数学 / 二重积分 / 极坐标、一般换元与雅可比行列式",
+    "type": "solution",
+    "stem": "计算二重积分\n\\[\nI=\\iint_D(x+y)^2\\,dx\\,dy,\n\\qquad\nD=\\{(x,y)\\mid 0\\le x+y\\le2,\\ 0\\le x-y\\le1\\}.\n\\]",
+    "answer": "\\(\\boxed{I=\\dfrac43}\\)。",
+    "explanation": "### 二、例题演示\n\n**第一步，确定换元方式。** 积分区域的边界由 \\(x+y\\) 和 \\(x-y\\) 给出，被积函数里也有 \\(x+y\\)，故令\n\\[\nu=x+y,\\qquad v=x-y.\n\\]\n\n**第二步，更换积分区域。** 在 \\(xy\\) 平面上，原区域是倾斜矩形，换到 \\(uv\\) 平面后是标准矩形\n\\[\nD'=\\{(u,v)\\mid 0\\le u\\le2,\\ 0\\le v\\le1\\}.\n\\]\n\n**第三步，更换被积函数。**\n\\[\n(x+y)^2=u^2.\n\\]\n\n**第四步，计算雅可比行列式，更换面积微元。** 先写出四个偏导数。\n\\[\n\\begin{aligned}\nu_x=1,\\qquad &u_y=1,\\\\\nv_x=1,\\qquad &v_y=-1.\n\\end{aligned}\n\\]\n代入行列式，\n\\[\nJ=\\frac{\\partial(u,v)}{\\partial(x,y)}\n=\\begin{vmatrix}1&1\\\\1&-1\\end{vmatrix}=-2.\n\\]\n先取绝对值，再取倒数，得到\n\\[\n\\boxed{dx\\,dy=\\frac12\\,du\\,dv}.\n\\]\n\n**第五步，代入计算。**\n\\[\n\\begin{aligned}\nI&=\\iint_D(x+y)^2\\,dx\\,dy\\\\\n&=\\frac12\\iint_{D'}u^2\\,du\\,dv\\\\\n&=\\frac12\\int_0^2u^2\\,du\\int_0^1dv\\\\\n&=\\frac12\\left[\\frac{u^3}3\\right]_0^2\\\\\n&=\\boxed{\\frac43}.\n\\end{aligned}\n\\]\n\n### 三、考试时记住三换\n\n| 换元内容 | 本题结果 |\n| --- | --- |\n| 换积分区域 | \\(0\\le u\\le2,\\ 0\\le v\\le1\\) |\n| 换被积函数 | \\((x+y)^2=u^2\\) |\n| 换面积微元 | \\(dx\\,dy=\\dfrac12\\,du\\,dv\\) |",
+    "searchText": "雅可比变换 雅可比行列式 二重积分换元 线性换元 新变量对旧变量 旧变量对新变量 面积微元 绝对值 倒数 三换"
   }
 ]
