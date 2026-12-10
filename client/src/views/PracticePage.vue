@@ -180,12 +180,12 @@ const { interaction: trackQuestionInteraction, schedule: scheduleLocationSave, f
 })
 const retainedCount = computed(() => questions.filter(q => !progress.value[q.id]?.deletedAt).length)
 const visibleQuestions = computed(() => questions.filter(q => !progress.value[q.id]?.removed && !progress.value[q.id]?.deletedAt))
-const challengeSections = computed(() => groupPracticeChallenges(visibleQuestions.value.filter(q => q.challenge), challengeTopics))
+const challengeSections = computed(() => groupPracticeChallenges(catalog.challenges.filter(q => !progress.value[q.id]?.removed && !progress.value[q.id]?.deletedAt), challengeTopics))
 const challengeChapters = computed(() => groupChallengeChapters(challengeSections.value))
 const activeChallengeSection = computed(() => {
   if (mode.value !== 'challenge') return undefined
   const linked = linkedQuestion.value
-  return (linked?.challenge ? challengeSections.value.find(section => section.questions.includes(linked)) : undefined)
+  return (linked ? challengeSections.value.find(section => section.questions.includes(linked)) : undefined)
     ?? challengeSections.value.find(section => section.id === route.query.topic)
     ?? challengeSections.value[0]
 })

@@ -34,7 +34,7 @@ export function createPracticeCatalog(source: PracticeQuestion[], collection: Pr
   })).sort((a, b) => b.year - a.year
     || practicePaperSeries.findIndex(series => series.id === a.series) - practicePaperSeries.findIndex(series => series.id === b.series)
     || a.id.localeCompare(b.id, 'en', { numeric: true }))
-  return { questions, papers, searchText, challenges: questions.filter(q => q.challenge) }
+  return { questions, papers, searchText, challenges: questions.filter(q => q.challenge || q.challengeTopic) }
 }
 
 type PracticeChallengeTopic = { id: string; title: string; chapter?: string; guide?: string; guideTitle?: string }

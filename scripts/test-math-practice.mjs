@@ -57,6 +57,7 @@ assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math2-2010-challenge-beijing-absolute-value-product', 'math2-2010-challenge-log-higher-derivative',
   'math2-2015-challenge-exponential-product', 'math2-2015-challenge-log-taylor-coefficient',
   'math2-2018-q2-original', 'math2-2018-q20-original', 'math2-2019-q22-original',
+  'math2-2023-q15-ex1', 'math2-2023-q15-original',
   'math2-2024-q11-original', 'math2-2024-q16-exercise1', 'math2-2024-q16-original', 'math2-2024-q20-original', 'math2-2025-q16-exercise11',
   'math2-2025-q7-weak10',
   'math2-2026-challenge-partials-660-q242', 'math2-2026-challenge-product-differentiability',
@@ -135,7 +136,13 @@ assert.deepEqual(challengeGroups.map(group => [group.id, group.questions.length]
   ['implicit-partial-combination', 1], ['double-integral-polar-symmetry', 1], ['multivariable-extrema-hessian', 1],
   ['improper-revolution-disk', 1], ['ode-missing-y-bernoulli', 1], ['matrix-powers-rank-factorization', 1],
   ['continuity-then-difference-quotient', 3], ['continuous-endpoints-rolle', 1], ['derivative-limit-mvt', 1],
+  ['definite-integral-construct-moving-bounds', 2],
 ])
+const movingBounds = challengeGroups.find(group => group.id === 'definite-integral-construct-moving-bounds')
+const paper2023 = examsCatalog.papers.find(paper => paper.id === '2023')
+assert.deepEqual(movingBounds.questions.map(q => q.id), ['math2-2023-q15-original', 'math2-2023-q15-ex1'])
+assert.ok(movingBounds.questions.every(q => paper2023.questions.includes(q) && !q.challenge),
+  '原题和配套练习保留年份、收藏行为及题目进度')
 for (const group of challengeGroups) {
   for (const [, src] of (group.guide ?? '').matchAll(/\]\((practice-figures\/[^)]+)\)/g)) {
     assert.ok(existsSync(resolve(root, 'client/public', src)), group.id + ' 缺少原图 ' + src)
@@ -170,7 +177,7 @@ assert.deepEqual(challengeGroups.find(group => group.id === 'higher-derivatives'
 ])
 const paperQuestionIds = new Set(examsCatalog.papers.flatMap(paper => paper.questions.map(q => q.id)))
 for (const q of examsCatalog.challenges) {
-  assert.equal(paperQuestionIds.has(q.id), q.challenge === 'paper')
+  assert.equal(paperQuestionIds.has(q.id), q.challenge !== 'standalone')
   for (const picture of q.explanationImages ?? []) {
     assert.ok(existsSync(resolve(root, 'client/public', picture.src)), `${q.id} 缺少解析图：${picture.src}`)
   }
