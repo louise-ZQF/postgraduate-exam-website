@@ -37,7 +37,7 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 608)
+assert.equal(examsCatalog.questions.length, 610)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 21)
 assert.equal(bookCatalog.papers.length, 12)
@@ -112,6 +112,8 @@ assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math2-challenge-trig-fractional-power-differentiability',
   'math2-challenge-variable-integral-continuity-fixed-endpoints',
   'math2-challenge-variable-integral-continuity-moving-endpoint',
+  'math2-challenge-variable-integral-parameter-area',
+  'math2-challenge-variable-integral-parameter-partials',
   'math2-challenge-vector-block-independence',
   'math2-ll6-2027-set3-q22-original',
   'math3-2003-challenge-composite-sum-second-partials',
@@ -139,7 +141,7 @@ assert.deepEqual(challengeGroups.map(group => [group.id, group.questions.length]
   ['improper-revolution-disk', 1], ['ode-missing-y-bernoulli', 1], ['matrix-powers-rank-factorization', 1],
   ['continuity-then-difference-quotient', 3], ['continuous-endpoints-rolle', 1], ['derivative-limit-mvt', 1],
   ['definite-integral-construct-moving-bounds', 2], ['double-integral-jacobian-change-of-variables', 1],
-  ['quadratic-form-rayleigh-extrema', 1],
+  ['quadratic-form-rayleigh-extrema', 1], ['variable-integral-parameter-derivatives', 2],
 ])
 const movingBounds = challengeGroups.find(group => group.id === 'definite-integral-construct-moving-bounds')
 const paper2023 = examsCatalog.papers.find(paper => paper.id === '2023')

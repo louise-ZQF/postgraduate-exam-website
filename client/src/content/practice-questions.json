@@ -13873,5 +13873,35 @@
     "answer": "（Ⅰ）可取\n\\[\nQ=\\begin{pmatrix}\n\\frac1{\\sqrt2}&\\frac1{\\sqrt2}&0\\\\\n0&0&1\\\\\n-\\frac1{\\sqrt2}&\\frac1{\\sqrt2}&0\n\\end{pmatrix},\n\\qquad f(x)=2y_1^2+4y_2^2+4y_3^2 .\n\\]\n（Ⅱ）最小值为 \\(2\\)。当且仅当 \\(x\\) 是 \\((1,0,-1)^T\\) 的非零倍数时取到。",
     "explanation": "### 第一问的结果\n\n实对称矩阵 \\(A=\\begin{pmatrix}3&0&1\\\\0&4&0\\\\1&0&3\\end{pmatrix}\\) 的特征值按 \\(2,4,4\\) 排列。用答案中的 \\(Q\\)，有 \\(Q^TAQ=\\operatorname{diag}(2,4,4)\\)。第二问直接使用这个标准形。\n\n### 第二问：证明下界，再证明能够取到等号\n\n**先把分子、分母用同一组变量表示。** 因为 \\(x=Qy\\)，且 \\(Q\\) 是正交矩阵，\n\\[\nx^Tx=y^TQ^TQy=y^Ty=y_1^2+y_2^2+y_3^2.\n\\]\n第一问已经得到 \\(f(x)=2y_1^2+4y_2^2+4y_3^2\\)。由 \\(x\\ne0\\) 可知 \\(y\\ne0\\)，所以分母为正。把分子的平方项系数都用最小系数 \\(2\\) 放缩，\n\\[\n\\begin{aligned}\n\\frac{f(x)}{x^Tx}\n&=\\frac{2y_1^2+4y_2^2+4y_3^2}{y_1^2+y_2^2+y_3^2}\\\\\n&\\ge\\frac{2y_1^2+2y_2^2+2y_3^2}{y_1^2+y_2^2+y_3^2}\\\\\n&=2.\n\\end{aligned}\n\\]\n\n**再给一个能取到等号的非零向量。** 上面的放缩在 \\(y_2=y_3=0\\) 时取等。取 \\(y=(1,0,0)^T\\)，则 \\(x=Qy=\\tfrac1{\\sqrt2}(1,0,-1)^T\\ne0\\)，商恰好为 \\(2\\)。因此\n\\[\n\\boxed{\\min_{x\\ne0}\\frac{f(x)}{x^Tx}=2}.\n\\]\n\n写证明时，**先证所有非零向量都满足下界，再写具体哪个非零向量能取到下界**。",
     "searchText": "2022 数学二 第22题 二次型极值 瑞利商 实对称矩阵 正交变换 标准形 下界 等号成立 最小特征值 最大特征值"
+  },
+  {
+    "id": "math2-challenge-variable-integral-parameter-area",
+    "challenge": "standalone",
+    "challengeTopic": "variable-integral-parameter-derivatives",
+    "year": 2026,
+    "number": "1",
+    "kind": "exercise",
+    "source": "相关变化率例题 · 面积关于动点横坐标求导",
+    "topic": "高等数学 / 一元函数积分 / 含参数的变限积分求导",
+    "type": "solution",
+    "stem": "设 \\(a>0\\)，\n\\[\nS(a)=\\int_0^a\\left(\\frac49\\textcolor{red}{a}x-\\frac{x}{\\textcolor{red}{a}}+1-\\frac49x^2\\right)\\,dx.\n\\]\n求 \\(S'(a)\\)，并说明能否直接只对积分上下限求导。",
+    "answer": "\\(\\displaystyle S'(a)=\\frac12+\\frac29a^2\\)。",
+    "explanation": "对 \\(a\\) 求导时，\\(x\\) 是积分变量。被积函数里的 \\(\\frac49 ax\\) 和 \\(-x/a\\) 都要考虑。\n\n把被积函数记为 \\(G(a,x)\\)。上限处 \\(G(a,a)=0\\)，下限 \\(0\\) 固定，所以两个端点项都为零。真正留下的是\n\\[\nS'(a)=\\int_0^a\\frac{\\partial G}{\\partial a}(a,x)\\,dx\n=\\int_0^a\\left(\\frac49+\\frac1{a^2}\\right)x\\,dx\n=\\frac29a^2+\\frac12.\n\\]\n也可以先算出 \\(S(a)=\\frac a2+\\frac{2}{27}a^3\\)，再求导。若只算上限项，这道题会误得 \\(0\\)。",
+    "searchText": "变限积分 莱布尼茨公式 含参积分 偏导 上下限 被积函数 求导变量"
+  },
+  {
+    "id": "math2-challenge-variable-integral-parameter-partials",
+    "challenge": "standalone",
+    "challengeTopic": "variable-integral-parameter-derivatives",
+    "year": 2026,
+    "number": "2",
+    "kind": "exercise",
+    "source": "同一个积分分别对 x 和 y 求偏导",
+    "topic": "高等数学 / 一元函数积分 / 含参数的变限积分求导",
+    "type": "solution",
+    "stem": "设\n\\[\nf(x,y)=\\int_0^{xy}e^{\\textcolor{red}{x}t^2}\\,dt.\n\\]\n分别求 \\(f_x(x,y)\\) 和 \\(f_y(x,y)\\)，指出哪一个可以直接用普通变限积分求导公式。",
+    "answer": "\\(\\displaystyle f_x=y e^{x^3y^2}+\\int_0^{xy}t^2 e^{xt^2}\\,dt,\\qquad f_y=x e^{x^3y^2}\\)。",
+    "explanation": "**对 \\(x\\) 求偏导，固定 \\(y\\)。** \\(x\\) 同时在上限和被积函数里，所以要保留两项。上限 \\(xy\\) 对 \\(x\\) 的偏导是 \\(y\\)，被积函数对 \\(x\\) 的偏导是 \\(t^2e^{xt^2}\\)。\n\\[\nf_x=y e^{x(xy)^2}+\\int_0^{xy}t^2e^{xt^2}\\,dt.\n\\]\n\n**对 \\(y\\) 求偏导，固定 \\(x\\)。** 被积函数 \\(e^{xt^2}\\) 不含 \\(y\\)，可以直接用普通公式。\n\\[\nf_y=e^{x(xy)^2}\\frac{\\partial(xy)}{\\partial y}\n=x e^{x^3y^2}.\n\\]\n同一道题能不能只算上限项，要看这一问是对 \\(x\\) 求导还是对 \\(y\\) 求导。",
+    "searchText": "变限积分 莱布尼茨公式 含参积分 偏导 上下限 被积函数 求导变量"
   }
 ]
