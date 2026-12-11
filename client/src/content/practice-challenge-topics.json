@@ -259,7 +259,7 @@
   {
     "id": "variable-integral-parameter-derivatives",
     "chapter": "一元函数积分",
-    "title": "含参数的变限积分求导 · 检查被积函数",
+    "title": "什么时候不能变限积分求导？",
     "guideTitle": "先看被积函数里有没有正在求导的变量",
     "guide": "**要直接用普通变限积分求导公式，只算上下限项，被积函数里就不能含有正在求导的变量。** 上下限可以含有这个变量。\n\n先认出积分变量，再圈出要对谁求导。若被积函数也含这个求导变量，可以先把积分算出来、提出与积分变量无关的因子，或在相应偏导连续时使用完整公式\n\\[\n\\frac{d}{ds}\\int_{a(s)}^{b(s)}G(s,t)\\,dt\n=G(s,b(s))b'(s)-G(s,a(s))a'(s)\n+\\int_{a(s)}^{b(s)}\\frac{\\partial G}{\\partial s}(s,t)\\,dt.\n\\]\n最后一项表示**被积函数本身随参数变化**。求偏导时，其他外部变量固定。\n\n| 积分形式 | 求导变量 | 能否直接只算上下限项 |\n| --- | --- | --- |\n| \\(\\displaystyle\\int_0^x t^2\\,dt\\) | \\(x\\) | 可以 |\n| \\(\\displaystyle\\int_x^{x^2}e^t\\,dt\\) | \\(x\\) | 可以 |\n| \\(\\displaystyle\\int_t^{2t}xe^{-2x}\\,dx\\) | \\(t\\) | 可以，\\(x\\) 是积分变量 |\n| \\(\\displaystyle\\int_0^x xt^2\\,dt\\) | \\(x\\) | 不能，\\(x\\) 也在被积函数里 |\n| \\(\\displaystyle\\int_0^x\\sin(x+t)\\,dt\\) | \\(x\\) | 不能，\\(x\\) 也在被积函数里 |\n| \\(\\displaystyle\\int_0^t e^{xt}\\,dx\\) | \\(t\\) | 不能，\\(t\\) 也在被积函数里 |"
   }
