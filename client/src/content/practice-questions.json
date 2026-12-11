@@ -13858,5 +13858,20 @@
     "answer": "\\(\\boxed{I=\\dfrac43}\\)。",
     "explanation": "### 二、例题演示\n\n**第一步，确定换元方式。** 积分区域的边界由 \\(x+y\\) 和 \\(x-y\\) 给出，被积函数里也有 \\(x+y\\)，故令\n\\[\nu=x+y,\\qquad v=x-y.\n\\]\n\n**第二步，更换积分区域。** 在 \\(xy\\) 平面上，原区域是倾斜矩形，换到 \\(uv\\) 平面后是标准矩形\n\\[\nD'=\\{(u,v)\\mid 0\\le u\\le2,\\ 0\\le v\\le1\\}.\n\\]\n\n**第三步，更换被积函数。**\n\\[\n(x+y)^2=u^2.\n\\]\n\n**第四步，计算雅可比行列式，更换面积微元。** 先写出四个偏导数。\n\\[\n\\begin{aligned}\nu_x=1,\\qquad &u_y=1,\\\\\nv_x=1,\\qquad &v_y=-1.\n\\end{aligned}\n\\]\n代入行列式，\n\\[\nJ=\\frac{\\partial(u,v)}{\\partial(x,y)}\n=\\begin{vmatrix}1&1\\\\1&-1\\end{vmatrix}=-2.\n\\]\n先取绝对值，再取倒数，得到\n\\[\n\\boxed{dx\\,dy=\\frac12\\,du\\,dv}.\n\\]\n\n**第五步，代入计算。**\n\\[\n\\begin{aligned}\nI&=\\iint_D(x+y)^2\\,dx\\,dy\\\\\n&=\\frac12\\iint_{D'}u^2\\,du\\,dv\\\\\n&=\\frac12\\int_0^2u^2\\,du\\int_0^1dv\\\\\n&=\\frac12\\left[\\frac{u^3}3\\right]_0^2\\\\\n&=\\boxed{\\frac43}.\n\\end{aligned}\n\\]\n\n### 三、考试时记住三换\n\n| 换元内容 | 本题结果 |\n| --- | --- |\n| 换积分区域 | \\(0\\le u\\le2,\\ 0\\le v\\le1\\) |\n| 换被积函数 | \\((x+y)^2=u^2\\) |\n| 换面积微元 | \\(dx\\,dy=\\dfrac12\\,du\\,dv\\) |",
     "searchText": "雅可比变换 雅可比行列式 二重积分换元 线性换元 新变量对旧变量 旧变量对新变量 面积微元 绝对值 倒数 三换"
+  },
+  {
+    "id": "math2-2022-q22-original",
+    "challengeTopic": "quadratic-form-rayleigh-extrema",
+    "year": 2022,
+    "number": "22",
+    "examNumber": "22",
+    "kind": "original",
+    "source": "2022 年数学二真题 · 第 22 题",
+    "topic": "线性代数 / 二次型 / 二次型极值：正交变换、放缩与等号条件",
+    "type": "solution",
+    "stem": "已知二次型\n\\[\nf(x_1,x_2,x_3)=3x_1^2+4x_2^2+3x_3^2+2x_1x_3.\n\\]\n\n（Ⅰ）求正交矩阵 \\(Q\\)，使正交变换 \\(x=Qy\\) 将二次型 \\(f(x_1,x_2,x_3)\\) 化为标准形。\n\n（Ⅱ）证明 \\(\\displaystyle\\min_{x\\ne0}\\frac{f(x)}{x^Tx}=2\\)。",
+    "answer": "（Ⅰ）可取\n\\[\nQ=\\begin{pmatrix}\n\\frac1{\\sqrt2}&\\frac1{\\sqrt2}&0\\\\\n0&0&1\\\\\n-\\frac1{\\sqrt2}&\\frac1{\\sqrt2}&0\n\\end{pmatrix},\n\\qquad f(x)=2y_1^2+4y_2^2+4y_3^2 .\n\\]\n（Ⅱ）最小值为 \\(2\\)。当且仅当 \\(x\\) 是 \\((1,0,-1)^T\\) 的非零倍数时取到。",
+    "explanation": "### 第一问的结果\n\n实对称矩阵 \\(A=\\begin{pmatrix}3&0&1\\\\0&4&0\\\\1&0&3\\end{pmatrix}\\) 的特征值按 \\(2,4,4\\) 排列。用答案中的 \\(Q\\)，有 \\(Q^TAQ=\\operatorname{diag}(2,4,4)\\)。第二问直接使用这个标准形。\n\n### 第二问：证明下界，再证明能够取到等号\n\n**先把分子、分母用同一组变量表示。** 因为 \\(x=Qy\\)，且 \\(Q\\) 是正交矩阵，\n\\[\nx^Tx=y^TQ^TQy=y^Ty=y_1^2+y_2^2+y_3^2.\n\\]\n第一问已经得到 \\(f(x)=2y_1^2+4y_2^2+4y_3^2\\)。由 \\(x\\ne0\\) 可知 \\(y\\ne0\\)，所以分母为正。把分子的平方项系数都用最小系数 \\(2\\) 放缩，\n\\[\n\\begin{aligned}\n\\frac{f(x)}{x^Tx}\n&=\\frac{2y_1^2+4y_2^2+4y_3^2}{y_1^2+y_2^2+y_3^2}\\\\\n&\\ge\\frac{2y_1^2+2y_2^2+2y_3^2}{y_1^2+y_2^2+y_3^2}\\\\\n&=2.\n\\end{aligned}\n\\]\n\n**再给一个能取到等号的非零向量。** 上面的放缩在 \\(y_2=y_3=0\\) 时取等。取 \\(y=(1,0,0)^T\\)，则 \\(x=Qy=\\tfrac1{\\sqrt2}(1,0,-1)^T\\ne0\\)，商恰好为 \\(2\\)。因此\n\\[\n\\boxed{\\min_{x\\ne0}\\frac{f(x)}{x^Tx}=2}.\n\\]\n\n写证明时，**先证所有非零向量都满足下界，再写具体哪个非零向量能取到下界**。",
+    "searchText": "2022 数学二 第22题 二次型极值 瑞利商 实对称矩阵 正交变换 标准形 下界 等号成立 最小特征值 最大特征值"
   }
 ]

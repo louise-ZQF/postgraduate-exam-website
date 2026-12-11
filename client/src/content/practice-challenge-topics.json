@@ -248,5 +248,12 @@
     "title": "二重积分换元 · 雅可比行列式",
     "guideTitle": "先看偏导方向，再决定是否取倒数",
     "guide": "雅可比行列式用来换算二重积分的面积微元，就像一元积分换元时要换算 \\(dx\\)。二重积分要换的是 \\(dx\\,dy\\)。\n\n### 一、完整公式\n\n若在所用区域上换元可逆、正反变换均连续可微，且令\n\\[\nu=u(x,y),\\qquad v=v(x,y),\\qquad\nJ=\\frac{\\partial(u,v)}{\\partial(x,y)}\n=\\begin{vmatrix}\n\\dfrac{\\partial u}{\\partial x}&\\dfrac{\\partial u}{\\partial y}\\\\[8pt]\n\\dfrac{\\partial v}{\\partial x}&\\dfrac{\\partial v}{\\partial y}\n\\end{vmatrix}\\ne0,\n\\]\n则\n\\[\n\\boxed{dx\\,dy=\\frac1{|J|}\\,du\\,dv}.\n\\]\n\n这里算的是**新变量对旧变量**的偏导，所以先取绝对值，再取倒数。这一因子最后要用 \\(u,v\\) 表示。若已反解出 \\(x=x(u,v),\\,y=y(u,v)\\)，直接算**旧变量对新变量**的雅可比行列式，面积因子就是 \\(\\left|\\dfrac{\\partial(x,y)}{\\partial(u,v)}\\right|\\)。"
+  },
+  {
+    "id": "quadratic-form-rayleigh-extrema",
+    "chapter": "二次型",
+    "title": "二次型极值 · 瑞利商的放缩与取等",
+    "guideTitle": "必背二级结论",
+    "guide": "对于实对称矩阵 \\(A\\)，\n\\[\n\\boxed{\\min_{x\\ne0}\\frac{x^TAx}{x^Tx}=\\lambda_{\\min}},\n\\qquad\n\\boxed{\\max_{x\\ne0}\\frac{x^TAx}{x^Tx}=\\lambda_{\\max}}.\n\\]\n通过正交变换 \\(x=Qy\\)，分母变成 \\(\\sum_i y_i^2\\)，分子变成 \\(\\sum_i \\lambda_i y_i^2\\)。求最小值就用最小特征值放缩分子，再取对应的非零特征向量达到等号。最大值同理。"
   }
 ]
