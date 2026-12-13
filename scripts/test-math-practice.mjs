@@ -37,7 +37,7 @@ const { noteTableMarkdown, repairPastedTables } = await loadModule('client/src/m
 })
 const examsCatalog = createPracticeCatalog(practiceQuestions, 'exams')
 const bookCatalog = createPracticeCatalog(practiceQuestions, 'll880')
-assert.equal(examsCatalog.questions.length, 610)
+assert.equal(examsCatalog.questions.length, 613)
 assert.equal(bookCatalog.questions.length, 929)
 assert.equal(examsCatalog.papers.length, 21)
 assert.equal(bookCatalog.papers.length, 12)
@@ -115,6 +115,9 @@ assert.deepEqual(examsCatalog.challenges.map(q => q.id).sort(), [
   'math2-challenge-variable-integral-parameter-area',
   'math2-challenge-variable-integral-parameter-partials',
   'math2-challenge-vector-block-independence',
+  'math2-challenge-washer-horizontal-y2',
+  'math2-challenge-washer-vertical-x-minus1',
+  'math2-challenge-washer-vertical-x2',
   'math2-ll6-2027-set3-q22-original',
   'math3-2003-challenge-composite-sum-second-partials',
   'math3-2012-q10-piecewise-composite-derivative', 'math3-2024-challenge-integral-infinitesimal-order',
@@ -142,6 +145,7 @@ assert.deepEqual(challengeGroups.map(group => [group.id, group.questions.length]
   ['continuity-then-difference-quotient', 3], ['continuous-endpoints-rolle', 1], ['derivative-limit-mvt', 1],
   ['definite-integral-construct-moving-bounds', 2], ['double-integral-jacobian-change-of-variables', 1],
   ['quadratic-form-rayleigh-extrema', 1], ['variable-integral-parameter-derivatives', 2],
+  ['rotation-volume-washer-method', 3],
 ])
 const movingBounds = challengeGroups.find(group => group.id === 'definite-integral-construct-moving-bounds')
 const paper2023 = examsCatalog.papers.find(paper => paper.id === '2023')

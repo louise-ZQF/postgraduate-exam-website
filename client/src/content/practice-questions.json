@@ -13903,5 +13903,74 @@
     "answer": "\\(\\displaystyle f_x=y e^{x^3y^2}+\\int_0^{xy}t^2 e^{xt^2}\\,dt,\\qquad f_y=x e^{x^3y^2}\\)。",
     "explanation": "**对 \\(x\\) 求偏导，固定 \\(y\\)。** \\(x\\) 同时在上限和被积函数里，所以要保留两项。上限 \\(xy\\) 对 \\(x\\) 的偏导是 \\(y\\)，被积函数对 \\(x\\) 的偏导是 \\(t^2e^{xt^2}\\)。\n\\[\nf_x=y e^{x(xy)^2}+\\int_0^{xy}t^2e^{xt^2}\\,dt.\n\\]\n\n**对 \\(y\\) 求偏导，固定 \\(x\\)。** 被积函数 \\(e^{xt^2}\\) 不含 \\(y\\)，可以直接用普通公式。\n\\[\nf_y=e^{x(xy)^2}\\frac{\\partial(xy)}{\\partial y}\n=x e^{x^3y^2}.\n\\]\n同一道题能不能只算上限项，要看这一问是对 \\(x\\) 求导还是对 \\(y\\) 求导。",
     "searchText": "变限积分 莱布尼茨公式 含参积分 偏导 上下限 被积函数 求导变量"
+  },
+  {
+    "id": "math2-challenge-washer-horizontal-y2",
+    "challenge": "standalone",
+    "challengeTopic": "rotation-volume-washer-method",
+    "year": 2026,
+    "number": "1",
+    "kind": "exercise",
+    "source": "绕水平直线旋转 · 竖切用 dx",
+    "topic": "高等数学 / 一元函数积分 / 旋转体的体积与表面积",
+    "type": "solution",
+    "stem": "由 \\(y=x\\)、\\(y=0\\)、\\(x=1\\) 围成的区域绕直线 \\(y=2\\) 旋转一周，求体积。",
+    "answer": "\\(\\boxed{\\dfrac{5\\pi}{3}}\\)。",
+    "explanation": "**旋转轴是水平的，所以竖切，用 \\(dx\\)。** 切片从 \\(x=0\\) 到 \\(x=1\\)，轴在区域上方，半径是轴的纵坐标减去边界的纵坐标。\n\n**第一步，找大半径 \\(R\\)。** 下边界 \\(y=0\\) 离旋转轴最远，\\(R=2-0=2\\)。\n\n**第二步，找小半径 \\(r\\)。** 上边界 \\(y=x\\) 离旋转轴最近，\\(r=2-x\\)。\n\n**第三步，用圆环面积列式。**\n\\[\n\\begin{aligned}\nV&=\\pi\\int_0^1(R^2-r^2)\\,dx\\\\\n&=\\pi\\int_0^1[4-(2-x)^2]\\,dx\\\\\n&=\\pi\\int_0^1(4x-x^2)\\,dx=\\boxed{\\frac{5\\pi}{3}}.\n\\end{aligned}\n\\]",
+    "explanationImages": [
+      {
+        "src": "practice-figures/washer-horizontal-line-y2.png",
+        "alt": "绕 y=2 旋转的竖切图，旋转轴在上方，大半径为 2，小半径为 2−x",
+        "width": 960,
+        "height": 670
+      }
+    ],
+    "searchText": "旋转体体积 圆环法 垫片法 水平旋转轴 竖直旋转轴 横切 竖切 大半径 小半径 dx dy"
+  },
+  {
+    "id": "math2-challenge-washer-vertical-x2",
+    "challenge": "standalone",
+    "challengeTopic": "rotation-volume-washer-method",
+    "year": 2026,
+    "number": "2",
+    "kind": "exercise",
+    "source": "绕右侧竖直线旋转 · 横切用 dy",
+    "topic": "高等数学 / 一元函数积分 / 旋转体的体积与表面积",
+    "type": "solution",
+    "stem": "由 \\(y=x\\)、\\(y=0\\)、\\(x=1\\) 围成的区域绕直线 \\(x=2\\) 旋转一周，求体积。",
+    "answer": "\\(\\boxed{\\dfrac{4\\pi}{3}}\\)。",
+    "explanation": "**旋转轴竖直，因此横着切，使用 \\(dy\\)。** 当 \\(0\\le y\\le1\\) 时，切片从左边界 \\(x=y\\) 到右边界 \\(x=1\\)。\n\n**第一步，找大半径 \\(R\\)。** 左边界 \\(x=y\\) 距离旋转轴最远，\n\\[\nR=2-y.\n\\]\n\n**第二步，找小半径 \\(r\\)。** 右边界 \\(x=1\\) 距离旋转轴最近，\n\\[\nr=2-1=1.\n\\]\n\n**第三步，直接列式。**\n\\[\n\\begin{aligned}\nV&=\\pi\\int_0^1(R^2-r^2)\\,dy\\\\\n&=\\pi\\int_0^1[(2-y)^2-1]\\,dy\\\\\n&=\\boxed{\\frac{4\\pi}{3}}.\n\\end{aligned}\n\\]\n与柱壳法的结果相同。",
+    "explanationImages": [
+      {
+        "src": "practice-figures/washer-vertical-line-x2.png",
+        "alt": "绕 x=2 旋转的横切图，左侧 x=y 到轴的距离为 2−y，右侧 x=1 到轴的距离为 1",
+        "width": 1500,
+        "height": 925
+      }
+    ],
+    "searchText": "旋转体体积 圆环法 垫片法 水平旋转轴 竖直旋转轴 横切 竖切 大半径 小半径 dx dy"
+  },
+  {
+    "id": "math2-challenge-washer-vertical-x-minus1",
+    "challenge": "standalone",
+    "challengeTopic": "rotation-volume-washer-method",
+    "year": 2026,
+    "number": "3",
+    "kind": "exercise",
+    "source": "绕左侧竖直线旋转 · 横切用 dy",
+    "topic": "高等数学 / 一元函数积分 / 旋转体的体积与表面积",
+    "type": "solution",
+    "stem": "由 \\(x=y^2\\)、\\(x=0\\)、\\(y=1\\) 围成的区域，绕直线 \\(x=-1\\) 旋转一周，求体积。",
+    "answer": "\\(\\boxed{\\dfrac{13\\pi}{15}}\\)。",
+    "explanation": "**旋转轴是竖直的，所以横切，用 \\(dy\\)。** 当 \\(0\\le y\\le1\\) 时，切片的左端是 \\(x=0\\)，右端是 \\(x=y^2\\)。旋转轴在切片左边。\n\n**第一步，找大半径 \\(R\\)。** 右边界 \\(x=y^2\\) 离轴最远，\\(R=y^2-(-1)=1+y^2\\)。\n\n**第二步，找小半径 \\(r\\)。** 左边界 \\(x=0\\) 离轴最近，\\(r=0-(-1)=1\\)。\n\n**第三步，列式计算。**\n\\[\n\\begin{aligned}\nV&=\\pi\\int_0^1[(1+y^2)^2-1]\\,dy\\\\\n&=\\pi\\int_0^1(2y^2+y^4)\\,dy\n=\\pi\\left(\\frac23+\\frac15\\right)=\\boxed{\\frac{13\\pi}{15}}.\n\\end{aligned}\n\\]",
+    "explanationImages": [
+      {
+        "src": "practice-figures/washer-vertical-line-x-minus1.png",
+        "alt": "绕 x=−1 旋转的横切图，右侧抛物线到轴的距离为 1+y²，左侧 x=0 到轴的距离为 1",
+        "width": 1450,
+        "height": 970
+      }
+    ],
+    "searchText": "旋转体体积 圆环法 垫片法 水平旋转轴 竖直旋转轴 横切 竖切 大半径 小半径 dx dy"
   }
 ]
