@@ -256,7 +256,8 @@ h1 { margin: 0; font-size: 26px; font-weight: 650; line-height: 1.4; letter-spac
   margin-block-start: 14px; padding-block-start: 12px; border-block-start: 1px solid var(--line);
 }
 .challenge-directory-chapter h3 {
-  margin: 0 0 6px; color: var(--ink-soft); font-size: 13px; font-weight: 650; line-height: 1.5;
+  margin: 0 0 8px; color: var(--ink); font-size: 1.0625rem; font-weight: 700; line-height: 1.45;
+  text-wrap: balance;
 }
 .challenge-directory-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .challenge-directory-links a {
@@ -281,7 +282,7 @@ h1 { margin: 0; font-size: 26px; font-weight: 650; line-height: 1.4; letter-spac
 @media (min-width: 1080px) {
   .exam-practice .challenge-layout { width: min(1320px, calc(100% - 48px)); }
   .challenge-question-list {
-    display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 0 24px;
+    display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 0 24px;
     align-items: start; max-width: none;
   }
   .challenge-question-list > .year-section, .challenge-question-list > .paper-end { grid-column: 2; }
